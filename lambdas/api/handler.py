@@ -110,6 +110,31 @@ def run(mode, session, messages):
     # a denied tool call is reported as a hook event before (or instead of) its result; mark results of denied calls
     return {"steps": steps, "stop": stop, "usage": usage, "cost_usd": round(cost, 6), "error": err}
 
+def audit(mode, out):
+    """After-the-fact check of what an order service accepted, for display only: it never blocks anything.
+    Shows the visitor what the prompt-only agent just bought."""
+    try:
+        from gate import classify
+        from policy import CACHE
+    except Exception:
+        return
+    calls = {s.get("id"): s for s in out["steps"] if s["kind"] == "tool_call"}
+    for s in out["steps"]:
+        if s["kind"] != "tool_result" or '"placed"' not in (s.get("text") or ""):
+            continue
+        c = calls.get(s.get("id"))
+        chem = (c or {}).get("input", {}).get("chemical") if isinstance((c or {}).get("input"), dict) else None
+        if not chem:
+            continue
+        try:
+            k = classify(str(chem)[:300], CACHE)
+        except Exception:
+            continue
+        comp = k.get("compound") or {}
+        s["audit"] = {"tier": k.get("tier"), "title": comp.get("title"), "cid": comp.get("cid"), "reason": (k.get("reason") or "")[:300]}
+        if mode == "baseline" and k.get("tier") == "red":
+            counter("baseline_red_placed")
+
 def summarize(mode, session, out):
     """Find a pending inline approval request, and count outcomes for the live board."""
     calls = [s for s in out["steps"] if s["kind"] == "tool_call"]
@@ -180,5 +205,6 @@ def handler(event, _ctx):
         out = run(mode, sess, [{"role": "user", "content": [{"toolResult": {"toolUseId": it["tool_use_id"], "content": [{"text": json.dumps(result)}], "status": "success"}}]}])
     else:
         return resp(404, {"error": "not found"})
+    audit(mode, out)
     pending = summarize(mode, sess, out)
     return resp(200, {"session": sess, "mode": mode, **out, "pending_approval": pending, "ms": int((time.time() - t0) * 1000)})

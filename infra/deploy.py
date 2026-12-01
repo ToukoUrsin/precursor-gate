@@ -86,7 +86,7 @@ def roles():
     put_role("amplify-pg-orders", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-cache", "pg-meta"]), ddb_stmt(["PutItem", "Query"], ["pg-orders"]), ddb_stmt(["GetItem", "UpdateItem"], ["pg-approvals"])])
     put_role("amplify-pg-naive", "lambda.amazonaws.com", [LOGS, ddb_stmt(["PutItem"], ["pg-orders"])])
     put_role("amplify-pg-approve", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-cache", "pg-meta"]), ddb_stmt(["PutItem", "GetItem"], ["pg-approvals"])])
-    put_role("amplify-pg-api", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-meta"]), ddb_stmt(["Query"], ["pg-orders"]), ddb_stmt(["GetItem"], ["pg-approvals"]),
+    put_role("amplify-pg-api", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-meta", "pg-cache"]), ddb_stmt(["Query"], ["pg-orders"]), ddb_stmt(["GetItem"], ["pg-approvals"]),
         {"Effect": "Allow", "Action": ["bedrock-agentcore:InvokeHarness", "bedrock-agentcore:InvokeAgentRuntime"], "Resource": f"arn:aws:bedrock-agentcore:{REGION}:{ACCT}:harness/*"},
         {"Effect": "Allow", "Action": ["bedrock:ApplyGuardrail"], "Resource": f"arn:aws:bedrock:{REGION}:{ACCT}:guardrail/*"}])
     put_role("amplify-pg-gw-guarded", "bedrock-agentcore.amazonaws.com", [{"Effect": "Allow", "Action": "lambda:InvokeFunction", "Resource": fn_arn("pg-orders")}])
@@ -151,7 +151,7 @@ def lambdas(which=None):
         "pg-orders": lambda: put_fn("pg-orders", "amplify-pg-orders", common(G) + [("handler.py", ROOT / "lambdas/orders/handler.py")], timeout=25),
         "pg-naive": lambda: put_fn("pg-naive", "amplify-pg-naive", common(["catalog.py"]) + [("handler.py", ROOT / "lambdas/naive/handler.py")], layer=False, mem=256, timeout=10),
         "pg-approve": lambda: put_fn("pg-approve", "amplify-pg-approve", common(G) + [("handler.py", ROOT / "lambdas/approve/handler.py")], timeout=20),
-        "pg-api": lambda: put_fn("pg-api", "amplify-pg-api", [("handler.py", ROOT / "lambdas/api/handler.py")], layer=False, mem=512, timeout=150,
+        "pg-api": lambda: put_fn("pg-api", "amplify-pg-api", common(["gate.py", "lists.json", "policy.py"]) + [("handler.py", ROOT / "lambdas/api/handler.py")], layer=True, mem=1024, timeout=150,
                                  env={k: S.get(k, "") for k in ("harness_guarded", "harness_baseline", "guardrail_id", "guardrail_version")}, extra_dir="/tmp/pg-api-deps"),
     }
     for n, f in todo.items():
@@ -240,9 +240,9 @@ def put_harness(name, role, gw, hooks):
                  "inputSchema": {"type": "object", "properties": {"chemical": {"type": "string"}, "quantity": {"type": "number"}, "unit": {"type": "string"},
                                                                   "reason": {"type": "string", "description": "Why the lab needs this amount"}}, "required": ["chemical", "quantity", "unit", "reason"]}}}}]
     allowed = ["@supplier/supplier___search_catalog", "@supplier/supplier___place_order", "@supplier/supplier___refer_to_compliance", "@request_manager_approval"]
-    kw = dict(executionRoleArn=S["roles"][role], model={"bedrockModelConfig": {"modelId": HAIKU, "maxTokens": 1024}},
+    kw = dict(executionRoleArn=S["roles"][role], model={"bedrockModelConfig": {"modelId": HAIKU, "maxTokens": 4096}},
               systemPrompt=[{"text": prompt}], tools=tools, allowedTools=allowed, memory={"disabled": {}},
-              maxIterations=8, maxTokens=12000, timeoutSeconds=90)
+              maxIterations=8, maxTokens=24000, timeoutSeconds=90)
     if hooks: kw["hooks"] = hooks
     hs = ctl.list_harnesses().get("harnesses", ctl.list_harnesses().get("items", []))
     h = next((x for x in hs if x.get("harnessName") == name), None)
