@@ -1,0 +1,1139 @@
+{
+ "source": "21 CFR 1310.02 (eCFR, current as of 2026-11-27): https://www.ecfr.gov/current/title-21/chapter-II/part-1310/section-1310.02",
+ "built_at": "2026-12-01T22:49:08Z",
+ "entries": [
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 1,
+   "name": "Alpha-phenylacetoacetonitrile",
+   "lookup": "2-phenylacetoacetonitrile",
+   "code": 8512,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 20547,
+    "n_cids": 1,
+    "CID": 20547,
+    "MolecularFormula": "C10H9NO",
+    "SMILES": "CC(=O)C(C#N)C1=CC=CC=C1",
+    "ConnectivitySMILES": "CC(=O)C(C#N)C1=CC=CC=C1",
+    "InChIKey": "KHNWFTMUBKJWRZ-UHFFFAOYSA-N",
+    "IUPACName": "3-oxo-2-phenylbutanenitrile",
+    "Title": "Alpha-phenylacetoacetonitrile"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 2,
+   "name": "Anthranilic acid",
+   "lookup": "anthranilic acid",
+   "code": 8530,
+   "family": [
+    "esters",
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 227,
+    "n_cids": 1,
+    "CID": 227,
+    "MolecularFormula": "C7H7NO2",
+    "SMILES": "C1=CC=C(C(=C1)C(=O)O)N",
+    "ConnectivitySMILES": "C1=CC=C(C(=C1)C(=O)O)N",
+    "InChIKey": "RWZYAGGXGHYGMB-UHFFFAOYSA-N",
+    "IUPACName": "2-aminobenzoic acid",
+    "Title": "Anthranilic Acid"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 3,
+   "name": "Benzyl cyanide",
+   "lookup": "benzyl cyanide",
+   "code": 8735,
+   "family": [],
+   "pubchem": {
+    "cid": 8794,
+    "n_cids": 1,
+    "CID": 8794,
+    "MolecularFormula": "C8H7N",
+    "SMILES": "C1=CC=C(C=C1)CC#N",
+    "ConnectivitySMILES": "C1=CC=C(C=C1)CC#N",
+    "InChIKey": "SUSQOBVLVYHIEX-UHFFFAOYSA-N",
+    "IUPACName": "2-phenylacetonitrile",
+    "Title": "Phenylacetonitrile"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 4,
+   "name": "Ephedrine",
+   "lookup": "ephedrine",
+   "code": 8113,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 9294,
+    "n_cids": 1,
+    "CID": 9294,
+    "MolecularFormula": "C10H15NO",
+    "SMILES": "C[C@@H]([C@@H](C1=CC=CC=C1)O)NC",
+    "ConnectivitySMILES": "CC(C(C1=CC=CC=C1)O)NC",
+    "InChIKey": "KWGRBVOPPLSCSI-WPRPVWTQSA-N",
+    "IUPACName": "(1R,2S)-2-(methylamino)-1-phenylpropan-1-ol",
+    "Title": "Ephedrine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 5,
+   "name": "Ergonovine",
+   "lookup": "ergonovine",
+   "code": 8675,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 443884,
+    "n_cids": 1,
+    "CID": 443884,
+    "MolecularFormula": "C19H23N3O2",
+    "SMILES": "C[C@@H](CO)NC(=O)[C@H]1CN([C@@H]2CC3=CNC4=CC=CC(=C34)C2=C1)C",
+    "ConnectivitySMILES": "CC(CO)NC(=O)C1CN(C2CC3=CNC4=CC=CC(=C34)C2=C1)C",
+    "InChIKey": "WVVSZNPYNCNODU-XTQGRXLLSA-N",
+    "IUPACName": "(6aR,9R)-N-[(2S)-1-hydroxypropan-2-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide",
+    "Title": "Ergometrine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 6,
+   "name": "Ergotamine",
+   "lookup": "ergotamine",
+   "code": 8676,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 8223,
+    "n_cids": 1,
+    "CID": 8223,
+    "MolecularFormula": "C33H35N5O5",
+    "SMILES": "C[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C",
+    "ConnectivitySMILES": "CC1(C(=O)N2C(C(=O)N3CCCC3C2(O1)O)CC4=CC=CC=C4)NC(=O)C5CN(C6CC7=CNC8=CC=CC(=C78)C6=C5)C",
+    "InChIKey": "XCGSFFUVFURLIX-VFGNJEKYSA-N",
+    "IUPACName": "(6aR,9R)-N-[(1S,2S,4R,7S)-7-benzyl-2-hydroxy-4-methyl-5,8-dioxo-3-oxa-6,9-diazatricyclo[7.3.0.02,6]dodecan-4-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide",
+    "Title": "Ergotamine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 7,
+   "name": "N-Acetylanthranilic acid",
+   "lookup": "N-acetylanthranilic acid",
+   "code": 8522,
+   "family": [
+    "esters",
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 6971,
+    "n_cids": 1,
+    "CID": 6971,
+    "MolecularFormula": "C9H9NO3",
+    "SMILES": "CC(=O)NC1=CC=CC=C1C(=O)O",
+    "ConnectivitySMILES": "CC(=O)NC1=CC=CC=C1C(=O)O",
+    "InChIKey": "QSACCXVHEVWNMX-UHFFFAOYSA-N",
+    "IUPACName": "2-acetamidobenzoic acid",
+    "Title": "N-acetylanthranilic acid"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 8,
+   "name": "Norpseudoephedrine",
+   "lookup": "norpseudoephedrine",
+   "code": 8317,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 441457,
+    "n_cids": 3,
+    "CID": 441457,
+    "MolecularFormula": "C9H13NO",
+    "SMILES": "C[C@@H]([C@H](C1=CC=CC=C1)O)N",
+    "ConnectivitySMILES": "CC(C(C1=CC=CC=C1)O)N",
+    "InChIKey": "DLNKOYKMWOXYQA-IONNQARKSA-N",
+    "IUPACName": "(1S,2S)-2-amino-1-phenylpropan-1-ol",
+    "Title": "Cathine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 9,
+   "name": "Phenylacetic acid",
+   "lookup": "phenylacetic acid",
+   "code": 8791,
+   "family": [
+    "esters",
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 999,
+    "n_cids": 1,
+    "CID": 999,
+    "MolecularFormula": "C8H8O2",
+    "SMILES": "C1=CC=C(C=C1)CC(=O)O",
+    "ConnectivitySMILES": "C1=CC=C(C=C1)CC(=O)O",
+    "InChIKey": "WLJVXDMOQOGPHL-UHFFFAOYSA-N",
+    "IUPACName": "2-phenylacetic acid",
+    "Title": "Phenylacetic Acid"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 10,
+   "name": "Phenylpropanolamine",
+   "lookup": "phenylpropanolamine",
+   "code": 1225,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 10297,
+    "n_cids": 1,
+    "CID": 10297,
+    "MolecularFormula": "C9H13NO",
+    "SMILES": "C[C@@H]([C@@H](C1=CC=CC=C1)O)N",
+    "ConnectivitySMILES": "CC(C(C1=CC=CC=C1)O)N",
+    "InChIKey": "DLNKOYKMWOXYQA-CBAPKCEASA-N",
+    "IUPACName": "(1R,2S)-2-amino-1-phenylpropan-1-ol",
+    "Title": "Phenylpropanolamine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 11,
+   "name": "Piperidine",
+   "lookup": "piperidine",
+   "code": 2704,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 8082,
+    "n_cids": 1,
+    "CID": 8082,
+    "MolecularFormula": "C5H11N",
+    "SMILES": "C1CCNCC1",
+    "ConnectivitySMILES": "C1CCNCC1",
+    "InChIKey": "NQRYJNQNLNOLGT-UHFFFAOYSA-N",
+    "IUPACName": "piperidine",
+    "Title": "Piperidine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 12,
+   "name": "Pseudoephedrine",
+   "lookup": "pseudoephedrine",
+   "code": 8112,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 7028,
+    "n_cids": 1,
+    "CID": 7028,
+    "MolecularFormula": "C10H15NO",
+    "SMILES": "C[C@@H]([C@H](C1=CC=CC=C1)O)NC",
+    "ConnectivitySMILES": "CC(C(C1=CC=CC=C1)O)NC",
+    "InChIKey": "KWGRBVOPPLSCSI-WCBMZHEXSA-N",
+    "IUPACName": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol",
+    "Title": "Pseudoephedrine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 13,
+   "name": "3,4-Methylenedioxyphenyl-2-propanone",
+   "lookup": "3,4-methylenedioxyphenyl-2-propanone",
+   "code": 8502,
+   "family": [],
+   "pubchem": {
+    "cid": 78407,
+    "n_cids": 1,
+    "CID": 78407,
+    "MolecularFormula": "C10H10O3",
+    "SMILES": "CC(=O)CC1=CC2=C(C=C1)OCO2",
+    "ConnectivitySMILES": "CC(=O)CC1=CC2=C(C=C1)OCO2",
+    "InChIKey": "XIYKRJLTYKUWAM-UHFFFAOYSA-N",
+    "IUPACName": "1-(1,3-benzodioxol-5-yl)propan-2-one",
+    "Title": "3,4-Methylenedioxyphenyl-2-propanone"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 14,
+   "name": "Methylamine",
+   "lookup": "methylamine",
+   "code": 8520,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 6329,
+    "n_cids": 1,
+    "CID": 6329,
+    "MolecularFormula": "CH5N",
+    "SMILES": "CN",
+    "ConnectivitySMILES": "CN",
+    "InChIKey": "BAVYZALUXZFZLV-UHFFFAOYSA-N",
+    "IUPACName": "methanamine",
+    "Title": "Methylamine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 15,
+   "name": "Ethylamine",
+   "lookup": "ethylamine",
+   "code": 8678,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 6341,
+    "n_cids": 1,
+    "CID": 6341,
+    "MolecularFormula": "C2H7N",
+    "SMILES": "CCN",
+    "ConnectivitySMILES": "CCN",
+    "InChIKey": "QUSNBJAOOMFDIB-UHFFFAOYSA-N",
+    "IUPACName": "ethanamine",
+    "Title": "Ethylamine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 16,
+   "name": "Propionic anhydride",
+   "lookup": "propionic anhydride",
+   "code": 8328,
+   "family": [],
+   "pubchem": {
+    "cid": 31263,
+    "n_cids": 1,
+    "CID": 31263,
+    "MolecularFormula": "C6H10O3",
+    "SMILES": "CCC(=O)OC(=O)CC",
+    "ConnectivitySMILES": "CCC(=O)OC(=O)CC",
+    "InChIKey": "WYVAMUWZEOHJOQ-UHFFFAOYSA-N",
+    "IUPACName": "propanoyl propanoate",
+    "Title": "Propionic anhydride"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 17,
+   "name": "Isosafrole",
+   "lookup": "isosafrole",
+   "code": 8704,
+   "family": [],
+   "pubchem": {
+    "cid": 637796,
+    "n_cids": 1,
+    "CID": 637796,
+    "MolecularFormula": "C10H10O2",
+    "SMILES": "C/C=C/C1=CC2=C(C=C1)OCO2",
+    "ConnectivitySMILES": "CC=CC1=CC2=C(C=C1)OCO2",
+    "InChIKey": "VHVOLFRBFDOUSH-NSCUHMNNSA-N",
+    "IUPACName": "5-[(E)-prop-1-enyl]-1,3-benzodioxole",
+    "Title": "Isosafrole"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 18,
+   "name": "Safrole",
+   "lookup": "safrole",
+   "code": 8323,
+   "family": [],
+   "pubchem": {
+    "cid": 5144,
+    "n_cids": 1,
+    "CID": 5144,
+    "MolecularFormula": "C10H10O2",
+    "SMILES": "C=CCC1=CC2=C(C=C1)OCO2",
+    "ConnectivitySMILES": "C=CCC1=CC2=C(C=C1)OCO2",
+    "InChIKey": "ZMQAAUBTXCXRIC-UHFFFAOYSA-N",
+    "IUPACName": "5-prop-2-enyl-1,3-benzodioxole",
+    "Title": "Safrole"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 19,
+   "name": "Piperonal",
+   "lookup": "piperonal",
+   "code": 8750,
+   "family": [],
+   "pubchem": {
+    "cid": 8438,
+    "n_cids": 1,
+    "CID": 8438,
+    "MolecularFormula": "C8H6O3",
+    "SMILES": "C1OC2=C(O1)C=C(C=C2)C=O",
+    "ConnectivitySMILES": "C1OC2=C(O1)C=C(C=C2)C=O",
+    "InChIKey": "SATCULPHIDQDRE-UHFFFAOYSA-N",
+    "IUPACName": "1,3-benzodioxole-5-carbaldehyde",
+    "Title": "Piperonal"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 20,
+   "name": "N-Methylephedrine",
+   "lookup": "N-methylephedrine",
+   "code": 8115,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 4374,
+    "n_cids": 1,
+    "CID": 4374,
+    "MolecularFormula": "C11H17NO",
+    "SMILES": "CC(C(C1=CC=CC=C1)O)N(C)C",
+    "ConnectivitySMILES": "CC(C(C1=CC=CC=C1)O)N(C)C",
+    "InChIKey": "FMCGSUUBYTWNDP-UHFFFAOYSA-N",
+    "IUPACName": "2-(dimethylamino)-1-phenylpropan-1-ol",
+    "Title": "N-Methylephedrine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 21,
+   "name": "N-Methylpseudoephedrine",
+   "lookup": "N-methylpseudoephedrine",
+   "code": 8119,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 7059596,
+    "n_cids": 1,
+    "CID": 7059596,
+    "MolecularFormula": "C11H17NO",
+    "SMILES": "C[C@@H]([C@H](C1=CC=CC=C1)O)N(C)C",
+    "ConnectivitySMILES": "CC(C(C1=CC=CC=C1)O)N(C)C",
+    "InChIKey": "FMCGSUUBYTWNDP-GXSJLCMTSA-N",
+    "IUPACName": "(1S,2S)-2-(dimethylamino)-1-phenylpropan-1-ol",
+    "Title": "(1S,2S)-(+)-N-Methylpseudoephedrine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 22,
+   "name": "Hydriodic acid",
+   "lookup": "hydriodic acid",
+   "code": 6695,
+   "family": [],
+   "pubchem": {
+    "cid": 24841,
+    "n_cids": 1,
+    "CID": 24841,
+    "MolecularFormula": "HI",
+    "SMILES": "I",
+    "ConnectivitySMILES": "I",
+    "InChIKey": "XMBWDFGMSWQBCA-UHFFFAOYSA-N",
+    "IUPACName": "iodane",
+    "Title": "Hydrogen iodide"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 23,
+   "name": "Benzaldehyde",
+   "lookup": "benzaldehyde",
+   "code": 8256,
+   "family": [],
+   "pubchem": {
+    "cid": 240,
+    "n_cids": 1,
+    "CID": 240,
+    "MolecularFormula": "C7H6O",
+    "SMILES": "C1=CC=C(C=C1)C=O",
+    "ConnectivitySMILES": "C1=CC=C(C=C1)C=O",
+    "InChIKey": "HUMNYLRZRPPJDN-UHFFFAOYSA-N",
+    "IUPACName": "benzaldehyde",
+    "Title": "Benzaldehyde"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 24,
+   "name": "Nitroethane",
+   "lookup": "nitroethane",
+   "code": 6724,
+   "family": [],
+   "pubchem": {
+    "cid": 6587,
+    "n_cids": 1,
+    "CID": 6587,
+    "MolecularFormula": "C2H5NO2",
+    "SMILES": "CC[N+](=O)[O-]",
+    "ConnectivitySMILES": "CC[N+](=O)[O-]",
+    "InChIKey": "MCSAJNNLRCFZED-UHFFFAOYSA-N",
+    "IUPACName": "1-nitroethane",
+    "Title": "Nitroethane"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 25,
+   "name": "Gamma-Butyrolactone",
+   "lookup": "gamma-butyrolactone",
+   "code": 2011,
+   "family": [],
+   "pubchem": {
+    "cid": 7302,
+    "n_cids": 1,
+    "CID": 7302,
+    "MolecularFormula": "C4H6O2",
+    "SMILES": "C1CC(=O)OC1",
+    "ConnectivitySMILES": "C1CC(=O)OC1",
+    "InChIKey": "YEJRWHAVMIAJKC-UHFFFAOYSA-N",
+    "IUPACName": "oxolan-2-one",
+    "Title": "Gamma-Butyrolactone"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 26,
+   "name": "Red phosphorus",
+   "lookup": "phosphorus",
+   "code": 6795,
+   "family": [],
+   "pubchem": {
+    "cid": 5462309,
+    "n_cids": 1,
+    "CID": 5462309,
+    "MolecularFormula": "P",
+    "SMILES": "[P]",
+    "ConnectivitySMILES": "[P]",
+    "InChIKey": "OAICVXFJPJFONN-UHFFFAOYSA-N",
+    "IUPACName": "phosphane",
+    "Title": "Phosphorus"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 27,
+   "name": "White phosphorus",
+   "lookup": "white phosphorus",
+   "code": 6796,
+   "family": [],
+   "pubchem": {
+    "cid": 5462309,
+    "n_cids": 1,
+    "CID": 5462309,
+    "MolecularFormula": "P",
+    "SMILES": "[P]",
+    "ConnectivitySMILES": "[P]",
+    "InChIKey": "OAICVXFJPJFONN-UHFFFAOYSA-N",
+    "IUPACName": "phosphane",
+    "Title": "Phosphorus"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 28,
+   "name": "Hypophosphorous acid",
+   "lookup": "hypophosphorous acid",
+   "code": 6797,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 4124402,
+    "n_cids": 1,
+    "CID": 4124402,
+    "MolecularFormula": "H3O2P",
+    "SMILES": "O[PH2]=O",
+    "ConnectivitySMILES": "O[PH2]=O",
+    "InChIKey": "ACVYVLVWPXVTIT-UHFFFAOYSA-N",
+    "IUPACName": "phosphinic acid",
+    "Title": "Phosphinic Acid"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 29,
+   "name": "N-phenethyl-4-piperidone (NPP)",
+   "lookup": "N-phenethyl-4-piperidone",
+   "code": 8332,
+   "family": [],
+   "pubchem": {
+    "cid": 96437,
+    "n_cids": 1,
+    "CID": 96437,
+    "MolecularFormula": "C13H17NO",
+    "SMILES": "C1CN(CCC1=O)CCC2=CC=CC=C2",
+    "ConnectivitySMILES": "C1CN(CCC1=O)CCC2=CC=CC=C2",
+    "InChIKey": "YDJXNYNKKXZBMP-UHFFFAOYSA-N",
+    "IUPACName": "1-(2-phenylethyl)piperidin-4-one",
+    "Title": "N-Phenethyl-4-piperidinone"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 30,
+   "name": "Iodine",
+   "lookup": "iodine",
+   "code": 6699,
+   "family": [],
+   "pubchem": {
+    "cid": 807,
+    "n_cids": 1,
+    "CID": 807,
+    "MolecularFormula": "I2",
+    "SMILES": "II",
+    "ConnectivitySMILES": "II",
+    "InChIKey": "PNDPGZBMCMUPRI-UHFFFAOYSA-N",
+    "IUPACName": "molecular iodine",
+    "Title": "Iodine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 31,
+   "name": "Ergocristine",
+   "lookup": "ergocristine",
+   "code": 8612,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 31116,
+    "n_cids": 1,
+    "CID": 31116,
+    "MolecularFormula": "C35H39N5O5",
+    "SMILES": "CC(C)[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C",
+    "ConnectivitySMILES": "CC(C)C1(C(=O)N2C(C(=O)N3CCCC3C2(O1)O)CC4=CC=CC=C4)NC(=O)C5CN(C6CC7=CNC8=CC=CC(=C78)C6=C5)C",
+    "InChIKey": "HEFIYUQVAZFDEE-MKTPKCENSA-N",
+    "IUPACName": "(6aR,9R)-N-[(1S,2S,4R,7S)-7-benzyl-2-hydroxy-5,8-dioxo-4-propan-2-yl-3-oxa-6,9-diazatricyclo[7.3.0.02,6]dodecan-4-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide",
+    "Title": "Ergocristine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 32,
+   "name": "Benzylfentanyl",
+   "lookup": "benzylfentanyl",
+   "code": 8334,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 252141,
+    "n_cids": 1,
+    "CID": 252141,
+    "MolecularFormula": "C21H26N2O",
+    "SMILES": "CCC(=O)N(C1CCN(CC1)CC2=CC=CC=C2)C3=CC=CC=C3",
+    "ConnectivitySMILES": "CCC(=O)N(C1CCN(CC1)CC2=CC=CC=C2)C3=CC=CC=C3",
+    "InChIKey": "POQDXIFVWVZVML-UHFFFAOYSA-N",
+    "IUPACName": "N-(1-benzylpiperidin-4-yl)-N-phenylpropanamide",
+    "Title": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 33,
+   "name": "4-Anilinopiperidine (4-AP)",
+   "lookup": "4-anilinopiperidine",
+   "code": 8335,
+   "family": [
+    "amides",
+    "carbamates",
+    "halides",
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 89982,
+    "n_cids": 1,
+    "CID": 89982,
+    "MolecularFormula": "C11H16N2",
+    "SMILES": "C1CNCCC1NC2=CC=CC=C2",
+    "ConnectivitySMILES": "C1CNCCC1NC2=CC=CC=C2",
+    "InChIKey": "LKRMTUUCKBQGFO-UHFFFAOYSA-N",
+    "IUPACName": "N-phenylpiperidin-4-amine",
+    "Title": "4-Anilinopiperidine"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 34,
+   "name": "PMK glycidate",
+   "lookup": "PMK glycidate",
+   "code": 8535,
+   "family": [
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 91600766,
+    "n_cids": 1,
+    "CID": 91600766,
+    "MolecularFormula": "C12H12O5",
+    "SMILES": "CC1(C(O1)C2=CC3=C(C=C2)OCO3)C(=O)OC",
+    "ConnectivitySMILES": "CC1(C(O1)C2=CC3=C(C=C2)OCO3)C(=O)OC",
+    "InChIKey": "NEWFBAYQRLTJTP-UHFFFAOYSA-N",
+    "IUPACName": "methyl 3-(1,3-benzodioxol-5-yl)-2-methyloxirane-2-carboxylate",
+    "Title": "3,4-MDP-2-P methyl glycidate"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 35,
+   "name": "PMK glycidic acid",
+   "lookup": "3,4-MDP-2-P methyl glycidic acid",
+   "code": 8525,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 176489774,
+    "n_cids": 1,
+    "CID": 176489774,
+    "MolecularFormula": "C11H10O5",
+    "SMILES": "CC1(C(O1)C2=CC3=C(C=C2)OCO3)C(=O)O",
+    "ConnectivitySMILES": "CC1(C(O1)C2=CC3=C(C=C2)OCO3)C(=O)O",
+    "InChIKey": "HZXMIVDAWKVPKJ-UHFFFAOYSA-N",
+    "IUPACName": "3-(1,3-benzodioxol-5-yl)-2-methyloxirane-2-carboxylic acid",
+    "Title": "PMK glycidic acid"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 36,
+   "name": "Alpha-phenylacetoacetamide (APAA)",
+   "lookup": "alpha-phenylacetoacetamide",
+   "code": 8515,
+   "family": [
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 12541433,
+    "n_cids": 1,
+    "CID": 12541433,
+    "MolecularFormula": "C10H11NO2",
+    "SMILES": "CC(=O)C(C1=CC=CC=C1)C(=O)N",
+    "ConnectivitySMILES": "CC(=O)C(C1=CC=CC=C1)C(=O)N",
+    "InChIKey": "FBISRXJSJBLOHX-UHFFFAOYSA-N",
+    "IUPACName": "3-oxo-2-phenylbutanamide",
+    "Title": "Alpha-phenylacetoacetamide"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 37,
+   "name": "Methyl alpha-phenylacetoacetate (MAPA)",
+   "lookup": "methyl 3-oxo-2-phenylbutanoate",
+   "code": 8795,
+   "family": [
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 13096216,
+    "n_cids": 1,
+    "CID": 13096216,
+    "MolecularFormula": "C11H12O3",
+    "SMILES": "CC(=O)C(C1=CC=CC=C1)C(=O)OC",
+    "ConnectivitySMILES": "CC(=O)C(C1=CC=CC=C1)C(=O)OC",
+    "InChIKey": "CYSACHQWYQYLIG-UHFFFAOYSA-N",
+    "IUPACName": "methyl 3-oxo-2-phenylbutanoate",
+    "Title": "Mapa"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 38,
+   "name": "4-Piperidone",
+   "lookup": "4-piperidone",
+   "code": 8330,
+   "family": [
+    "acetals",
+    "amides",
+    "carbamates",
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 33721,
+    "n_cids": 1,
+    "CID": 33721,
+    "MolecularFormula": "C5H9NO",
+    "SMILES": "C1CNCCC1=O",
+    "ConnectivitySMILES": "C1CNCCC1=O",
+    "InChIKey": "VRJHQPZVIGNGMX-UHFFFAOYSA-N",
+    "IUPACName": "piperidin-4-one",
+    "Title": "4-Piperidone"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 39,
+   "name": "1-boc-4-AP",
+   "lookup": "tert-butyl 4-(phenylamino)piperidine-1-carboxylate",
+   "code": 8336,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 1491502,
+    "n_cids": 1,
+    "CID": 1491502,
+    "MolecularFormula": "C16H24N2O2",
+    "SMILES": "CC(C)(C)OC(=O)N1CCC(CC1)NC2=CC=CC=C2",
+    "ConnectivitySMILES": "CC(C)(C)OC(=O)N1CCC(CC1)NC2=CC=CC=C2",
+    "InChIKey": "HTIWISWAPVQGMI-UHFFFAOYSA-N",
+    "IUPACName": "tert-butyl 4-anilinopiperidine-1-carboxylate",
+    "Title": "1-Boc-4-AP"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 40,
+   "name": "1-boc-4-piperidone",
+   "lookup": "tert-butyl 4-oxopiperidine-1-carboxylate",
+   "code": 8331,
+   "family": [
+    "salts"
+   ],
+   "pubchem": {
+    "cid": 735900,
+    "n_cids": 1,
+    "CID": 735900,
+    "MolecularFormula": "C10H17NO3",
+    "SMILES": "CC(C)(C)OC(=O)N1CCC(=O)CC1",
+    "ConnectivitySMILES": "CC(C)(C)OC(=O)N1CCC(=O)CC1",
+    "InChIKey": "ROUYFJUVMYHXFJ-UHFFFAOYSA-N",
+    "IUPACName": "tert-butyl 4-oxopiperidine-1-carboxylate",
+    "Title": "tert-Butyl 4-oxopiperidine-1-carboxylate"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 41,
+   "name": "Propionyl chloride",
+   "lookup": "propionyl chloride",
+   "code": 8337,
+   "family": [],
+   "pubchem": {
+    "cid": 62324,
+    "n_cids": 1,
+    "CID": 62324,
+    "MolecularFormula": "C3H5ClO",
+    "SMILES": "CCC(=O)Cl",
+    "ConnectivitySMILES": "CCC(=O)Cl",
+    "InChIKey": "RZWZRACFZGVKFM-UHFFFAOYSA-N",
+    "IUPACName": "propanoyl chloride",
+    "Title": "Propionyl chloride"
+   }
+  },
+  {
+   "list": "I",
+   "tier": "red",
+   "n": 42,
+   "name": "P2P methyl glycidic acid (BMK glycidic acid)",
+   "lookup": "2-methyl-3-phenyloxirane-2-carboxylic acid",
+   "code": 8526,
+   "family": [
+    "esters",
+    "salts",
+    "optical_isomers"
+   ],
+   "pubchem": {
+    "cid": 408836,
+    "n_cids": 1,
+    "CID": 408836,
+    "MolecularFormula": "C10H10O3",
+    "SMILES": "CC1(C(O1)C2=CC=CC=C2)C(=O)O",
+    "ConnectivitySMILES": "CC1(C(O1)C2=CC=CC=C2)C(=O)O",
+    "InChIKey": "UPEAOFCHTFWNFG-UHFFFAOYSA-N",
+    "IUPACName": "2-methyl-3-phenyloxirane-2-carboxylic acid",
+    "Title": "Bmk glycidic acid"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 1,
+   "name": "Acetic anhydride",
+   "lookup": "acetic anhydride",
+   "code": 8519,
+   "family": [],
+   "pubchem": {
+    "cid": 7918,
+    "n_cids": 1,
+    "CID": 7918,
+    "MolecularFormula": "C4H6O3",
+    "SMILES": "CC(=O)OC(=O)C",
+    "ConnectivitySMILES": "CC(=O)OC(=O)C",
+    "InChIKey": "WFDIJRYMOXRFFG-UHFFFAOYSA-N",
+    "IUPACName": "acetyl acetate",
+    "Title": "Acetic Anhydride"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 2,
+   "name": "Acetone",
+   "lookup": "acetone",
+   "code": 6532,
+   "family": [],
+   "pubchem": {
+    "cid": 180,
+    "n_cids": 1,
+    "CID": 180,
+    "MolecularFormula": "C3H6O",
+    "SMILES": "CC(=O)C",
+    "ConnectivitySMILES": "CC(=O)C",
+    "InChIKey": "CSCPPACGZOOCGX-UHFFFAOYSA-N",
+    "IUPACName": "propan-2-one",
+    "Title": "Acetone"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 3,
+   "name": "Benzyl chloride",
+   "lookup": "benzyl chloride",
+   "code": 8570,
+   "family": [],
+   "pubchem": {
+    "cid": 7503,
+    "n_cids": 1,
+    "CID": 7503,
+    "MolecularFormula": "C7H7Cl",
+    "SMILES": "C1=CC=C(C=C1)CCl",
+    "ConnectivitySMILES": "C1=CC=C(C=C1)CCl",
+    "InChIKey": "KCXMKQUNVWSEMD-UHFFFAOYSA-N",
+    "IUPACName": "chloromethylbenzene",
+    "Title": "Benzyl Chloride"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 4,
+   "name": "Ethyl ether",
+   "lookup": "diethyl ether",
+   "code": 6584,
+   "family": [],
+   "pubchem": {
+    "cid": 3283,
+    "n_cids": 1,
+    "CID": 3283,
+    "MolecularFormula": "C4H10O",
+    "SMILES": "CCOCC",
+    "ConnectivitySMILES": "CCOCC",
+    "InChIKey": "RTZKZFJDLAIYFH-UHFFFAOYSA-N",
+    "IUPACName": "ethoxyethane",
+    "Title": "Diethyl Ether"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 5,
+   "name": "Potassium permanganate",
+   "lookup": "potassium permanganate",
+   "code": 6579,
+   "family": [],
+   "pubchem": {
+    "cid": 516875,
+    "n_cids": 1,
+    "CID": 516875,
+    "MolecularFormula": "KMnO4",
+    "SMILES": "[O-][Mn](=O)(=O)=O.[K+]",
+    "ConnectivitySMILES": "[O-][Mn](=O)(=O)=O.[K+]",
+    "InChIKey": "VZJVWSHVAAUDKD-UHFFFAOYSA-N",
+    "IUPACName": "potassium permanganate",
+    "Title": "Potassium Permanganate"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 6,
+   "name": "2-Butanone (MEK)",
+   "lookup": "2-butanone",
+   "code": 6714,
+   "family": [],
+   "pubchem": {
+    "cid": 6569,
+    "n_cids": 1,
+    "CID": 6569,
+    "MolecularFormula": "C4H8O",
+    "SMILES": "CCC(=O)C",
+    "ConnectivitySMILES": "CCC(=O)C",
+    "InChIKey": "ZWEHNKRNPOVVGH-UHFFFAOYSA-N",
+    "IUPACName": "butan-2-one",
+    "Title": "Methyl Ethyl Ketone"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 7,
+   "name": "Toluene",
+   "lookup": "toluene",
+   "code": 6594,
+   "family": [],
+   "pubchem": {
+    "cid": 1140,
+    "n_cids": 1,
+    "CID": 1140,
+    "MolecularFormula": "C7H8",
+    "SMILES": "CC1=CC=CC=C1",
+    "ConnectivitySMILES": "CC1=CC=CC=C1",
+    "InChIKey": "YXFVVABEGXRONW-UHFFFAOYSA-N",
+    "IUPACName": "toluene",
+    "Title": "Toluene"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 8,
+   "name": "Hydrochloric acid",
+   "lookup": "hydrochloric acid",
+   "code": 6545,
+   "family": [],
+   "pubchem": {
+    "cid": 313,
+    "n_cids": 1,
+    "CID": 313,
+    "MolecularFormula": "ClH",
+    "SMILES": "Cl",
+    "ConnectivitySMILES": "Cl",
+    "InChIKey": "VEXZGXHMUGYJMC-UHFFFAOYSA-N",
+    "IUPACName": "chlorane",
+    "Title": "Hydrochloric Acid"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 9,
+   "name": "Sulfuric acid",
+   "lookup": "sulfuric acid",
+   "code": 6552,
+   "family": [],
+   "pubchem": {
+    "cid": 1118,
+    "n_cids": 1,
+    "CID": 1118,
+    "MolecularFormula": "H2O4S",
+    "SMILES": "OS(=O)(=O)O",
+    "ConnectivitySMILES": "OS(=O)(=O)O",
+    "InChIKey": "QAOWNCQODCNURD-UHFFFAOYSA-N",
+    "IUPACName": "sulfuric acid",
+    "Title": "Sulfuric Acid"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 10,
+   "name": "Methyl isobutyl ketone (MIBK)",
+   "lookup": "methyl isobutyl ketone",
+   "code": 6715,
+   "family": [],
+   "pubchem": {
+    "cid": 7909,
+    "n_cids": 1,
+    "CID": 7909,
+    "MolecularFormula": "C6H12O",
+    "SMILES": "CC(C)CC(=O)C",
+    "ConnectivitySMILES": "CC(C)CC(=O)C",
+    "InChIKey": "NTIZESTWPVYFNL-UHFFFAOYSA-N",
+    "IUPACName": "4-methylpentan-2-one",
+    "Title": "Methyl Isobutyl Ketone"
+   }
+  },
+  {
+   "list": "II",
+   "tier": "amber",
+   "n": 11,
+   "name": "Sodium permanganate",
+   "lookup": "sodium permanganate",
+   "code": 6588,
+   "family": [],
+   "pubchem": {
+    "cid": 23673458,
+    "n_cids": 1,
+    "CID": 23673458,
+    "MolecularFormula": "MnNaO4",
+    "SMILES": "[O-][Mn](=O)(=O)=O.[Na+]",
+    "ConnectivitySMILES": "[O-][Mn](=O)(=O)=O.[Na+]",
+    "InChIKey": "WPWYHBSOACXYBB-UHFFFAOYSA-N",
+    "IUPACName": "sodium permanganate",
+    "Title": "Sodium Permanganate"
+   }
+  }
+ ]
+}

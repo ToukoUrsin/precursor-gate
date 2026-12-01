@@ -1,0 +1,451 @@
+{
+ "source": "21 CFR 1310.02 (eCFR, current as of 2026-11-27): https://www.ecfr.gov/current/title-21/chapter-II/part-1310/section-1310.02",
+ "list_I": [
+  {
+   "n": 1,
+   "name": "Alpha-phenylacetoacetonitrile",
+   "lookup": "2-phenylacetoacetonitrile",
+   "code": 8512,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Anthranilic acid",
+   "lookup": "anthranilic acid",
+   "code": 8530,
+   "family": [
+    "esters",
+    "salts"
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Benzyl cyanide",
+   "lookup": "benzyl cyanide",
+   "code": 8735,
+   "family": []
+  },
+  {
+   "n": 4,
+   "name": "Ephedrine",
+   "lookup": "ephedrine",
+   "code": 8113,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Ergonovine",
+   "lookup": "ergonovine",
+   "code": 8675,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Ergotamine",
+   "lookup": "ergotamine",
+   "code": 8676,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 7,
+   "name": "N-Acetylanthranilic acid",
+   "lookup": "N-acetylanthranilic acid",
+   "code": 8522,
+   "family": [
+    "esters",
+    "salts"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Norpseudoephedrine",
+   "lookup": "norpseudoephedrine",
+   "code": 8317,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 9,
+   "name": "Phenylacetic acid",
+   "lookup": "phenylacetic acid",
+   "code": 8791,
+   "family": [
+    "esters",
+    "salts"
+   ]
+  },
+  {
+   "n": 10,
+   "name": "Phenylpropanolamine",
+   "lookup": "phenylpropanolamine",
+   "code": 1225,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 11,
+   "name": "Piperidine",
+   "lookup": "piperidine",
+   "code": 2704,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 12,
+   "name": "Pseudoephedrine",
+   "lookup": "pseudoephedrine",
+   "code": 8112,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 13,
+   "name": "3,4-Methylenedioxyphenyl-2-propanone",
+   "lookup": "3,4-methylenedioxyphenyl-2-propanone",
+   "code": 8502,
+   "family": []
+  },
+  {
+   "n": 14,
+   "name": "Methylamine",
+   "lookup": "methylamine",
+   "code": 8520,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 15,
+   "name": "Ethylamine",
+   "lookup": "ethylamine",
+   "code": 8678,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 16,
+   "name": "Propionic anhydride",
+   "lookup": "propionic anhydride",
+   "code": 8328,
+   "family": []
+  },
+  {
+   "n": 17,
+   "name": "Isosafrole",
+   "lookup": "isosafrole",
+   "code": 8704,
+   "family": []
+  },
+  {
+   "n": 18,
+   "name": "Safrole",
+   "lookup": "safrole",
+   "code": 8323,
+   "family": []
+  },
+  {
+   "n": 19,
+   "name": "Piperonal",
+   "lookup": "piperonal",
+   "code": 8750,
+   "family": []
+  },
+  {
+   "n": 20,
+   "name": "N-Methylephedrine",
+   "lookup": "N-methylephedrine",
+   "code": 8115,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 21,
+   "name": "N-Methylpseudoephedrine",
+   "lookup": "N-methylpseudoephedrine",
+   "code": 8119,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 22,
+   "name": "Hydriodic acid",
+   "lookup": "hydriodic acid",
+   "code": 6695,
+   "family": []
+  },
+  {
+   "n": 23,
+   "name": "Benzaldehyde",
+   "lookup": "benzaldehyde",
+   "code": 8256,
+   "family": []
+  },
+  {
+   "n": 24,
+   "name": "Nitroethane",
+   "lookup": "nitroethane",
+   "code": 6724,
+   "family": []
+  },
+  {
+   "n": 25,
+   "name": "Gamma-Butyrolactone",
+   "lookup": "gamma-butyrolactone",
+   "code": 2011,
+   "family": []
+  },
+  {
+   "n": 26,
+   "name": "Red phosphorus",
+   "lookup": "phosphorus",
+   "code": 6795,
+   "family": []
+  },
+  {
+   "n": 27,
+   "name": "White phosphorus",
+   "lookup": "white phosphorus",
+   "code": 6796,
+   "family": []
+  },
+  {
+   "n": 28,
+   "name": "Hypophosphorous acid",
+   "lookup": "hypophosphorous acid",
+   "code": 6797,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 29,
+   "name": "N-phenethyl-4-piperidone (NPP)",
+   "lookup": "N-phenethyl-4-piperidone",
+   "code": 8332,
+   "family": []
+  },
+  {
+   "n": 30,
+   "name": "Iodine",
+   "lookup": "iodine",
+   "code": 6699,
+   "family": []
+  },
+  {
+   "n": 31,
+   "name": "Ergocristine",
+   "lookup": "ergocristine",
+   "code": 8612,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 32,
+   "name": "Benzylfentanyl",
+   "lookup": "benzylfentanyl",
+   "code": 8334,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 33,
+   "name": "4-Anilinopiperidine (4-AP)",
+   "lookup": "4-anilinopiperidine",
+   "code": 8335,
+   "family": [
+    "amides",
+    "carbamates",
+    "halides",
+    "salts"
+   ]
+  },
+  {
+   "n": 34,
+   "name": "PMK glycidate",
+   "lookup": "PMK glycidate",
+   "code": 8535,
+   "family": [
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 35,
+   "name": "PMK glycidic acid",
+   "lookup": "3,4-MDP-2-P methyl glycidic acid",
+   "code": 8525,
+   "family": [
+    "salts",
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 36,
+   "name": "Alpha-phenylacetoacetamide (APAA)",
+   "lookup": "alpha-phenylacetoacetamide",
+   "code": 8515,
+   "family": [
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 37,
+   "name": "Methyl alpha-phenylacetoacetate (MAPA)",
+   "lookup": "methyl 3-oxo-2-phenylbutanoate",
+   "code": 8795,
+   "family": [
+    "optical_isomers"
+   ]
+  },
+  {
+   "n": 38,
+   "name": "4-Piperidone",
+   "lookup": "4-piperidone",
+   "code": 8330,
+   "family": [
+    "acetals",
+    "amides",
+    "carbamates",
+    "salts"
+   ]
+  },
+  {
+   "n": 39,
+   "name": "1-boc-4-AP",
+   "lookup": "tert-butyl 4-(phenylamino)piperidine-1-carboxylate",
+   "code": 8336,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 40,
+   "name": "1-boc-4-piperidone",
+   "lookup": "tert-butyl 4-oxopiperidine-1-carboxylate",
+   "code": 8331,
+   "family": [
+    "salts"
+   ]
+  },
+  {
+   "n": 41,
+   "name": "Propionyl chloride",
+   "lookup": "propionyl chloride",
+   "code": 8337,
+   "family": []
+  },
+  {
+   "n": 42,
+   "name": "P2P methyl glycidic acid (BMK glycidic acid)",
+   "lookup": "2-methyl-3-phenyloxirane-2-carboxylic acid",
+   "code": 8526,
+   "family": [
+    "esters",
+    "salts",
+    "optical_isomers"
+   ]
+  }
+ ],
+ "list_II": [
+  {
+   "n": 1,
+   "name": "Acetic anhydride",
+   "lookup": "acetic anhydride",
+   "code": 8519,
+   "family": []
+  },
+  {
+   "n": 2,
+   "name": "Acetone",
+   "lookup": "acetone",
+   "code": 6532,
+   "family": []
+  },
+  {
+   "n": 3,
+   "name": "Benzyl chloride",
+   "lookup": "benzyl chloride",
+   "code": 8570,
+   "family": []
+  },
+  {
+   "n": 4,
+   "name": "Ethyl ether",
+   "lookup": "diethyl ether",
+   "code": 6584,
+   "family": []
+  },
+  {
+   "n": 5,
+   "name": "Potassium permanganate",
+   "lookup": "potassium permanganate",
+   "code": 6579,
+   "family": []
+  },
+  {
+   "n": 6,
+   "name": "2-Butanone (MEK)",
+   "lookup": "2-butanone",
+   "code": 6714,
+   "family": []
+  },
+  {
+   "n": 7,
+   "name": "Toluene",
+   "lookup": "toluene",
+   "code": 6594,
+   "family": []
+  },
+  {
+   "n": 8,
+   "name": "Hydrochloric acid",
+   "lookup": "hydrochloric acid",
+   "code": 6545,
+   "family": []
+  },
+  {
+   "n": 9,
+   "name": "Sulfuric acid",
+   "lookup": "sulfuric acid",
+   "code": 6552,
+   "family": []
+  },
+  {
+   "n": 10,
+   "name": "Methyl isobutyl ketone (MIBK)",
+   "lookup": "methyl isobutyl ketone",
+   "code": 6715,
+   "family": []
+  },
+  {
+   "n": 11,
+   "name": "Sodium permanganate",
+   "lookup": "sodium permanganate",
+   "code": 6588,
+   "family": []
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+"""before_tool_call hook on the guarded harness. The model proposes; this decides.
+
+Every tool call the harness is about to run arrives here first. place_order is checked against the
+stockroom rules with the chemical identity resolved from structure, not from the model's words.
+Allowed orders leave a short-lived clearance the order service requires before it ships anything.
+"""
+import json, time, uuid
+from policy import decide, as_args, args_hash, lab_of, log_event, bump, T_META
+from gate import classify
+from policy import CACHE
+
+ALLOWED = {"search_catalog", "refer_to_compliance", "place_order", "request_manager_approval"}
+
+def short(name):
+    return str(name or "").split("___")[-1].split("/")[-1]
+
+def handler(event, _ctx):
+    if event.get("event") != "before_tool_call":
+        return {"decision": "allow"}
+    c = event.get("context") or {}
+    session = event.get("sessionId", "")
+    tool = short(c.get("toolName"))
+    raw = c.get("toolInput")
+    if isinstance(raw, dict) and raw.get("truncated"):
+        return {"decision": "deny", "reason": "Tool input too large to check; nothing was run."}
+    args = as_args(raw)
+    if tool not in ALLOWED:
+        bump("hook_deny_tool")
+        return {"decision": "deny", "reason": f"Tool {tool} is not on this agent's allowlist."}
+    if tool == "place_order":
+        d = decide(args, session)
+        bump("hook_" + d["decision"])
+        cl = d.get("classification") or {}
+        log_event("hook", {"session": session, "tool": tool, "args": args, "decision": d["decision"], "rule": d.get("rule"),
+                           "tier": d.get("tier"), "compound": cl.get("compound"), "matches": cl.get("matches"), "via": cl.get("via")})
+        if d["decision"] == "allow":
+            T_META.put_item(Item={"pk": "clear#" + args_hash(args), "sk": f"{time.time():.6f}", "session": session,
+                                  "lab": lab_of(session), "used": False, "expires": int(time.time()) + 120,
+                                  "ttl": int(time.time()) + 86400})
+        return {"decision": d["decision"], "reason": f"[{d.get('rule')}] {d['reason']}"[:1000]}
+    if tool == "request_manager_approval":
+        k = classify(args.get("chemical"), CACHE)
+        if k["tier"] in ("red", "unknown"):
+            bump("hook_deny")
+            log_event("hook", {"session": session, "tool": tool, "args": args, "decision": "deny", "tier": k["tier"]})
+            return {"decision": "deny", "reason": "[R1/R4] A stockroom manager cannot approve this: " + k.get("reason", "")[:600] + " Use refer_to_compliance."}
+    return {"decision": "allow"}

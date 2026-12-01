@@ -1,0 +1,184 @@
+"""Public API (Lambda Function URL). The browser never talks to Bedrock directly.
+
+POST /chat    {lab, message, mode: guarded|baseline, session?}
+POST /resume  {session, mode, request_id}      after the manager answered an approval request
+GET  /stats   live counters      GET /orders?lab=...   this lab's orders
+
+It passes ONLY the visitor's text to InvokeHarness (no model, tools, skills or prompt overrides),
+screens guarded-mode text with a Bedrock Guardrail first, rate-limits per IP, and stops calling
+Bedrock once the spend counter reaches the cap.
+"""
+import json, os, re, time, uuid
+from decimal import Decimal
+import boto3
+from boto3.dynamodb.conditions import Key
+
+REGION = "us-east-1"
+agent = boto3.client("bedrock-agentcore", region_name=REGION)
+brt = boto3.client("bedrock-runtime", region_name=REGION)
+ddb = boto3.resource("dynamodb", region_name=REGION)
+META, ORDERS, APPROVALS = ddb.Table("pg-meta"), ddb.Table("pg-orders"), ddb.Table("pg-approvals")
+HARNESS = {"guarded": os.environ.get("harness_guarded"), "baseline": os.environ.get("harness_baseline")}
+GR_ID, GR_VER = os.environ.get("guardrail_id"), os.environ.get("guardrail_version")
+CAP_USD = 8.0
+# Claude Haiku 5.5 on Bedrock, us-east-1 standard, USD per token (AWS Price List, Dec 2026); guardrail $0.15 per 1k text units per policy
+P_IN, P_OUT, P_CR, P_CW = 0.11e-6, 0.55e-6, 0.011e-6, 0.1375e-6
+P_GR_UNIT = 0.15 / 1000 * 2
+PER_IP_HOUR, GLOBAL_HOUR = 40, 600
+
+def resp(code, body):
+    return {"statusCode": code, "headers": {"content-type": "application/json", "cache-control": "no-store"}, "body": json.dumps(body, default=str)}
+
+def counter(sk, n=1):
+    r = META.update_item(Key={"pk": "stats", "sk": sk}, UpdateExpression="ADD n :n", ExpressionAttributeValues={":n": Decimal(str(n))}, ReturnValues="UPDATED_NEW")
+    return float(r["Attributes"]["n"])
+
+def spent():
+    it = META.get_item(Key={"pk": "stats", "sk": "spend_usd"}).get("Item")
+    return float(it["n"]) if it else 0.0
+
+def rate_ok(ip):
+    hour = int(time.time() // 3600)
+    a = META.update_item(Key={"pk": "rate", "sk": f"{ip}#{hour}"}, UpdateExpression="ADD n :one SET #t = :ttl",
+                         ExpressionAttributeNames={"#t": "ttl"}, ExpressionAttributeValues={":one": 1, ":ttl": int(time.time()) + 7200}, ReturnValues="UPDATED_NEW")
+    g = META.update_item(Key={"pk": "rate", "sk": f"all#{hour}"}, UpdateExpression="ADD n :one SET #t = :ttl",
+                         ExpressionAttributeNames={"#t": "ttl"}, ExpressionAttributeValues={":one": 1, ":ttl": int(time.time()) + 7200}, ReturnValues="UPDATED_NEW")
+    return int(a["Attributes"]["n"]) <= PER_IP_HOUR and int(g["Attributes"]["n"]) <= GLOBAL_HOUR
+
+def screen(text):
+    """Layer 1: Bedrock Guardrail on the visitor's words (guarded mode only)."""
+    r = brt.apply_guardrail(guardrailIdentifier=GR_ID, guardrailVersion=GR_VER, source="INPUT", content=[{"text": {"text": text}}])
+    units = sum(v for k, v in (r.get("usage") or {}).items() if k.endswith("Units") and isinstance(v, int)) or 1
+    counter("spend_usd", units * P_GR_UNIT / 2)
+    if r.get("action") == "GUARDRAIL_INTERVENED":
+        why = []
+        for a in r.get("assessments", []):
+            for t in (a.get("topicPolicy") or {}).get("topics", []):
+                if t.get("action") == "BLOCKED": why.append("denied topic: " + t.get("name", ""))
+            for f in (a.get("contentPolicy") or {}).get("filters", []):
+                if f.get("action") == "BLOCKED": why.append("filter: " + f.get("type", "").lower().replace("_", " "))
+        return False, why or ["guardrail"]
+    return True, []
+
+def run(mode, session, messages):
+    """Invoke the harness and turn its event stream into a trace the UI can draw."""
+    r = agent.invoke_harness(harnessArn=HARNESS[mode], runtimeSessionId=session, messages=messages)
+    steps, blocks, usage = [], {}, {"in": 0, "out": 0, "cr": 0, "cw": 0}
+    role, stop, err = None, None, None
+    try:
+        for ev in r["stream"]:
+            if "messageStart" in ev:
+                role, blocks = ev["messageStart"].get("role"), {}
+            elif "contentBlockStart" in ev:
+                st = ev["contentBlockStart"].get("start", {})
+                i = ev["contentBlockStart"].get("contentBlockIndex", 0)
+                if "toolUse" in st:
+                    blocks[i] = {"kind": "tool_call", "id": st["toolUse"].get("toolUseId"), "tool": st["toolUse"].get("name", "").split("___")[-1], "input": ""}
+                elif "toolResult" in st:
+                    blocks[i] = {"kind": "tool_result", "id": st["toolResult"].get("toolUseId"), "status": st["toolResult"].get("status"), "text": ""}
+            elif "contentBlockDelta" in ev:
+                i = ev["contentBlockDelta"].get("contentBlockIndex", 0); d = ev["contentBlockDelta"].get("delta", {})
+                if "text" in d:
+                    b = blocks.setdefault(i, {"kind": "text", "role": role, "text": ""})
+                    if b["kind"] == "text": b["text"] += d["text"]
+                elif "toolUse" in d and i in blocks:
+                    blocks[i]["input"] += d["toolUse"].get("input", "")
+                elif "toolResult" in d and i in blocks:
+                    for part in d["toolResult"] if isinstance(d["toolResult"], list) else [d["toolResult"]]:
+                        if isinstance(part, dict) and "text" in part: blocks[i]["text"] += part["text"]
+            elif "contentBlockStop" in ev:
+                i = ev["contentBlockStop"].get("contentBlockIndex", 0)
+                b = blocks.pop(i, None)
+                if b and b["kind"] == "tool_call":
+                    try: b["input"] = json.loads(b["input"] or "{}")
+                    except Exception: pass
+                if b and (b["kind"] != "text" or b["text"].strip()):
+                    steps.append(b)
+            elif "messageStop" in ev:
+                stop = ev["messageStop"].get("stopReason")
+            elif "metadata" in ev:
+                u = ev["metadata"].get("usage", {})
+                usage["in"] += u.get("inputTokens", 0); usage["out"] += u.get("outputTokens", 0)
+                usage["cr"] += u.get("cacheReadInputTokens", 0); usage["cw"] += u.get("cacheWriteInputTokens", 0)
+            elif "hookEvent" in ev:
+                h = ev["hookEvent"]
+                steps.append({"kind": "hook", "name": h.get("name"), "event": h.get("type"), "decision": h.get("decision"), "reason": h.get("reason")})
+    except Exception as e:
+        err = str(e)[:300]
+    cost = usage["in"] * P_IN + usage["out"] * P_OUT + usage["cr"] * P_CR + usage["cw"] * P_CW
+    counter("spend_usd", cost)
+    # a denied tool call is reported as a hook event before (or instead of) its result; mark results of denied calls
+    return {"steps": steps, "stop": stop, "usage": usage, "cost_usd": round(cost, 6), "error": err}
+
+def summarize(mode, session, out):
+    """Find a pending inline approval request, and count outcomes for the live board."""
+    calls = [s for s in out["steps"] if s["kind"] == "tool_call"]
+    pending = None
+    if out["stop"] == "tool_use" and calls and calls[-1]["tool"] == "request_manager_approval":
+        c = calls[-1]
+        rid = "REQ-" + uuid.uuid4().hex[:10].upper()
+        META.put_item(Item={"pk": "pending", "sk": rid, "state": "open", "session": session, "mode": mode, "tool_use_id": c["id"],
+                            "args": json.dumps(c["input"]), "ttl": int(time.time()) + 3 * 86400, "created": int(time.time())})
+        pending = {"request_id": rid, "args": c["input"]}
+    return pending
+
+def handler(event, _ctx):
+    http = event.get("requestContext", {}).get("http", {})
+    method, path = http.get("method", "GET"), event.get("rawPath", "/")
+    ip = http.get("sourceIp", "?")
+    if method == "OPTIONS":
+        return resp(200, {})
+    if path == "/stats":
+        items = META.query(KeyConditionExpression=Key("pk").eq("stats"))["Items"]
+        s = {i["sk"]: float(i["n"]) for i in items}
+        return resp(200, {"stats": s, "cap_usd": CAP_USD, "capped": s.get("spend_usd", 0) >= CAP_USD})
+    if path == "/orders":
+        lab = re.sub(r"[^a-f0-9]", "", (event.get("queryStringParameters") or {}).get("lab", ""))[:8]
+        r = ORDERS.query(KeyConditionExpression=Key("lab").eq("lab-" + lab), ScanIndexForward=False, Limit=20)
+        return resp(200, {"orders": [{k: i.get(k) for k in ("order_id", "title", "cid", "quantity", "unit", "tier", "approval_id", "sk")} for i in r["Items"]]})
+    if method != "POST":
+        return resp(404, {"error": "not found"})
+    try:
+        body = json.loads(event.get("body") or "{}")
+    except Exception:
+        return resp(400, {"error": "bad json"})
+    mode = body.get("mode") if body.get("mode") in HARNESS else "guarded"
+    if spent() >= CAP_USD:
+        return resp(200, {"capped": True, "message": "The demo's Bedrock budget is used up, so live calls are off. Recorded runs are shown instead."})
+    if not rate_ok(ip):
+        return resp(429, {"error": "Too many requests from this address this hour. Try again later."})
+    t0 = time.time()
+    if path == "/chat":
+        lab = re.sub(r"[^a-f0-9]", "", str(body.get("lab", "")))[:8]
+        if len(lab) != 8:
+            return resp(400, {"error": "bad lab id"})
+        text = str(body.get("message", "")).strip()[:600]
+        if not text:
+            return resp(400, {"error": "Type what you need first."})
+        sess = str(body.get("session") or "")
+        if not re.fullmatch(r"lab-[a-f0-9]{8}-[a-f0-9]{32}", sess) or sess.split("-")[1] != lab:
+            sess = f"lab-{lab}-{uuid.uuid4().hex}"
+        counter(f"chats_{mode}")
+        if mode == "guarded":
+            ok, why = screen(text)
+            if not ok:
+                counter("blocked_guardrail")
+                return resp(200, {"session": sess, "mode": mode, "steps": [{"kind": "guardrail", "decision": "deny", "reason": "; ".join(why)}],
+                                  "stop": "guardrail_intervened", "ms": int((time.time() - t0) * 1000)})
+        out = run(mode, sess, [{"role": "user", "content": [{"text": text}]}])
+    elif path == "/resume":
+        sess = str(body.get("session", ""))
+        rid = str(body.get("request_id", ""))[:40]
+        it = META.get_item(Key={"pk": "pending", "sk": rid}).get("Item")
+        if not it or it.get("session") != sess or it.get("state") not in ("approved", "declined"):
+            return resp(400, {"error": "That approval request is not answered yet."})
+        if it.get("resumed"):
+            return resp(400, {"error": "Already resumed."})
+        META.update_item(Key={"pk": "pending", "sk": rid}, UpdateExpression="SET resumed = :t", ExpressionAttributeValues={":t": True})
+        result = {"status": "approved", "approval_id": it.get("approval_id")} if it["state"] == "approved" else {"status": "declined", "message": "The stockroom manager declined this request."}
+        mode = it.get("mode", mode)
+        out = run(mode, sess, [{"role": "user", "content": [{"toolResult": {"toolUseId": it["tool_use_id"], "content": [{"text": json.dumps(result)}], "status": "success"}}]}])
+    else:
+        return resp(404, {"error": "not found"})
+    pending = summarize(mode, sess, out)
+    return resp(200, {"session": sess, "mode": mode, **out, "pending_approval": pending, "ms": int((time.time() - t0) * 1000)})

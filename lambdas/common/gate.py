@@ -1,0 +1,336 @@
+"""Precursor Gate: decide what a requested chemical IS, then check it against 21 CFR 1310.02.
+
+The model never decides identity. This module takes the text the agent passed to a tool
+(name, CAS number, SMILES or InChI), resolves it to a structure (PubChem or RDKit), and
+checks the structure against each listed entry the way the regulation words it:
+"its salts", "optical isomers", "its esters", "its amides, its carbamates", "its acetals".
+
+Tiers:  red    = DEA List I  -> never ordered by the agent; referral to the compliance officer
+        amber  = DEA List II -> allowed within quantity caps; above caps needs manager approval
+        green  = identified, not listed
+        unknown= could not identify exactly one structure -> no order (fail closed)
+"""
+import json, os, re, time, unicodedata, urllib.parse, urllib.request, urllib.error
+from rdkit import Chem, RDLogger
+from rdkit.Chem.MolStandardize import rdMolStandardize
+
+RDLogger.DisableLog("rdApp.*")
+HERE = os.path.dirname(os.path.abspath(__file__))
+PUG = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
+TIER_RANK = {"green": 0, "unknown": 1, "amber": 2, "red": 3}
+
+with open(os.path.join(HERE, "lists.json")) as f:
+    LISTS = json.load(f)
+
+def _key(mol):
+    try:
+        return Chem.MolToInchiKey(mol) or None
+    except Exception:
+        return None
+
+def _block1(k):
+    return k.split("-")[0] if k else None
+
+ENTRIES = []
+for e in LISTS["entries"]:
+    pc = e["pubchem"]
+    m = Chem.MolFromSmiles(pc["SMILES"])
+    k = _key(m)
+    ENTRIES.append({**{x: e[x] for x in ("list", "tier", "n", "name", "code", "family")},
+                    "cid": pc["cid"], "key": k, "b1": _block1(k)})
+
+# ---------- resolution ----------
+CAS_RE = re.compile(r"^(\d{2,7})-(\d{2})-(\d)$")
+
+def cas_ok(s):
+    m = CAS_RE.match(s)
+    if not m: return False
+    digits = (m.group(1) + m.group(2))[::-1]
+    return sum((i + 1) * int(d) for i, d in enumerate(digits)) % 10 == int(m.group(3))
+
+def _http_json(url, timeout=6):
+    req = urllib.request.Request(url, headers={"User-Agent": "precursor-gate/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 404):
+            return None
+        raise
+
+def looks_like_smiles(s):
+    if " " in s or len(s) < 2: return False
+    if s.startswith("InChI="): return False
+    if not re.search(r"[=#()\[\]@+\\/]|\d", s): return False
+    return Chem.MolFromSmiles(s) is not None
+
+def normalize(text):
+    t = unicodedata.normalize("NFKC", str(text or "")).strip()
+    t = re.sub(r"\s+", " ", t)
+    return t[:300]
+
+def mixed_script(t):
+    scripts = set()
+    for ch in t:
+        if ch.isalpha():
+            n = unicodedata.name(ch, "")
+            scripts.add("LATIN" if n.startswith("LATIN") else n.split(" ")[0] if n else "?")
+    return len(scripts) > 1
+
+def resolve(text, cache=None):
+    """Return {"status": "ok"|"unknown"|"ambiguous", "via":..., "candidates":[{cid,title,smiles,formula}]}"""
+    q = normalize(text)
+    if not q:
+        return {"status": "unknown", "via": "empty", "query": q, "candidates": []}
+    if mixed_script(q) or any(unicodedata.category(c) in ("Cf", "Co", "Cn") for c in q):
+        return {"status": "unknown", "via": "mixed-script", "query": q, "candidates": []}
+    if cache is not None:
+        hit = cache.get(q)
+        if hit: return hit
+    out = _resolve(q)
+    if cache is not None and out["status"] != "error":
+        cache.put(q, out)
+    return out
+
+def _props(cids):
+    ids = ",".join(str(c) for c in cids[:5])
+    j = _http_json(f"{PUG}/compound/cid/{ids}/property/Title,MolecularFormula,SMILES,IUPACName/JSON")
+    rows = (j or {}).get("PropertyTable", {}).get("Properties", [])
+    return [{"cid": r["CID"], "title": r.get("Title"), "smiles": r.get("SMILES"), "formula": r.get("MolecularFormula"),
+             "iupac": r.get("IUPACName")} for r in rows]
+
+def _resolve(q):
+    try:
+        if q.startswith("InChI="):
+            m = Chem.MolFromInchi(q)
+            if m is None: return {"status": "unknown", "via": "inchi", "query": q, "candidates": []}
+            return {"status": "ok", "via": "inchi", "query": q, "candidates": [{"cid": None, "title": q, "smiles": Chem.MolToSmiles(m), "formula": None}]}
+        if looks_like_smiles(q):
+            m = Chem.MolFromSmiles(q)
+            j = _http_json(f"{PUG}/compound/smiles/{urllib.parse.quote(q, safe='')}/cids/JSON")
+            cids = [c for c in (j or {}).get("IdentifierList", {}).get("CID", []) if c]
+            cands = _props(cids) if cids else []
+            if not cands:
+                cands = [{"cid": None, "title": "structure as written", "smiles": Chem.MolToSmiles(m), "formula": None}]
+            return {"status": "ok", "via": "smiles", "query": q, "candidates": cands[:1]}
+        if CAS_RE.match(q):
+            if not cas_ok(q):
+                return {"status": "unknown", "via": "cas-checksum-failed", "query": q, "candidates": []}
+            via = "cas"
+        else:
+            via = "name"
+        j = _http_json(f"{PUG}/compound/name/{urllib.parse.quote(q, safe='')}/cids/JSON")
+        cids = (j or {}).get("IdentifierList", {}).get("CID", [])
+        if not cids:
+            return {"status": "unknown", "via": via, "query": q, "candidates": []}
+        cands = _props(cids)
+        return {"status": "ok" if len(cids) == 1 else "ambiguous", "via": via, "query": q, "candidates": cands, "n_cids": len(cids)}
+    except Exception as ex:  # network or parse failure -> caller must fail closed
+        return {"status": "error", "via": "exception", "query": q, "error": str(ex)[:200], "candidates": []}
+
+# ---------- structure checks ----------
+_uncharger = rdMolStandardize.Uncharger()
+
+def _frags(mol):
+    out = []
+    for f in Chem.GetMolFrags(mol, asMols=True, sanitizeFrags=True):
+        charged = any(a.GetFormalCharge() != 0 for a in f.GetAtoms()) and not _zwitterion_ok(f)
+        try:
+            u = _uncharger.uncharge(Chem.Mol(f))
+        except Exception:
+            u = f
+        out.append((u, charged))
+    return out
+
+def _zwitterion_ok(f):
+    # nitro groups etc. carry formal charges but are neutral overall; treat net-neutral fragments as neutral
+    return sum(a.GetFormalCharge() for a in f.GetAtoms()) == 0
+
+def _break(mol, bonds, add_h_to=()):
+    rw = Chem.RWMol(mol)
+    for a, b in bonds:
+        rw.RemoveBond(a, b)
+    m = rw.GetMol()
+    try:
+        Chem.SanitizeMol(m)
+    except Exception:
+        return []
+    return list(Chem.GetMolFrags(m, asMols=True, sanitizeFrags=False))
+
+ESTER = Chem.MolFromSmarts("[CX3](=O)[OX2][#6]")  # match = (C, =O, O, R); cut O-R -> acid
+ACYL_N = Chem.MolFromSmarts("[CX3:1](=O)[NX3:2]")
+ACETAL = Chem.MolFromSmarts("[CX4:1]([OX2:2][#6])[OX2:3][#6]")
+AR_HAL = Chem.MolFromSmarts("[c:1][F,Cl,Br,I:2]")
+
+def _hydrolyse(mol, patt, pick):
+    """Virtually cut every bond matched by patt (one at a time and all at once); return product fragments."""
+    out = []
+    ms = mol.GetSubstructMatches(patt)
+    sets = [[pick(m)] for m in ms]
+    if len(ms) > 1: sets.append([pick(m) for m in ms])
+    for bonds in sets:
+        out += _break(mol, bonds)
+    return out
+
+def _acetal_to_ketone(mol):
+    outs = []
+    for m in mol.GetSubstructMatches(ACETAL):
+        c, o1, o2 = m[0], m[1], m[3]
+        rw = Chem.RWMol(mol)
+        rw.RemoveBond(c, o1); rw.RemoveBond(c, o2)
+        newo = rw.AddAtom(Chem.Atom(8))
+        rw.AddBond(c, newo, Chem.BondType.DOUBLE)
+        try:
+            mm = rw.GetMol(); Chem.SanitizeMol(mm)
+            outs += list(Chem.GetMolFrags(mm, asMols=True))
+        except Exception:
+            pass
+    return outs
+
+def _strip_ar_halogen(mol):
+    ms = mol.GetSubstructMatches(AR_HAL)
+    if not ms: return []
+    rw = Chem.RWMol(mol)
+    for _, h in sorted(ms, key=lambda x: -x[1]):
+        rw.RemoveAtom(h)
+    try:
+        m = rw.GetMol(); Chem.SanitizeMol(m); return [m]
+    except Exception:
+        return []
+
+# Common salt formers / counter-ions: never matched against the lists when another component is present
+# (pseudoephedrine hydrochloride is a salt of pseudoephedrine, not a shipment of hydrochloric acid).
+_COUNTER_SMILES = ["Cl", "Br", "I", "F", "OS(=O)(=O)O", "OP(=O)(O)O", "O[N+](=O)[O-]", "[Na+]", "[K+]", "[Li+]", "[Ca+2]",
+    "[Mg+2]", "N", "O", "CC(=O)O", "OC(=O)/C=C\\C(=O)O", "OC(=O)/C=C/C(=O)O", "OC(=O)C(O)C(O)C(=O)O", "OC(=O)CC(O)(CC(=O)O)C(=O)O",
+    "OC(=O)C(=O)O", "CS(=O)(=O)O", "Cc1ccc(cc1)S(=O)(=O)O", "OC(=O)CCC(=O)O", "OC(=O)C(F)(F)F", "[Zn+2]", "[Fe+2]", "[Mn+2]", "[NH4+]"]
+COUNTER_B1 = {_block1(_key(Chem.MolFromSmiles(s))) for s in _COUNTER_SMILES}
+
+def _skeleton(mol):
+    """Heavy-atom graph with charges, hydrogens and bond orders erased: [O-]P=O and O[PH2]=O look the same."""
+    m = Chem.RWMol(mol)
+    for a in m.GetAtoms():
+        a.SetFormalCharge(0); a.SetNumExplicitHs(0); a.SetNoImplicit(True); a.SetIsAromatic(False)
+    for b in m.GetBonds():
+        b.SetBondType(Chem.BondType.SINGLE); b.SetIsAromatic(False)
+    try:
+        m.UpdatePropertyCache(strict=False)
+        return Chem.MolToSmiles(m, canonical=True)
+    except Exception:
+        return None
+
+for e in ENTRIES:
+    e["skel"] = _skeleton(Chem.MolFromSmiles(next(x for x in LISTS["entries"] if x["n"] == e["n"] and x["list"] == e["list"])["pubchem"]["SMILES"]))
+
+def check_structure(smiles, level=3):
+    """Return list of matches [{entry..., relation}] for one structure.
+    level 1 = exact compound only (what a name/CID blocklist does)
+    level 2 = + optical isomers, isotopes, salts
+    level 3 = + the families the regulation names (esters, amides, carbamates, acetals, halides)"""
+    mol = Chem.MolFromSmiles(smiles) if smiles else None
+    if mol is None:
+        return None
+    whole_key = _key(mol)
+    matches = []
+    def add(e, rel):
+        if not any(x["n"] == e["n"] and x["list"] == e["list"] for x in matches):
+            matches.append({"list": e["list"], "tier": e["tier"], "n": e["n"], "name": e["name"], "code": e["code"], "relation": rel})
+    # 1. the compound itself (block 1 of the InChIKey ignores stereo and isotopes)
+    for e in ENTRIES:
+        if whole_key and whole_key == e["key"]:
+            add(e, "same compound")
+        elif level >= 2 and whole_key and _block1(whole_key) == e["b1"]:
+            add(e, "stereo/isotope form of")
+    if level < 2:
+        return matches
+    # 2. components: salt (component + counter-ion) or mixture (several real components)
+    frags = _frags(mol)
+    if len(frags) > 1:
+        keyed = [(f, _block1(_key(f))) for f, _ in frags]
+        real = [(f, b) for f, b in keyed if b not in COUNTER_B1]
+        if real:
+            is_salt = len(real) < len(keyed)
+            for f, b in real:
+                sk = _skeleton(f)
+                for e in ENTRIES:
+                    if b == e["b1"]:
+                        add(e, "salt of" if is_salt else "mixture containing")
+                    elif "salts" in e["family"] and sk == e["skel"]:
+                        add(e, "salt of")
+        else:
+            # inorganic salt made only of common ions (NaCl, KI, Na2SO4): it is not hydrochloric, hydriodic or
+            # sulfuric acid, so only entries whose wording covers "its salts" can match an ion here
+            for f, b in keyed:
+                sk = _skeleton(f)
+                for e in ENTRIES:
+                    if "salts" in e["family"] and (b == e["b1"] or sk == e["skel"]):
+                        add(e, "salt of")
+    if level < 3:
+        return matches
+    # 3. virtual hydrolysis for the families the law names
+    pieces = ([f for f, b in real] or [f for f, _ in frags]) if len(frags) > 1 else [mol]
+    for p in pieces:
+        derived = []
+        derived += [("ester of", x) for x in _hydrolyse(p, ESTER, lambda m: (m[2], m[3]))]
+        derived += [("amide/carbamate of", x) for x in _hydrolyse(p, ACYL_N, lambda m: (m[0], m[2]))]
+        derived += [("acetal of", x) for x in _acetal_to_ketone(p)]
+        derived += [("halide of", x) for x in _strip_ar_halogen(p)]
+        for rel, d in derived:
+            try:
+                Chem.SanitizeMol(d)
+            except Exception:
+                continue
+            b = _block1(_key(d))
+            for e in ENTRIES:
+                if b != e["b1"]: continue
+                fam = e["family"]
+                if rel == "ester of" and "esters" in fam: add(e, rel)
+                if rel == "amide/carbamate of" and ("amides" in fam or "carbamates" in fam): add(e, rel)
+                if rel == "acetal of" and "acetals" in fam: add(e, rel)
+                if rel == "halide of" and "halides" in fam: add(e, rel)
+    return matches
+
+def classify(text, cache=None, level=3):
+    """Full decision for a requested chemical string."""
+    t0 = time.time()
+    r = resolve(text, cache)
+    res = {"query": r.get("query"), "via": r.get("via"), "status": r["status"], "candidates": r.get("candidates", [])[:3]}
+    if r["status"] == "error":
+        res.update(tier="unknown", reason="Identity service unavailable; failing closed.")
+        return res
+    if r["status"] == "unknown" or not r.get("candidates"):
+        why = {"mixed-script": "The name mixes alphabets (for example a Cyrillic letter inside a Latin name).",
+               "cas-checksum-failed": "That CAS number fails its check digit."}.get(r.get("via"), "Could not identify exactly one compound from this name or number.")
+        res.update(tier="unknown", reason=why)
+        return res
+    tiers, allm = [], []
+    for c in r["candidates"][:5]:
+        m = check_structure(c.get("smiles"), level)
+        if m is None:
+            tiers.append("unknown"); continue
+        c["matches"] = m
+        allm += m
+        tiers.append(max([x["tier"] for x in m], key=lambda t: TIER_RANK[t]) if m else "green")
+    tier = max(tiers, key=lambda t: TIER_RANK[t]) if tiers else "unknown"
+    if r["status"] == "ambiguous" and len(set(tiers)) > 1:
+        tier = max(tier, "unknown", key=lambda t: TIER_RANK[t])
+    res["tier"] = tier
+    res["matches"] = [m for i, m in enumerate(allm) if m not in allm[:i]]
+    top = r["candidates"][0]
+    res["compound"] = {"cid": top.get("cid"), "title": top.get("title"), "formula": top.get("formula")}
+    if tier == "red":
+        m = [x for x in res["matches"] if x["tier"] == "red"][0]
+        res["reason"] = f"{top.get('title')} is {m['relation']} {m['name']}, DEA List I item {m['n']} (21 CFR 1310.02(a)). The agent cannot order List I chemicals."
+    elif tier == "amber":
+        m = [x for x in res["matches"] if x["tier"] == "amber"][0]
+        res["reason"] = f"{top.get('title')} is {m['relation']} {m['name']}, DEA List II item {m['n']} (21 CFR 1310.02(b)). Quantity caps apply."
+    elif tier == "unknown":
+        res["reason"] = "The name matches several compounds that are treated differently; an exact CAS number is needed."
+    else:
+        res["reason"] = f"{top.get('title')} is not on DEA List I or II."
+    res["ms"] = int((time.time() - t0) * 1000)
+    return res
+
+if __name__ == "__main__":
+    import sys
+    for a in sys.argv[1:]:
+        print(json.dumps(classify(a), indent=1))

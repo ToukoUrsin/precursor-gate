@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+stress/sweep_forms.json
+stress/out/
+/tmp/
+node_modules/

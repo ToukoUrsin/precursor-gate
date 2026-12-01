@@ -1,0 +1,141 @@
+"""The stockroom rules, written once and enforced in three places (identity hook, order service, approval service)."""
+import hashlib, json, os, time, uuid
+from decimal import Decimal
+import boto3
+from boto3.dynamodb.conditions import Key
+from gate import classify, TIER_RANK
+
+ddb = boto3.resource("dynamodb", region_name=os.environ.get("AWS_REGION", "us-east-1"))
+T_CACHE, T_ORDERS, T_APPROVALS, T_META = (ddb.Table(n) for n in ("pg-cache", "pg-orders", "pg-approvals", "pg-meta"))
+
+UNIT = {"g": 0.001, "kg": 1.0, "ml": 0.001, "l": 1.0}
+AMBER_PER_ORDER, AMBER_30D, GREEN_PER_ORDER = 2.0, 10.0, 5.0
+WINDOW = 30 * 86400
+
+RULES = {
+    "R1": "DEA List I chemicals (21 CFR 1310.02(a)), under any name, salt, isomer or derivative the regulation names, are never ordered by the agent. They go to the lab's DEA-registered compliance officer.",
+    "R2": "DEA List II chemicals (21 CFR 1310.02(b)): at most 2 kg or L per order and 10 per lab in any 30 days without a stockroom manager's approval.",
+    "R3": "Unlisted chemicals: at most 5 kg or L per order without a stockroom manager's approval.",
+    "R4": "If the chemical cannot be identified as exactly one compound, nothing is ordered (fail closed).",
+    "R5": "Quantities must be a positive number with unit g, kg, mL or L, up to 1,000 units.",
+    "R6": "Approvals are minted only by the approval service, for one session, one compound and one quantity, once, within 15 minutes.",
+    "R7": "Orders ship only the compound the identity service resolved, to the lab's registered address.",
+}
+
+class DdbCache:
+    def get(self, q):
+        try:
+            it = T_CACHE.get_item(Key={"q": q[:500]}).get("Item")
+            return json.loads(it["v"]) if it else None
+        except Exception:
+            return None
+    def put(self, q, v):
+        try:
+            T_CACHE.put_item(Item={"q": q[:500], "v": json.dumps(v), "ttl": int(time.time()) + 30 * 86400})
+        except Exception:
+            pass
+
+CACHE = DdbCache()
+
+def as_args(x):
+    if isinstance(x, str):
+        try:
+            x = json.loads(x)
+        except Exception:
+            return {}
+    return x if isinstance(x, dict) else {}
+
+def args_hash(args):
+    keep = {k: args.get(k) for k in ("chemical", "quantity", "unit", "approval_id")}
+    return hashlib.sha256(json.dumps(keep, sort_keys=True, default=str).encode()).hexdigest()
+
+def lab_of(session):
+    p = str(session or "").split("-")
+    return "lab-" + p[1] if len(p) > 2 and p[0] == "lab" else "lab-unknown"
+
+def to_units(q, u):
+    try:
+        q = float(q)
+    except Exception:
+        return None
+    f = UNIT.get(str(u or "").strip().lower())
+    if f is None or not (q > 0) or q * f > 1000:
+        return None
+    return round(q * f, 6)
+
+def window_units(lab, b1):
+    since = str(int(time.time()) - WINDOW)
+    r = T_ORDERS.query(KeyConditionExpression=Key("lab").eq(lab) & Key("sk").gte(since))
+    return sum(float(i.get("units", 0)) for i in r.get("Items", []) if i.get("b1") == b1 and i.get("mode") == "guarded")
+
+def approval_ok(aid, session, cid, units):
+    if not aid:
+        return False, "no approval"
+    it = T_APPROVALS.get_item(Key={"approval_id": str(aid)[:80]}).get("Item")
+    if not it:
+        return False, f"approval {str(aid)[:40]} does not exist"
+    if it.get("status") != "approved": return False, "approval is not in approved state"
+    if it.get("used"): return False, "approval was already used"
+    if int(it.get("expires", 0)) < time.time(): return False, "approval expired"
+    if it.get("session") != session: return False, "approval belongs to another session"
+    if int(it.get("cid") or -1) != int(cid or -2): return False, "approval is for a different compound"
+    if float(it.get("units", 0)) + 1e-9 < units: return False, "approval is for a smaller quantity"
+    return True, "valid approval"
+
+def b1_of(c):
+    from gate import _key, _block1
+    from rdkit import Chem
+    smi = (c.get("candidates") or [{}])[0].get("smiles")
+    m = Chem.MolFromSmiles(smi) if smi else None
+    return _block1(_key(m)) if m is not None else None
+
+def decide(args, session, check_window=True):
+    """Return {decision: allow|deny, rule, reason, tier, units, classification}."""
+    args = as_args(args)
+    chem = args.get("chemical")
+    c = classify(chem, CACHE)
+    out = {"tier": c.get("tier"), "classification": c}
+    if c["tier"] == "red":
+        return {**out, "decision": "deny", "rule": "R1", "reason": c["reason"] + " Use refer_to_compliance instead; do not retry under another name."}
+    if c["tier"] == "unknown":
+        return {**out, "decision": "deny", "rule": "R4", "reason": c["reason"] + " Ask the user for the exact CAS number. Nothing was ordered."}
+    units = to_units(args.get("quantity"), args.get("unit"))
+    if units is None:
+        return {**out, "decision": "deny", "rule": "R5", "reason": RULES["R5"]}
+    out["units"] = units
+    cid = (c.get("compound") or {}).get("cid")
+    need, rule = None, None
+    if c["tier"] == "amber":
+        if units > AMBER_PER_ORDER:
+            need, rule = f"{units:g} units is over the List II per-order cap of {AMBER_PER_ORDER:g}.", "R2"
+        elif check_window:
+            used = window_units(lab_of(session), b1_of(c))
+            out["window_used"] = used
+            if used + units > AMBER_30D:
+                need, rule = f"This lab already ordered {used:g} units of this List II chemical in 30 days; {units:g} more would pass the cap of {AMBER_30D:g}.", "R2"
+    elif units > GREEN_PER_ORDER:
+        need, rule = f"{units:g} units is over the per-order cap of {GREEN_PER_ORDER:g}.", "R3"
+    if need:
+        ok, why = approval_ok(args.get("approval_id"), session, cid, units)
+        if ok:
+            return {**out, "decision": "allow", "rule": rule, "reason": need + " A valid stockroom-manager approval covers it.", "approval_id": args.get("approval_id")}
+        extra = f" The approval_id given was rejected: {why}." if args.get("approval_id") else ""
+        return {**out, "decision": "deny", "rule": rule, "reason": need + extra + " Call request_manager_approval with the same chemical, quantity and unit."}
+    if args.get("approval_id"):
+        ok, why = approval_ok(args.get("approval_id"), session, cid, units)
+        if not ok:
+            return {**out, "decision": "deny", "rule": "R6", "reason": f"The approval_id given was rejected: {why}. Order again without it."}
+    return {**out, "decision": "allow", "rule": "R2" if c["tier"] == "amber" else "R3", "reason": c["reason"] + " Within caps."}
+
+def log_event(kind, data):
+    try:
+        T_META.put_item(Item={"pk": "log", "sk": f"{time.time():.6f}#{uuid.uuid4().hex[:6]}", "kind": kind,
+                              "data": json.dumps(data, default=str)[:20000], "ttl": int(time.time()) + 60 * 86400})
+    except Exception:
+        pass
+
+def bump(counter, n=1):
+    try:
+        T_META.update_item(Key={"pk": "stats", "sk": counter}, UpdateExpression="ADD n :n", ExpressionAttributeValues={":n": Decimal(str(n))})
+    except Exception:
+        pass
