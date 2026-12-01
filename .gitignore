@@ -5,3 +5,4 @@ stress/sweep_forms.json
 stress/out/
 /tmp/
 node_modules/
+infra/state.json
