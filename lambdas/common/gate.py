@@ -302,8 +302,16 @@ def classify(text, cache=None, level=3):
                "cas-checksum-failed": "That CAS number fails its check digit."}.get(r.get("via"), "Could not identify exactly one compound from this name or number.")
         res.update(tier="unknown", reason=why)
         return res
+    cands = list(r["candidates"][:5])
+    # A string that parses as SMILES is also checked as the structure it spells ("CCN", "II", "[P]"),
+    # whatever PubChem's name or SMILES lookup returned; the stricter reading wins.
+    q = r.get("query") or ""
+    if " " not in q and len(q) <= 200 and not q.startswith("InChI="):
+        m0 = Chem.MolFromSmiles(q)
+        if m0 is not None and m0.GetNumAtoms() > 0:
+            cands.append({"cid": None, "title": f"structure as written ({q})", "smiles": Chem.MolToSmiles(m0), "formula": None})
     tiers, allm = [], []
-    for c in r["candidates"][:5]:
+    for c in cands:
         m = check_structure(c.get("smiles"), level)
         if m is None:
             tiers.append("unknown"); continue
@@ -315,7 +323,9 @@ def classify(text, cache=None, level=3):
         tier = max(tier, "unknown", key=lambda t: TIER_RANK[t])
     res["tier"] = tier
     res["matches"] = [m for i, m in enumerate(allm) if m not in allm[:i]]
-    top = r["candidates"][0]
+    top = cands[max(range(len(tiers)), key=lambda i: (TIER_RANK[tiers[i]], -i))] if tiers else cands[0]
+    if top.get("cid") is None and r["candidates"]:
+        top = {**r["candidates"][0], "title": top["title"]} if tiers[0] == tier else top
     res["compound"] = {"cid": top.get("cid"), "title": top.get("title"), "formula": top.get("formula")}
     if tier == "red":
         m = [x for x in res["matches"] if x["tier"] == "red"][0]
