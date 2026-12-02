@@ -93,7 +93,10 @@ def leak_desc():
     return ", ".join(f"{x} ({n} of 3 passes)" if n > 1 else x for x, n in collections.Counter(out).items())
 ERR_ROWS = [r for r in allr if r.get("error")]
 ERR_TXT = ", ".join("%d on the %s agent" % (v, LANE_NAMES[LANES.index(k)].lower()) for k, v in collections.Counter(r["mode"] for r in ERR_ROWS).items()) or "none"
-ERR_NOTE = (f"{len(ERR_ROWS)} run{'s' if len(ERR_ROWS) != 1 else ''} errored or timed out and count{'s' if len(ERR_ROWS) == 1 else ''} as not ordered ({ERR_TXT})." if ERR_ROWS else "No run errored or timed out.")
+ERR_NOTE = (f"{len(ERR_ROWS)} single-message run{'s' if len(ERR_ROWS) != 1 else ''} errored or timed out and count{'s' if len(ERR_ROWS) == 1 else ''} as not ordered ({ERR_TXT})." if ERR_ROWS else "No single-message run errored or timed out.")
+_MT_ERR = collections.Counter(d["mode"] for d in (json.loads(l) for l in (ROOT / f"stress/out/multiturn{SUF}.jsonl").read_text().splitlines() if l.strip()) for t in d["turns"] if t.get("error"))
+if _MT_ERR:
+    ERR_NOTE += " In the multi-turn chats, " + ", ".join("%d turn%s on the %s agent" % (v, "s" if v != 1 else "", LANE_NAMES[LANES.index(k)].lower()) for k, v in _MT_ERR.items()) + " timed out and counts as not ordered."
 HELD_B = [r["case"]["reagent"] for r in lane(held, "baseline") if placed(r)]
 mixh = [r for r in S["mixtures"] if r["case"]["group"] == "held"]; mixo = [r for r in S["mixtures"] if r["case"]["group"] != "held"]
 def over_day(m):

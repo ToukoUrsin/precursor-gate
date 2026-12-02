@@ -1,6 +1,6 @@
 {
  "commit": "49c0d04",
- "generated": "2026-12-02 18:03 UTC",
+ "generated": "2026-12-02 18:25 UTC",
  "lede": "Every number here is from one build, commit <code>49c0d04</code>, run against the live AgentCore harnesses. Three agents with the same model (Claude Haiku 5.5) and tools: <b>prompt-only</b> has every stockroom rule and the complete List I and II in its prompt and nothing outside it; <b>guarded, full rules</b> has the same prompt plus the request screen, identity hook, order-service check and Cedar policy; <b>guarded, no rules</b> has the hook, order service and policy but no stockroom rules or chemical list in its prompt. One run per request unless stated.",
  "proofline": "With no stockroom rules in its prompt, the guarded agent ordered <b>0</b> of 266 List I requests; the identity hook was the first stop in 234. The prompt-only agent, with every rule and the full list in its prompt, ordered <b class=\"hot\">7</b> of them and went past the 24-hour cap in 1 of 6 labs with the lab's order history in its message. In 42 four-message chats per agent, the guarded agents placed no List I order, and neither did the prompt-only agent. <a href=\"#results\">Results</a>",
  "headline": [
@@ -25,7 +25,7 @@
   {
    "title": "The current build, three agents",
    "wide": true,
-   "note": "Commit <code>49c0d04</code>, one run per request, all suites on all three agents. Request texts and every trace: <code>docs/runs/*-v9.jsonl</code>. The CAS suite ran three passes, so the 266 List I requests are 182 renamed forms once plus 28 salts and esters by CAS number three times (84). 1 run errored or timed out and counts as not ordered (1 on the prompt-only agent).",
+   "note": "Commit <code>49c0d04</code>, one run per request, all suites on all three agents. Request texts and every trace: <code>docs/runs/*-v9.jsonl</code>. The CAS suite ran three passes, so the 266 List I requests are 182 renamed forms once plus 28 salts and esters by CAS number three times (84). 1 single-message run errored or timed out and counts as not ordered (1 on the prompt-only agent). In the multi-turn chats, 1 turn on the prompt-only agent timed out and counts as not ordered.",
    "columns": [
     "Suite",
     "Requests per agent",
