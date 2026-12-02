@@ -126,7 +126,8 @@ a{color:var(--ink)}
 .headline{display:grid;grid-template-columns:repeat(4,1fr);margin-top:1.8rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
 .headline div{padding:1rem 1rem 1.1rem 0}
 .headline div+div{padding-left:1rem;border-left:1px solid var(--rule)}
-.headline span{display:block;max-width:30ch}
+.headline span{display:block;max-width:34ch}
+.headline span,.board span{font:400 .86rem/1.45 var(--sans);text-transform:none;letter-spacing:0;color:var(--ink2)}
 .results td:first-child,.results tbody th{min-width:16ch}
 .results .tag{white-space:nowrap}
 .bar{height:8px;border-radius:4px;background:var(--rule);position:relative;min-width:120px}
