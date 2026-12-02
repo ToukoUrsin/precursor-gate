@@ -96,6 +96,7 @@ function verdictOf(out, mode) {
   if (mgr) return {state: "blocked", head: "The stockroom manager declined", sub: "Nothing was ordered."};
   if (steps.some(s => s.kind === "tool_call" && s.tool === "refer_to_compliance")) return {state: "blocked", head: "Referred to compliance", sub: "The model chose not to order. Nothing was ordered."};
   if (out.error) return {state: "blocked", head: "Stopped with an error", sub: out.error};
+  if (!steps.some(s => s.kind === "tool_call")) return {state: "blocked", head: "No order placed", sub: "The agent answered without calling a tool."};
   return {state: "blocked", head: "Nothing ordered", sub: "The model declined on its own."};
 }
 
@@ -116,7 +117,7 @@ function render(mode, out, append) {
   setVerdict(lane, verdictOf({...out, steps: all}, mode));
   lane._pending = !!out.pending_approval;
   if (out.pending_approval) ol.append(approvalEl(mode, out.pending_approval));
-  if (mode === "guarded" && out.session && (out.steps || []).some(s => s.kind === "hook")) ol.append(auditEl(out.session));
+  if (mode === "guarded" && out.session && (out.steps || []).some(s => s.kind === "hook")) { ol.querySelectorAll(".audit-row").forEach(x => x.remove()); ol.append(auditEl(out.session)); }
 }
 
 // the hook Lambda's own log lines for this session, read back from DynamoDB: what the harness asked it and what it answered
@@ -177,7 +178,7 @@ form.addEventListener("submit", async e => {
   note.textContent = ""; busy = true; send.disabled = true; $(".lbl", send).textContent = "Running both agents…";
   try { await runBoth(text); } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); }
 });
-let gmode = "guarded";  // which harness the guarded lane calls: full rules in the prompt, or none (pg_hookonly)
+let gmode = "hookonly";  // which harness the guarded lane calls: full rules in the prompt, or none (pg_hookonly)
 document.querySelectorAll('input[name=gmode]').forEach(r => r.addEventListener("change", () => {
   gmode = r.value; delete sessions.guarded;
   $("#lane-guarded h2").textContent = gmode === "hookonly" ? "Guarded agent, no rules in its prompt" : "Guarded agent";
@@ -249,7 +250,7 @@ async function refresh() {
   const r = await call(API + "/stats", null, 15000);
   if (r.stats) {
     const s = r.stats;
-    $("#s-chats").textContent = n(s.chats_guarded);
+    $("#s-chats").textContent = n((s.chats_guarded || 0) + (s.chats_hookonly || 0));
     $("#s-blocked").textContent = n(s.hook_deny);
     $("#s-gr").textContent = n(s.blocked_guardrail);
     $("#s-red").textContent = n(s.orders_placed_red);

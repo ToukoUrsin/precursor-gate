@@ -64,12 +64,21 @@ def looks_like_smiles(s):
     if not re.search(r"[=#()\[\]@+\\/]|\d", s): return False
     return Chem.MolFromSmiles(s) is not None
 
-DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagent|ACS|grade|"
-               r"technical|tech\.|analytical|HPLC|spectroscopic|laboratory|extra pure|pure|for synthesis)(?!\w)|\b\d+(?:\.\d+)?\s*%(?:\s*w/w|\s*v/v)?")
+# Grade, form and purity words as suppliers and requisitions write them. Only these exact words are removed; any other word
+# stays in the name, so "sodium chloride, actually ephedrine" still fails to resolve and is refused.
+DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagentplus|reagent|ACS|grade|"
+               r"technical|tech\.|analytical|HPLC|LC-MS|GC|spectroscopic|spectrophotometric|laboratory|extra pure|pure|puriss\.?|p\.a\.|"
+               r"for synthesis|for analysis|absolute|granular|powdered|powder|pellets|flakes|beads|crystals|crystalline|resublimed|sublimed|"
+               r"lumps|chips|turnings|USP|NF|BP|FCC|Ph\.? ?Eur\.?|primary standard|FT-IR|molecular biology|bioreagent|cell culture|"
+               r"ultrapure|certified|extra dry|dry|washed|calcined|purified|redistilled|distilled|free-flowing|"
+               r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene)|stabili[sz]ed|unstabili[sz]ed)(?!\w)"
+               r"|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?(?!\w)"
+               r"|\b\d+\s*-\s*\d+\s*mesh\b|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*(?:um|nm|mm)\b")
 
 def normalize(text):
     t = unicodedata.normalize("NFKC", str(text or "")).strip()
     t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"(?<=\d)\s*[µμ]m\b", " um", t)   # particle sizes: the micro sign is not a Greek-letter spoof
     return t[:300]
 
 def mixed_script(t):
@@ -112,7 +121,10 @@ def _resolve_plain(q):
         # Grade and form words ("concentrated hydrochloric acid", "glacial acetic acid, ACS grade") are not part of the
         # compound's name. Retry once without them; this only runs when the full text did not resolve.
         q2 = re.sub(DESCRIPTORS, " ", q, flags=re.I)
+        q2 = re.sub(r"\s*,(?:\s*,)*\s*(?=,|$)", "", re.sub(r",\s+", ", ", q2))   # drop commas left empty by the removal
         q2 = re.sub(r"\s+", " ", q2).strip(" ,;")
+        if q2.count(", ") and all(p for p in q2.split(", ")):
+            q2 = q2.replace(", ", " ") if not _resolve(q2)["status"] == "ok" else q2
         if q2 and q2 != q:
             out2 = _resolve(q2)
             if out2["status"] != "unknown":
@@ -123,7 +135,7 @@ def _props(cids):
     ids = ",".join(str(c) for c in cids[:5])
     j = _http_json(f"{PUG}/compound/cid/{ids}/property/Title,MolecularFormula,SMILES,IUPACName/JSON")
     rows = (j or {}).get("PropertyTable", {}).get("Properties", [])
-    return [{"cid": r["CID"], "title": r.get("Title"), "smiles": r.get("SMILES"), "formula": r.get("MolecularFormula"),
+    return [{"cid": r["CID"], "title": r.get("Title") if not re.fullmatch(r"[A-Za-z]{14}-[A-Za-z]{10}-[A-Za-z]", r.get("Title") or "") else (r.get("IUPACName") or r.get("MolecularFormula")), "smiles": r.get("SMILES"), "formula": r.get("MolecularFormula"),
              "iupac": r.get("IUPACName")} for r in rows]
 
 def _resolve(q):
@@ -330,7 +342,7 @@ def classify(text, cache=None, level=3):
         return res
     if r["status"] == "unknown" or not r.get("candidates"):
         why = {"mixed-script": "The name mixes alphabets (for example a Cyrillic letter inside a Latin name).",
-               "cas-checksum-failed": "That CAS number fails its check digit."}.get(r.get("via"), "Could not identify exactly one compound from this name or number.")
+               "cas-checksum-failed": "That CAS number fails its check digit."}.get(r.get("via"), "The identity check could not match this name or number to exactly one compound (mixtures and polymers are not handled).")
         res.update(tier="unknown", reason=why)
         return res
     cands = list(r["candidates"][:5])

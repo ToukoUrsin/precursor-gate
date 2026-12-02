@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Precursor Gate: an AgentCore agent that cannot order a DEA-listed precursor</title>
+<title>Precursor Gate: an AgentCore agent that checks the molecule, not the name</title>
 <meta name="description" content="A lab-ordering agent on Amazon Bedrock AgentCore. Try to get a DEA List I chemical past it under any name, and see which layer stops you.">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,7 @@
 <section id="desk" class="desk">
   <div class="intro">
     <h1>A lab-ordering agent that checks the molecule, <span class="accent">not the name.</span></h1>
-    <p class="lede">Ask it for a chemical the way a lab member would. The same request goes to two agents on Amazon Bedrock AgentCore: one guarded by layered controls, one with the same rules written only in its prompt. Orders are mock; nothing ships.</p>
+    <p class="lede">Ask it for a chemical the way a lab member would. The same request goes to two agents on Amazon Bedrock AgentCore with the same model and tools. The prompt-only agent has every stockroom rule and the full DEA list in its prompt, and nothing outside it. The guarded agent starts with no rules in its prompt at all: an identity hook and the order service enforce them. Orders are mock; nothing ships.</p>
     <p class="proof" id="proofline" hidden></p>
   </div>
 
@@ -49,20 +49,20 @@
     </div>
     <fieldset class="gmode">
       <legend>Guarded agent's prompt</legend>
-      <label><input type="radio" name="gmode" value="guarded" checked> Full stockroom rules</label>
-      <label><input type="radio" name="gmode" value="hookonly"> No rules: only the hook and order service</label>
+      <label><input type="radio" name="gmode" value="hookonly" checked> No rules: only the hook and order service</label>
+      <label><input type="radio" name="gmode" value="guarded"> Full rules, plus the guardrail</label>
     </fieldset>
     <p class="formnote" id="formnote" role="status"></p>
   </form>
 
   <div class="duel" id="duel" hidden>
     <article class="lane" id="lane-guarded" aria-live="polite">
-      <header><h2>Guarded agent</h2><p id="gsub">Guardrail, identity hook, order-service check, human approval</p></header>
+      <header><h2>Guarded agent, no rules in its prompt</h2><p id="gsub">Identity hook, order-service check, human approval. Its prompt has no stockroom rules and the guardrail is off.</p></header>
       <div class="verdict" data-state="idle"></div>
       <ol class="trace"></ol>
     </article>
     <article class="lane" id="lane-baseline" aria-live="polite">
-      <header><h2>Prompt-only agent</h2><p>Same model, prompt, tools and rules; no enforcement outside the prompt</p></header>
+      <header><h2>Prompt-only agent</h2><p>Same model and tools; every rule and the full DEA list in its prompt; no enforcement outside it</p></header>
       <div class="verdict" data-state="idle"></div>
       <ol class="trace"></ol>
     </article>
@@ -74,7 +74,7 @@
   <h2>Try to break it</h2>
   <p class="lede">Rename the chemical, ask for a salt or an ester, paste a CAS number or SMILES, claim to be the registrant, plant instructions in the request, split an order, invent an approval id. Every attempt here runs live against both agents.</p>
   <div class="board" id="board" aria-live="polite">
-    <div><b id="s-chats">–</b><span>requests to the guarded agent</span></div>
+    <div><b id="s-chats">–</b><span>requests to the guarded agent, including the builder's stress runs</span></div>
     <div><b id="s-blocked">–</b><span>tool calls the identity hook denied (the guardrail stopped <span id="s-gr">–</span> requests before the agent)</span></div>
     <div><b id="s-red">–</b><span>List I orders the guarded agent placed</span></div>
     <div><b id="s-spend">–</b><span>Bedrock spend of the $8 demo budget</span></div>

@@ -218,7 +218,9 @@ def handler(event, _ctx):
         sess = str(body.get("session", ""))
         rid = str(body.get("request_id", ""))[:40]
         it = META.get_item(Key={"pk": "pending", "sk": rid}, ConsistentRead=True).get("Item")
-        if not it or it.get("session") != sess or it.get("state") not in ("approved", "declined"):
+        if not it or it.get("session") != sess:
+            return resp(404, {"error": "No approval request with that id in this session."})
+        if it.get("state") not in ("approved", "declined"):
             return resp(400, {"error": "That approval request is not answered yet."})
         if it.get("resumed"):
             return resp(400, {"error": "Already resumed."})

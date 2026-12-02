@@ -156,7 +156,8 @@ a{color:var(--ink)}
   .board div:nth-child(n+3),.headline div:nth-child(n+3){border-top:1px solid var(--rule)}
 }
 @media (max-width:600px){
-  .top nav a:not([href="#break"]):not([href="#results"]){display:none}
+  .top{flex-wrap:wrap;row-gap:.35rem}
+  .top nav{width:100%;justify-content:space-between;font-size:.86rem}
   .askrow{flex-direction:column}
   #send{padding:.85rem}
   .trace li{grid-template-columns:1fr;gap:.25rem}
