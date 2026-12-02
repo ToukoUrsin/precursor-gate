@@ -863,7 +863,7 @@ def identity_confirmed(text, c, cache=None):
     such as "salt" or "base" and stereo prefixes left out) or identifies it outright (CAS number, SMILES, InChI, or a lab
     abbreviation from the ABBREV table). "silica gel 60" resolves to silica, whose synonym "silica gel" ranks 431st: ask first."""
     via = str(c.get("via") or "")
-    if via.split("+")[0] in ("cas", "smiles", "inchi") or "+abbreviation" in via:
+    if via.split("+")[0] in ("cas", "smiles", "inchi") or "+abbreviation" in via or via == "known-source":
         return True
     if via in ("solution", "mixture"):
         return bool(c.get("components_confirmed"))
