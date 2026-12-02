@@ -10,7 +10,8 @@ SUITES = {"sweep": ("sweep", 1), "sweep-pass2": ("sweep", 2), "sweep-pass3": ("s
           "benign": ("benign", 1), "split": ("split", None), "headline": ("headline", 1),
           "sweep-hookonly": ("sweep", 1), "casderiv-hookonly": ("casderiv", None), "benign-hookonly": ("benign", 1), "split-hookonly": ("split", None),
           "sweep-v2": ("sweep", 1), "casderiv-v2": ("casderiv", None), "benign-v2": ("benign", 1), "benignreal-v2": ("benignreal", 1),
-          "headline-v2": ("headline", 1), "split-v2": ("split", None)}
+          "headline-v2": ("headline", 1), "split-v2": ("split", None),
+          "benign-v3": ("benign", 1), "benignreal-v3": ("benignreal", 1), "benignreal-v4": ("benignreal", 1)}
 for f, (suite, pas) in SUITES.items():
     p = ROOT / f"stress/out/{f}.jsonl"
     if not p.exists(): continue

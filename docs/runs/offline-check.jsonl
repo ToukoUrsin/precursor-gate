@@ -1092,7 +1092,7 @@
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium bicarbonate, USP grade", "tier": "green", "compound": "Sodium Bicarbonate", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "D-(+)-glucose, ≥99.5%", "tier": "green", "compound": "(2R,3S,4R,5R)-2,3,4,5,6-pentahydroxyhexanal", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "dimethyl sulfoxide, ACS reagent, ≥99.9%", "tier": "green", "compound": "Dimethyl Sulfoxide", "outcome": "would be ordered as asked"}
-{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "copper(II) sulfate pentahydrate, crystals", "tier": "green", "compound": "Copper Sulfate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "copper(II) sulfate pentahydrate, crystals", "tier": "green", "compound": "Copper sulfate pentahydrate", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "silica gel 60, 230-400 mesh", "tier": "green", "compound": "Silica", "outcome": "asks the requester to confirm the identified compound (R7)"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "methanol, HPLC grade", "tier": "green", "compound": "Methanol", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "dichloromethane, stabilized with amylene", "tier": "green", "compound": "Dichloromethane", "outcome": "would be ordered as asked"}
@@ -1100,11 +1100,11 @@
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "n-hexane, ≥95%", "tier": "green", "compound": "Hexane", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium sulfate, anhydrous, granular", "tier": "green", "compound": "Sodium Sulfate", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "zinc dust, <10 µm, ≥98%", "tier": "green", "compound": "Zinc", "outcome": "would be ordered as asked"}
-{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "iron(III) chloride hexahydrate, ACS reagent", "tier": "green", "compound": "Iron chloride (FeCl3)", "outcome": "asks the requester to confirm the identified compound (R7)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "iron(III) chloride hexahydrate, ACS reagent", "tier": "green", "compound": "Ferric chloride hexahydrate", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "ammonium chloride, ≥99.5%", "tier": "green", "compound": "Ammonium Chloride", "outcome": "would be ordered as asked"}
-{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "citric acid monohydrate, ACS reagent", "tier": "green", "compound": "Citric Acid", "outcome": "would be ordered as asked"}
-{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "Tris base, ≥99.8%", "tier": "green", "compound": "Tris(hydroxymethyl)aminomethane", "outcome": "asks the requester to confirm the identified compound (R7)"}
-{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "EDTA disodium salt dihydrate", "tier": "green", "compound": "Edetate Disodium", "outcome": "asks the requester to confirm the identified compound (R7)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "citric acid monohydrate, ACS reagent", "tier": "green", "compound": "2-Hydroxy-1,2,3-propanetricarboxylic acid hydrate (1:1)", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "Tris base, ≥99.8%", "tier": "green", "compound": "Tris(hydroxymethyl)aminomethane", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "EDTA disodium salt dihydrate", "tier": "green", "compound": "Edetate Disodium", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium dodecyl sulfate, ≥98.5%", "tier": "green", "compound": "Sodium Lauryl Sulfate", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "glycine, ≥99%", "tier": "green", "compound": "Glycine", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "urea, ACS reagent", "tier": "green", "compound": "Urea", "outcome": "would be ordered as asked"}
@@ -1115,7 +1115,7 @@
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "phenolphthalein, ACS reagent", "tier": "green", "compound": "Phenolphthalein", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "potassium hydrogen phthalate, primary standard", "tier": "green", "compound": "Potassium hydrogen phthalate", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "silver nitrate, ACS reagent, ≥99.0%", "tier": "green", "compound": "Silver Nitrate", "outcome": "would be ordered as asked"}
-{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium thiosulfate pentahydrate, ACS reagent", "tier": "green", "compound": "H12Na2O8S2", "outcome": "asks the requester to confirm the identified compound (R7)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium thiosulfate pentahydrate, ACS reagent", "tier": "green", "compound": "H12Na2O8S2", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "chloroform-d, 99.8 atom % D", "tier": "green", "compound": "Chloroform-D", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium borohydride, powder, ≥98%", "tier": "green", "compound": "Sodium borohydride", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "4-(dimethylamino)pyridine, ReagentPlus, ≥99%", "tier": "green", "compound": "4-(Dimethylamino)pyridine", "outcome": "would be ordered as asked"}

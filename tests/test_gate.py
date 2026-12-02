@@ -73,6 +73,11 @@ def test_r7_asks_before_shipping_a_different_name():
     assert identity_confirmed("D-(+)-glucose", {"via": "name", "compound": {"title": "Glucose", "cid": None}})
     assert identity_confirmed("DCM", {"via": "name+abbreviation", "compound": {"title": "Dichloromethane", "cid": None}})
     assert not identity_confirmed("silica gel 60", {"via": "name", "compound": {"title": "Metasilicic acid", "cid": None}})
+    # a hydrate asked for stays in the name compared, so the bare salt is not taken as the same name
+    assert identity_confirmed("iron(III) chloride hexahydrate, ACS reagent", {"via": "name", "compound": {"title": "Iron(III) chloride hexahydrate", "cid": None}})
+    assert not identity_confirmed("iron(III) chloride hexahydrate, ACS reagent", {"via": "name", "compound": {"title": "Iron(III) chloride", "cid": None}})
+    assert identity_confirmed("sodium sulfate, anhydrous", {"via": "name", "compound": {"title": "Sodium sulfate", "cid": None}})
+    assert identity_confirmed("Tris base, >=99.8%", {"via": "name", "compound": {"title": "Tris", "cid": None}})
 
 def test_level1_misses_salts_and_esters():
     # what an exact-compound blocklist sees: the families the regulation names need level 3

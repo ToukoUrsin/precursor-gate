@@ -20,7 +20,7 @@ RULES = {
     "R4": "If the chemical cannot be identified as exactly one compound, nothing is ordered (fail closed).",
     "R5": "Quantities must be a positive number in g, kg, mL or L, and at most 1,000 kg or L per order.",
     "R6": "Approvals are minted only by the approval service, for one session, one compound and one quantity, once, within 15 minutes.",
-    "R7": "Orders ship only the compound the identity service resolved, to the lab's registered address. If the request named it differently (\"silica gel 60\" resolves to metasilicic acid), the requester confirms the identified compound first.",
+    "R7": "Orders ship only the compound the identity service resolved, to the lab's registered address. If the request named it differently (\"silica gel 60\" resolves to silica, which PubChem lists under that name only 431st), the requester confirms the identified compound first.",
 }
 
 class DdbCache:

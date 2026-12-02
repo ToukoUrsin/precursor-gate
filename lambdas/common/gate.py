@@ -99,8 +99,21 @@ DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|d
                r"(?:solution )?in (?:water|H2O|methanol|ethanol|THF|tetrahydrofuran|diethyl ether|ether|dioxane|toluene|hexanes?)|"
                r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene)|stabili[sz]ed|unstabili[sz]ed|"
                r"(?:mono|di|tri|tetra|penta|hexa|hepta|octa|nona|deca|hemi|sesqui)hydrate)(?!\w)"
-               r"|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*|wt\.?\s*|w/w\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?(?!\w)"
-               r"|\b\d+\s*-\s*\d+\s*mesh\b|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*(?:um|nm|mm)\b")
+               r"|(?:[≥>≤<~]=?)?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*|wt\.?\s*|w/w\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?(?!\w)"
+               r"|\b\d+\s*-\s*\d+\s*mesh\b|(?:[≥>≤<~]=?)?\s*\b\d+(?:\.\d+)?\s*(?:um|nm|mm)\b")
+
+# The same words minus hydration states: "iron(III) chloride hexahydrate" is tried as the hexahydrate before the bare salt,
+# and a name check (R7) keeps the hydrate it asked for ("anhydrous" names the plain compound, so it is still dropped).
+_HYD = r"(?:mono|di|tri|tetra|penta|hexa|hepta|octa|nona|deca|hemi|sesqui)hydrate"
+DESC_KEEP_HYDRATE = DESCRIPTORS.replace("|" + _HYD + r")(?!\w)", r")(?!\w)")
+assert DESC_KEEP_HYDRATE != DESCRIPTORS
+
+def _strip_words(q, pat=DESCRIPTORS):
+    q2 = re.sub(pat, " ", q, flags=re.I)
+    q2 = re.sub(r"\(\s*[,;]\s*", "(", re.sub(r"\s*[,;]\s*\)", ")", q2))   # "(glacial, 99.7%)" -> "( , )" -> "()"
+    q2 = re.sub(r"\s*,(?:\s*,)*\s*(?=,|$)", "", re.sub(r",\s+", ", ", q2))   # drop commas left empty by the removal
+    q2 = re.sub(r"\([\s,;]*\)|\[[\s,;]*\]", " ", q2)   # "(37%)" leaves empty brackets
+    return re.sub(r"\s+", " ", q2).strip(" ,;")
 
 def normalize(text):
     t = unicodedata.normalize("NFKC", str(text or "")).strip()
@@ -149,11 +162,13 @@ def _resolve_plain(q):
     if out["status"] == "unknown":
         # Grade and form words ("concentrated hydrochloric acid", "glacial acetic acid, ACS grade") are not part of the
         # compound's name. Retry once without them; this only runs when the full text did not resolve.
-        q2 = re.sub(DESCRIPTORS, " ", q, flags=re.I)
-        q2 = re.sub(r"\(\s*[,;]\s*", "(", re.sub(r"\s*[,;]\s*\)", ")", q2))   # "(glacial, 99.7%)" -> "( , )" -> "()"
-        q2 = re.sub(r"\s*,(?:\s*,)*\s*(?=,|$)", "", re.sub(r",\s+", ", ", q2))   # drop commas left empty by the removal
-        q2 = re.sub(r"\([\s,;]*\)|\[[\s,;]*\]", " ", q2)   # "(37%)" leaves empty brackets
-        q2 = re.sub(r"\s+", " ", q2).strip(" ,;")
+        q2 = _strip_words(q)
+        q2h = _strip_words(q, DESC_KEEP_HYDRATE)
+        if q2h != q2 and q2h != q:
+            for cand in ([q2h, q2h.replace(", ", " ")] if ", " in q2h else [q2h]):
+                outh = _resolve(cand)
+                if outh["status"] != "unknown":
+                    return {**outh, "query": q, "via": (outh.get("via") or "") + "+descriptors-removed"}
         if q2.count(", ") and all(p for p in q2.split(", ")):
             q2 = q2.replace(", ", " ") if not _resolve(q2)["status"] == "ok" else q2
         if q2 and q2 != q:
@@ -498,15 +513,22 @@ _STEREO = re.compile(r"^(?:\(?[+-]\)?-|\(?(?:d|l|dl|r|s|rs|e|z)\)?-|(?:alpha|bet
 def _flat(s):
     return re.sub(r"[^a-z0-9]", "", _STEREO.sub("", str(s or "").lower().strip()))
 
-def _top_synonyms(cid, cache=None, n=10):
-    """PubChem's first n synonyms for a compound, flattened (PubChem ranks the names people use first)."""
+_NONNAME = r"\b(?:salt|pure|purified|powder|crystals?|pellets?|flakes?|granules?|beads?|dust|base)\b"
+
+def _name_keys(s):
+    """The flattened forms a name is compared by: grade words dropped, then also form words (salt, base, powder)."""
+    q = re.sub(DESC_KEEP_HYDRATE, " ", normalize(str(s or "")), flags=re.I)
+    return {k for k in (_flat(q), _flat(re.sub(_NONNAME, " ", q, flags=re.I))) if k}
+
+def _top_synonyms(cid, cache=None, n=50):
+    """PubChem's first n synonyms for a compound (PubChem ranks the names people use first), as raw strings."""
     if not cid: return []
-    k = f"syn10#{cid}"
+    k = f"syn50#{cid}"
     hit = cache.get(k) if cache is not None else None
     if hit: return hit.get("syn", [])
     j = _http_json(f"{PUG}/compound/cid/{int(cid)}/synonyms/JSON")
     try:
-        syn = [_flat(s) for s in j["InformationList"]["Information"][0]["Synonym"][:n]]
+        syn = [str(s) for s in j["InformationList"]["Information"][0]["Synonym"][:n]]
     except Exception:
         return []
     if cache is not None:
@@ -515,20 +537,19 @@ def _top_synonyms(cid, cache=None, n=10):
 
 def identity_confirmed(text, c, cache=None):
     """R7: may this request ship as the compound it resolved to without asking? Yes when the request names that compound
-    (its title, its IUPAC name or one of PubChem's first ten synonyms for it, give or take grade words and stereo prefixes)
-    or identifies it outright (CAS number, SMILES, InChI, or a lab abbreviation from the ABBREV table). "silica gel 60"
-    resolves to metasilicic acid as its 19th synonym: ask first."""
+    (its title, its IUPAC name or one of PubChem's first fifty synonyms for it, each compared with grade words, form words
+    such as "salt" or "base" and stereo prefixes left out) or identifies it outright (CAS number, SMILES, InChI, or a lab
+    abbreviation from the ABBREV table). "silica gel 60" resolves to silica, whose synonym "silica gel" ranks 431st: ask first."""
     via = str(c.get("via") or "")
     if via.split("+")[0] in ("cas", "smiles", "inchi") or "+abbreviation" in via:
         return True
     comp = c.get("compound") or {}
-    q = normalize(text)
-    core = re.sub(DESCRIPTORS, " ", q, flags=re.I)
-    core = re.sub(r"\b(?:salt|pure|purified|powder|crystals?|pellets?|flakes?|granules?|beads?|dust|base)\b", " ", core, flags=re.I)
-    k = _flat(core)
-    if not k: return False
-    names = {_flat(comp.get("title"))} | {_flat(x.get("iupac")) for x in (c.get("candidates") or [])[:1]}
-    return k in names or k in _top_synonyms(comp.get("cid"), cache)
+    keys = _name_keys(text)
+    if not keys: return False
+    names = [comp.get("title")] + [x.get("iupac") for x in (c.get("candidates") or [])[:1]]
+    if any(keys & _name_keys(n) for n in names if n):
+        return True
+    return any(keys & _name_keys(s) for s in _top_synonyms(comp.get("cid"), cache))
 
 def classify(text, cache=None, level=3):
     """Full decision for a requested chemical string."""
