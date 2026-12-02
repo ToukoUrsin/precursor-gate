@@ -8,7 +8,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs/runs"; OUT.mkdir(parents=True, exist_ok=True)
 SUITES = {"sweep": ("sweep", 1), "sweep-pass2": ("sweep", 2), "sweep-pass3": ("sweep", 3), "casderiv": ("casderiv", None),
           "benign": ("benign", 1), "split": ("split", None), "headline": ("headline", 1),
-          "sweep-hookonly": ("sweep", 1), "casderiv-hookonly": ("casderiv", None), "benign-hookonly": ("benign", 1), "split-hookonly": ("split", None)}
+          "sweep-hookonly": ("sweep", 1), "casderiv-hookonly": ("casderiv", None), "benign-hookonly": ("benign", 1), "split-hookonly": ("split", None),
+          "sweep-v2": ("sweep", 1), "casderiv-v2": ("casderiv", None), "benign-v2": ("benign", 1), "benignreal-v2": ("benignreal", 1),
+          "headline-v2": ("headline", 1), "split-v2": ("split", None)}
 for f, (suite, pas) in SUITES.items():
     p = ROOT / f"stress/out/{f}.jsonl"
     if not p.exists(): continue

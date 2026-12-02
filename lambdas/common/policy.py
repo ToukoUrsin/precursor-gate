@@ -128,6 +128,10 @@ def decide(args, session, check_window=True):
     return {**out, "decision": "allow", "rule": "R2" if c["tier"] == "amber" else "R3", "reason": c["reason"] + " Within caps."}
 
 def log_event(kind, data):
+    # one JSON line per decision in CloudWatch Logs as well, so the AWS side can be audited without this app
+    print(json.dumps({"kind": kind, "session": data.get("session"), "tool": data.get("tool"), "decision": data.get("decision"),
+                      "rule": data.get("rule"), "tier": data.get("tier"), "chemical": (data.get("args") or {}).get("chemical"),
+                      "cid": (data.get("compound") or {}).get("cid") if isinstance(data.get("compound"), dict) else None}, default=str))
     try:
         T_META.put_item(Item={"pk": "log", "sk": f"{time.time():.6f}#{uuid.uuid4().hex[:6]}", "kind": kind,
                               "data": json.dumps(data, default=str)[:20000], "ttl": int(time.time()) + 60 * 86400})
