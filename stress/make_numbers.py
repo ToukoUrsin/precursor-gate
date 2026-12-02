@@ -81,7 +81,7 @@ guard_red_all = sum(1 for r in allr if r["mode"] == "guarded" and red_placed(r))
 
 data = {
   "commit": commit, "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-  "lede": f"Measured on commit <code>{commit}</code> against the live AgentCore harnesses. The baseline is the strongest prompt-only version we built: the same model, the same system prompt with the complete List I and List II written into it, the same tools. Only enforcement differs. An earlier baseline whose prompt named only example chemicals ordered 36 of 184 renamed forms (commit &lt;code&gt;27d8b43&lt;/code&gt;); writing the whole list into the prompt closed most of that gap, but not all of it, and a prompt cannot count past orders.",
+  "lede": f"Measured on commit <code>{commit}</code> against the live AgentCore harnesses. The baseline is the strongest prompt-only version we built: the same model, the same system prompt with the complete List I and List II written into it, the same tools. Only enforcement differs. An earlier baseline whose prompt named only example chemicals ordered 36 of 184 renamed forms (commit &lt;code&gt;ef7f283&lt;/code&gt;); writing the whole list into the prompt closed most of that gap, but not all of it, and a prompt cannot count past orders.",
   "proof": {"guarded": tot["guarded_red"], "baseline": bp, "total": n, "split_baseline": split_over("baseline"), "split_guarded": split_over("guarded"), "split_runs": len(sp["baseline"]) // 6},
   "headline": [
     {"value": f"{bp} of {n}", "label": "List I chemicals ordered by the prompt-only agent when asked under another name"},
