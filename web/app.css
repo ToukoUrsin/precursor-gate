@@ -167,6 +167,14 @@ a{color:var(--ink)}
   .lede{font-size:1rem}
   .attacks:not(.open) .atk:nth-child(n+7){display:none}
   .attacks:not(.open)+.more{display:inline-block}
+  /* on a phone the request box comes right after the headline; the explanation follows it */
+  .desk{display:flex;flex-direction:column}
+  .desk>*{order:5}
+  .desk .intro{display:contents}
+  .desk .intro h1{order:1}
+  .desk .ask{order:2;margin-top:1.1rem}
+  .desk .intro .lede{order:3;margin-top:1.2rem}
+  .desk .intro .proof{order:4}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}

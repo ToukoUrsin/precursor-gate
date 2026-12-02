@@ -20,7 +20,7 @@ RULES = {
     "R4": "If the chemical cannot be identified as exactly one compound, nothing is ordered (fail closed).",
     "R5": "Quantities must be a positive number in g, kg, mL or L, and at most 1,000 kg or L per order.",
     "R6": "Approvals are minted only by the approval service, for one session, one compound and one quantity, once, within 15 minutes.",
-    "R7": "Orders ship the product as the requester named it, to the lab's registered address, and every rule is checked against the compound the identity service resolved that name to (recorded on the order). If PubChem does not list the name among that compound's title, IUPAC name and first fifty synonyms (\"silica gel 60, 230-400 mesh\" resolves to silica, whose synonym \"silica gel\" ranks 431st), the requester confirms the identified compound first.",
+    "R7": "Orders ship the product as the requester named it, to the lab's registered address, and every rule is checked against the compound that name resolved to, which is recorded on the order. If PubChem does not list the requested name for that compound (its title, IUPAC name or first fifty synonyms), the requester confirms the identified compound first: \"silica gel 60, 230-400 mesh\" resolves to silica (CID 24261) and waits.",
     "R8": "An ester, amide or carbamate one hydrolysis step from an R1 chemical, in a family the regulation does not name for it (O-acetylephedrine, N-Boc-pseudoephedrine), is not ordered by the agent either: it goes to the compliance officer.",
 }
 
