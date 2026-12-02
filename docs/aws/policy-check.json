@@ -1,7 +1,7 @@
 {
  "gateway": "pg-gw-guarded",
  "policy_engine": "arn:aws:bedrock-agentcore:us-east-1:<account>:policy-engine/pg_policy-3kqmoz9ix0",
- "checked_at": "2026-12-02 13:41 UTC",
+ "checked_at": "2026-12-02 17:47 UTC",
  "calls": [
   {
    "why": "which tools the policy lets this caller see",

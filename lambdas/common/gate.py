@@ -243,7 +243,7 @@ MIXTURES = [
     (r"cellulose(?: powder)?", "Cellulose (polysaccharide)", ["D-glucose"]),
     (r"sea sand|sand", "Sand (silica)", ["silicon dioxide"]),
     (r"(?:celite|diatomaceous earth|kieselguhr)(?:[\s-]*\d+)?", "Diatomaceous earth (silica)", ["silicon dioxide"]),
-    (r"(?:flash |chromatography )?silica(?: gel)?(?:[\s-]*\d+)?(?: for (?:flash )?chromatography)?", "Silica gel", ["silicon dioxide"]),
+    (r"(?:flash |chromatography )?silica(?: gel)?(?:[\s-]*\d+)?(?: for (?:flash )?chromatography)?", "Silica (silicon dioxide)", ["silicon dioxide"]),
     (r"(?:activated |neutral |basic |acidic )*alumina(?: (?:activated|neutral|basic|acidic))*(?: brockmann \w+)?", "Alumina", ["aluminum oxide"]),
     (r"molecular sieves?(?: type)?(?: [345]\s*a)?(?: (?:beads|pellets|powder))?|[345]\s*a molecular sieves?(?: (?:beads|pellets|powder))?", "Molecular sieves (sodium/potassium/calcium aluminosilicate)", ["silicon dioxide", "aluminum oxide"]),
     (r"(?:\d+\s*x\s*)?(?:pbs|dpbs|phosphate[\s-]buffered saline|dulbecco'?s phosphate[\s-]buffered saline)(?: buffer)?(?: (?:solution|tablets|powder))?", "Phosphate-buffered saline", ["sodium chloride", "potassium chloride", "disodium hydrogen phosphate", "potassium dihydrogen phosphate"]),

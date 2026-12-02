@@ -5,13 +5,17 @@
    "gatewayId": "pg-gw-guarded-cfhdekos67",
    "gatewayUrl": "https://pg-gw-guarded-cfhdekos67.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
    "createdAt": "2026-12-01T23:04:01.974257+00:00",
-   "updatedAt": "2026-12-01T23:04:02.794569+00:00",
+   "updatedAt": "2026-12-02T13:41:28.266269+00:00",
    "status": "READY",
    "name": "pg-gw-guarded",
    "description": "hk-precursor-gate supplier tools",
    "roleArn": "arn:aws:iam::<account>:role/amplify-pg-gw-guarded",
    "protocolType": "MCP",
    "authorizerType": "AWS_IAM",
+   "policyEngineConfiguration": {
+    "arn": "arn:aws:bedrock-agentcore:us-east-1:<account>:policy-engine/pg_policy-3kqmoz9ix0",
+    "mode": "ENFORCE"
+   },
    "workloadIdentityDetails": {
     "workloadIdentityArn": "arn:aws:bedrock-agentcore:us-east-1:<account>:workload-identity-directory/default/workload-identity/pg-gw-guarded-cfhdekos67"
    }
@@ -103,7 +107,12 @@
      {
       "credentialProviderType": "GATEWAY_IAM_ROLE"
      }
-    ]
+    ],
+    "metadataConfiguration": {
+     "allowedRequestHeaders": [
+      "x-amzn-bedrock-agentcore-policy-session-id"
+     ]
+    }
    }
   ]
  },

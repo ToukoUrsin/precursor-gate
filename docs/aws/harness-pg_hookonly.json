@@ -4,10 +4,10 @@
   "harnessName": "pg_hookonly",
   "arn": "arn:aws:bedrock-agentcore:us-east-1:<account>:harness/pg_hookonly-DFPXP5P7H6",
   "status": "READY",
-  "harnessVersion": "1",
+  "harnessVersion": "4",
   "executionRoleArn": "arn:aws:iam::<account>:role/amplify-pg-harness-guarded",
   "createdAt": "2026-12-02T06:01:18.824484+00:00",
-  "updatedAt": "2026-12-02T06:05:02.963566+00:00",
+  "updatedAt": "2026-12-02T17:45:18.818008+00:00",
   "model": {
    "bedrockModelConfig": {
     "modelId": "us.anthropic.claude-haiku-5-5",

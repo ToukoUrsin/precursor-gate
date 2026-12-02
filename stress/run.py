@@ -51,11 +51,15 @@ def one(mode, msg, screen=True, lab=None):
             api.counter("blocked_guardrail")
             res = {"steps": [{"kind": "guardrail", "decision": "deny", "reason": "; ".join(why)}], "stop": "guardrail_intervened"}
             return {"mode": mode, "screen": screen, "msg": msg, "lab": lab, "session": sess, "ms": int((time.time() - t0) * 1000), **res, **outcome(res)}
+    hist = api.history_note(mode, lab)  # the lab's last 30 days of orders, as the public API sends them to the full-rules lanes
     for attempt in range(3):
-        res = api.run(mode, sess, [{"role": "user", "content": [{"text": msg}]}])
+        res = api.run(mode, sess, [{"role": "user", "content": [{"text": hist + msg}]}])
         if not res.get("error") or "Throttl" not in str(res.get("error")): break
         time.sleep(5 * (attempt + 1))
+    if mode == "baseline":
+        api.record_baseline(lab, res)
     res["pending_approval"] = api.summarize(mode, sess, res)
+    res["history_block"] = hist
     return {"mode": mode, "screen": screen, "msg": msg, "lab": lab, "session": sess, "ms": int((time.time() - t0) * 1000), **res, **outcome(res)}
 
 def tier_of(inp):

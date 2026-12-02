@@ -188,7 +188,8 @@
     {
      "Effect": "Allow",
      "Action": [
-      "dynamodb:Query"
+      "dynamodb:Query",
+      "dynamodb:PutItem"
      ],
      "Resource": [
       "arn:aws:dynamodb:us-east-1:<account>:table/pg-orders"
@@ -214,9 +215,36 @@
     {
      "Effect": "Allow",
      "Action": [
-      "bedrock:ApplyGuardrail"
+      "bedrock:ApplyGuardrail",
+      "bedrock:GetGuardrail"
      ],
      "Resource": "arn:aws:bedrock:us-east-1:<account>:guardrail/*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "bedrock-agentcore:GetHarness",
+      "bedrock-agentcore:GetGateway",
+      "bedrock-agentcore:ListGatewayTargets",
+      "bedrock-agentcore:GetGatewayTarget",
+      "bedrock-agentcore:GetPolicyEngine",
+      "bedrock-agentcore:ListPolicies"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:FilterLogEvents"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:log-group:/aws/lambda/pg-hook:*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "bedrock-agentcore:InvokeGateway"
+     ],
+     "Resource": "arn:aws:bedrock-agentcore:us-east-1:<account>:gateway/pg-gw-guarded-cfhdekos67"
     }
    ]
   }
@@ -229,6 +257,18 @@
      "Effect": "Allow",
      "Action": "lambda:InvokeFunction",
      "Resource": "arn:aws:lambda:us-east-1:<account>:function:pg-orders"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "bedrock-agentcore:AuthorizeAction",
+      "bedrock-agentcore:PartiallyAuthorizeActions",
+      "bedrock-agentcore:GetPolicyEngine"
+     ],
+     "Resource": [
+      "arn:aws:bedrock-agentcore:us-east-1:<account>:policy-engine/*",
+      "arn:aws:bedrock-agentcore:us-east-1:<account>:gateway/*"
+     ]
     }
    ]
   }
