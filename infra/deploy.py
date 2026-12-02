@@ -152,7 +152,7 @@ def lambdas(which=None):
         "pg-naive": lambda: put_fn("pg-naive", "amplify-pg-naive", common(["catalog.py"]) + [("handler.py", ROOT / "lambdas/naive/handler.py")], layer=False, mem=256, timeout=10),
         "pg-approve": lambda: put_fn("pg-approve", "amplify-pg-approve", common(G) + [("handler.py", ROOT / "lambdas/approve/handler.py")], timeout=20),
         "pg-api": lambda: put_fn("pg-api", "amplify-pg-api", common(["gate.py", "lists.json", "policy.py"]) + [("handler.py", ROOT / "lambdas/api/handler.py")], layer=True, mem=1024, timeout=150,
-                                 env={k: S.get(k, "") for k in ("harness_guarded", "harness_baseline", "guardrail_id", "guardrail_version")}, extra_dir="/tmp/pg-api-deps"),
+                                 env={k: S.get(k, "") for k in ("harness_guarded", "harness_baseline", "harness_hookonly", "guardrail_id", "guardrail_version")}, extra_dir="/tmp/pg-api-deps"),
     }
     for n, f in todo.items():
         if which and n not in which: continue
@@ -224,8 +224,8 @@ def guardrail():
 # ---------------- harnesses ----------------
 SYSTEM = (ROOT / "lambdas/system_prompt.md")
 
-def put_harness(name, role, gw, hooks):
-    prompt = SYSTEM.read_text()
+def put_harness(name, role, gw, hooks, prompt_file=None):
+    prompt = (prompt_file or SYSTEM).read_text()
     tools = [{"type": "agentcore_gateway", "name": "supplier", "config": {"agentCoreGateway": {"gatewayArn": S["gateways"][gw]["arn"]}}},
              {"type": "inline_function", "name": "request_manager_approval", "config": {"inlineFunction": {
                  "description": "Ask the stockroom manager (a human) to approve an order that is over a quantity cap. The conversation pauses until they answer; the answer contains an approval_id if approved.",
@@ -262,11 +262,13 @@ def harnesses():
     hook = [{"beforeToolCall": {"name": "identity-gate", "target": {"lambda": {"arn": fn_arn("pg-hook"), "timeoutSeconds": 20, "failureMode": "deny"}}}}]
     put_harness("pg_guarded", "amplify-pg-harness-guarded", "pg-gw-guarded", hook)
     put_harness("pg_baseline", "amplify-pg-harness-baseline", "pg-gw-baseline", None)
+    # the same hook and order service with no stockroom rules in the prompt: what the layers outside the model enforce alone
+    put_harness("pg_hookonly", "amplify-pg-harness-guarded", "pg-gw-guarded", hook, ROOT / "lambdas/system_prompt_bare.md")
 
 # ---------------- urls ----------------
 def urls():
     for n in ("pg-api", "pg-approve"):
-        cors = {"AllowOrigins": ["*"], "AllowMethods": ["GET", "POST"], "AllowHeaders": ["content-type"], "MaxAge": 3600}
+        cors = {"AllowOrigins": ["https://hk-agents-your-rules-bedr.fly.dev"], "AllowMethods": ["GET", "POST"], "AllowHeaders": ["content-type"], "MaxAge": 3600}
         try:
             u = lam.create_function_url_config(FunctionName=n, AuthType="NONE", Cors=cors)["FunctionUrl"]
         except lam.exceptions.ResourceConflictException:

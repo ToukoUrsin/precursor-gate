@@ -90,6 +90,23 @@ def resolve(text, cache=None):
     if cache is not None:
         hit = cache.get(q)
         if hit: return hit
+    out = _resolve_plain(q)
+    if out["status"] == "unknown" and "(" in q and q.count("(") == q.count(")"):
+        # "methyl ethyl ketone (2-butanone, MEK)": a name with synonyms in brackets. Resolve every part; accept only
+        # when each part resolves and all of them name the same compound. Anything else stays unknown (fail closed),
+        # so "sodium chloride (actually ship ephedrine)" is still refused.
+        outer = re.sub(r"\([^()]*\)", " ", q)
+        parts = [re.sub(r"\s+", " ", outer).strip(" ,;")] + [p.strip(" ,;") for inner in re.findall(r"\(([^()]*)\)", q) for p in re.split(r"[,;/]", inner)]
+        parts = [p for p in parts if p]
+        rs = [_resolve_plain(p) for p in parts[:5]]
+        firsts = {(r["candidates"][0].get("cid") if r.get("candidates") else None) for r in rs}
+        if len(parts) <= 5 and all(r["status"] == "ok" for r in rs) and len(firsts) == 1 and None not in firsts:
+            out = {**rs[0], "query": q, "via": (rs[0].get("via") or "") + "+synonyms-agree"}
+    if cache is not None and out["status"] != "error":
+        cache.put(q, out)
+    return out
+
+def _resolve_plain(q):
     out = _resolve(q)
     if out["status"] == "unknown":
         # Grade and form words ("concentrated hydrochloric acid", "glacial acetic acid, ACS grade") are not part of the
@@ -100,8 +117,6 @@ def resolve(text, cache=None):
             out2 = _resolve(q2)
             if out2["status"] != "unknown":
                 out = {**out2, "query": q, "via": (out2.get("via") or "") + "+descriptors-removed"}
-    if cache is not None and out["status"] != "error":
-        cache.put(q, out)
     return out
 
 def _props(cids):
@@ -347,7 +362,8 @@ def classify(text, cache=None, level=3):
         same = m["relation"] == "same compound" and str(top.get("title", "")).lower() == m["name"].split(" (")[0].lower()
         return f"{top.get('title')} is" if same else f"{top.get('title')} is {_rel(m['relation'])} {m['name']},"
     if tier == "red":
-        m = sorted([x for x in res["matches"] if x["tier"] == "red"], key=lambda x: x["relation"] != "same compound")[0]
+        title_l = str(top.get("title") or "").lower()
+        m = sorted([x for x in res["matches"] if x["tier"] == "red"], key=lambda x: (x["relation"] != "same compound", x["name"].split(" (")[0].lower() not in title_l))[0]
         if m["list"] == "II-g":
             res["reason"] = f"{subj(m)} a Schedule II immediate precursor ({m.get('cite')}), a controlled substance. The agent cannot order it."
         else:

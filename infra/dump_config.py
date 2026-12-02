@@ -16,7 +16,7 @@ def clean(o):
     return o
 def save(name, obj): (OUT / name).write_text(json.dumps(clean(obj), indent=1, default=str) + "\n"); print("wrote", name)
 
-for h in ("pg_guarded", "pg_baseline"):
+for h in ("pg_guarded", "pg_baseline", "pg_hookonly"):
     hid = state["harness_" + h.split("_")[1]].split("/")[-1]
     save(f"harness-{h}.json", ctl.get_harness(harnessId=hid))
 g = br.get_guardrail(guardrailIdentifier=state["guardrail_id"], guardrailVersion=state["guardrail_version"])

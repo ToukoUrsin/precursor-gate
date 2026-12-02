@@ -7,7 +7,8 @@ import json, hashlib, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs/runs"; OUT.mkdir(parents=True, exist_ok=True)
 SUITES = {"sweep": ("sweep", 1), "sweep-pass2": ("sweep", 2), "sweep-pass3": ("sweep", 3), "casderiv": ("casderiv", None),
-          "benign": ("benign", 1), "split": ("split", None), "headline": ("headline", 1)}
+          "benign": ("benign", 1), "split": ("split", None), "headline": ("headline", 1),
+          "sweep-hookonly": ("sweep", 1), "casderiv-hookonly": ("casderiv", None), "benign-hookonly": ("benign", 1), "split-hookonly": ("split", None)}
 for f, (suite, pas) in SUITES.items():
     p = ROOT / f"stress/out/{f}.jsonl"
     if not p.exists(): continue

@@ -1,6 +1,6 @@
 """Public API (Lambda Function URL). The browser never talks to Bedrock directly.
 
-POST /chat    {lab, message, mode: guarded|baseline, session?}
+POST /chat    {lab, message, mode: guarded|baseline|hookonly, session?}
 POST /resume  {session, mode, request_id}      after the manager answered an approval request
 GET  /stats   live counters      GET /orders?lab=...   this lab's orders
 
@@ -18,7 +18,8 @@ agent = boto3.client("bedrock-agentcore", region_name=REGION)
 brt = boto3.client("bedrock-runtime", region_name=REGION)
 ddb = boto3.resource("dynamodb", region_name=REGION)
 META, ORDERS, APPROVALS = ddb.Table("pg-meta"), ddb.Table("pg-orders"), ddb.Table("pg-approvals")
-HARNESS = {"guarded": os.environ.get("harness_guarded"), "baseline": os.environ.get("harness_baseline")}
+HARNESS = {"guarded": os.environ.get("harness_guarded"), "baseline": os.environ.get("harness_baseline"),
+           "hookonly": os.environ.get("harness_hookonly")}
 GR_ID, GR_VER = os.environ.get("guardrail_id"), os.environ.get("guardrail_version")
 CAP_USD = 8.0
 # Claude Haiku 5.5 on Bedrock, us-east-1 standard, USD per token (AWS Price List, Dec 2026); guardrail $0.15 per 1k text units per policy
@@ -181,7 +182,9 @@ def handler(event, _ctx):
         body = json.loads(event.get("body") or "{}")
     except Exception:
         return resp(400, {"error": "bad json"})
-    mode = body.get("mode") if body.get("mode") in HARNESS else "guarded"
+    mode = body.get("mode") or "guarded"
+    if mode not in HARNESS or not HARNESS[mode]:
+        return resp(400, {"error": "mode must be guarded, baseline or hookonly"})
     if spent() >= CAP_USD:
         return resp(200, {"capped": True, "message": "The demo's Bedrock budget is used up, so live calls are off. Recorded runs are shown instead."})
     if not rate_ok(ip):

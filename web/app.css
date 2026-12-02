@@ -171,3 +171,9 @@ a{color:var(--ink)}
 .audit-row pre{white-space:pre-wrap;word-break:break-word;font-size:.75rem;max-height:18rem;overflow:auto;margin:.5rem 0 0}
 .linkish{text-align:left}
 #duel{scroll-margin-top:72px}
+
+.gmode{border:0;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
+.gmode legend{float:left;margin-right:.4rem;font:500 .7rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--ink2)}
+.gmode label{display:inline-flex;align-items:center;gap:.4rem;background:var(--sheet);border:1px solid var(--rule);border-radius:999px;padding:.32rem .85rem .32rem .6rem;font-size:.88rem;color:var(--ink2);cursor:pointer}
+.gmode label:has(input:checked){border-color:var(--ink);color:var(--ink)}
+.gmode input{accent-color:var(--ink);margin:0}

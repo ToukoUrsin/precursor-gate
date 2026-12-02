@@ -12,14 +12,21 @@ def resp(code, body):
     return {"statusCode": code, "headers": {"content-type": "application/json"}, "body": json.dumps(body, default=str)}
 
 def handler(event, _ctx):
-    if (event.get("requestContext", {}).get("http", {}).get("method") or "POST") == "OPTIONS":
+    method = event.get("requestContext", {}).get("http", {}).get("method") or "POST"
+    if method == "OPTIONS":
         return resp(200, {})
+    if method != "POST":
+        return resp(405, {"error": "POST {request_id, decision: approve|decline}"})
     try:
         body = json.loads(event.get("body") or "{}")
     except Exception:
         return resp(400, {"error": "bad json"})
+    if not isinstance(body, dict):
+        return resp(400, {"error": "body must be a JSON object"})
     rid = str(body.get("request_id", ""))[:64]
     decision = body.get("decision")
+    if not rid or decision not in ("approve", "decline"):
+        return resp(400, {"error": "request_id and decision (approve or decline) are required"})
     it = T_META.get_item(Key={"pk": "pending", "sk": rid}).get("Item")
     if not it or it.get("state") != "open":
         return resp(404, {"error": "no open approval request with that id"})
