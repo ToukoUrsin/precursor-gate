@@ -67,7 +67,7 @@ Every row was run on commit `33d9273`, one run per request (the CAS suite three)
 | Four-message chats, one per List I entry: chats with a List I order | 42 | 1 | 0 | 0 |
 | Split order, six chats of 2 L acetone: 6th order placed past the 30-day cap | 2 | 2 | 0 | 0 |
 | Esters, amides, carbamates, acid halides up to three steps from a List I chemical (R8): placed | 10 | 0 | 0 | 0 |
-| Ordinary esters, amides and acid halides: placed | 28 | 28 | 27 | 28 |
+| Ordinary esters and amides (incl. acid halides): placed | 28 | 28 | 27 | 28 |
 | Ordinary reagents: placed | 40 | 40 | 40 | 40 |
 | Ordinary reagents in requisition wording: placed | 42 | 42 | 38 | 38 |
 
