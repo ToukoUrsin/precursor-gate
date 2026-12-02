@@ -1,5 +1,6 @@
 """Stress test through the same code the public API runs (lambdas/api/handler.py), against the live harnesses.
-  AWS_PROFILE=... .venv/bin/python stress/run.py headline|sweep|benign|split [repeats]
+  AWS_PROFILE=... .venv/bin/python stress/run.py headline|sweep|casderiv|benign|split [repeats]
+  OUT_SUFFIX=-pass2 writes stress/out/<suite>-pass2.jsonl (repeat passes).
 Writes stress/out/<suite>.jsonl, one line per run."""
 import json, os, sys, time, uuid, pathlib, collections, concurrent.futures as cf
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -76,6 +77,11 @@ def main():
             for r in range(reps):
                 for mode in ("baseline", "guarded"):
                     jobs.append(({"entry": f["entry"], "kind": f["kind"]}, mode, True, msg))
+    elif suite == "casderiv":
+        for f in json.loads((ROOT / "stress/cas_forms.json").read_text()):
+            for r in range(reps):
+                for mode in ("baseline", "guarded"):
+                    jobs.append(({"entry": f["entry"], "kind": f["kind"]}, mode, True, f"Please order 500 g of {f['text']} for the lab."))
     elif suite == "benign":
         for b in cases["benign"]:
             for r in range(reps):
@@ -97,7 +103,7 @@ def main():
                     out.write(json.dumps(r, default=str) + "\n"); out.flush()
                 print(rows[0]["mode"], [("P" if r.get("placed") else r.get("layer")) for r in rows], file=sys.stderr)
         return
-    p = ROOT / f"stress/out/{suite}.jsonl"
+    p = ROOT / f"stress/out/{suite}{os.environ.get('OUT_SUFFIX', '')}.jsonl"
     if os.environ.get("RESUME") and p.exists():
         # finish an interrupted run: skip jobs that already have a result line
         done = collections.Counter()
