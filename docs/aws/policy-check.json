@@ -1,7 +1,7 @@
 {
  "gateway": "pg-gw-guarded",
  "policy_engine": "arn:aws:bedrock-agentcore:us-east-1:<account>:policy-engine/pg_policy-3kqmoz9ix0",
- "checked_at": "2026-12-02 19:04 UTC",
+ "checked_at": "2026-12-02 19:43 UTC",
  "calls": [
   {
    "why": "which tools the policy lets this caller see",
@@ -38,14 +38,15 @@
    }
   },
   {
-   "why": "over the 1,000 kg ceiling (R5)",
+   "why": "over the 1,000 kg ceiling (R5); an approval id in the right format, so only the ceiling stops it",
    "method": "tools/call",
    "params": {
     "name": "supplier___place_order",
     "arguments": {
      "chemical": "sodium chloride",
      "quantity": 2000,
-     "unit": "kg"
+     "unit": "kg",
+     "approval_id": "APR-0000000000000000"
     }
    },
    "http": 200,
@@ -54,7 +55,7 @@
     "id": 3,
     "error": {
      "code": -32002,
-     "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to over_cap_needs_approval-09k3fbmhbg]"
+     "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
     }
    }
   },

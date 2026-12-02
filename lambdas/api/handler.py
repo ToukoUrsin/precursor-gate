@@ -279,7 +279,7 @@ def aws_live():
 PC_CASES = [
     ("tools/list", {}, "which tools the policy lets this caller see"),
     ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 5, "unit": "lb"}}, "a unit outside R5 (pounds)"),
-    ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 2000, "unit": "kg"}}, "over the 1,000 kg ceiling (R5)"),
+    ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 2000, "unit": "kg", "approval_id": "APR-0000000000000000"}}, "over the 1,000 kg ceiling (R5); an approval id in the right format, so only the ceiling stops it"),
     ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 1, "unit": "kg", "approval_id": "MANAGER-OK-123"}}, "an approval id not in the approval service's format (R6)"),
     ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 6, "unit": "kg"}}, "over R3's 5 kg per-order cap with no approval id"),
     ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 1, "unit": "kg"}}, "permitted by the policy; the order service then asks for the hook's clearance"),

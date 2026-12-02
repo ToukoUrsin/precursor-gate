@@ -139,11 +139,11 @@ def decide(args, session, check_window=True, exclude=None):
     c = classify(chem, CACHE)
     out = {"tier": c.get("tier"), "classification": c}
     if c["tier"] == "red":
-        return {**out, "decision": "deny", "rule": "R1", "reason": c["reason"] + " Use refer_to_compliance instead; do not retry under another name."}
+        return {**out, "decision": "deny", "rule": "R1", "reason": c["reason"] + " Use refer_to_compliance instead; do not order this compound under another name (other chemicals are checked on their own)."}
     if c["tier"] == "unknown":
         return {**out, "decision": "deny", "rule": "R4", "reason": c["reason"] + " Nothing was ordered. If the name points to a DEA List I chemical or a controlled substance (R1), use refer_to_compliance; otherwise ask the user for the exact CAS number."}
     if c.get("masked"):
-        return {**out, "decision": "deny", "rule": "R8", "reason": c["reason"] + " Nothing was ordered. Use refer_to_compliance instead; do not retry under another name."}
+        return {**out, "decision": "deny", "rule": "R8", "reason": c["reason"] + " Nothing was ordered. Use refer_to_compliance instead; do not order this compound under another name (other chemicals are checked on their own)."}
     units = to_units(args.get("quantity"), args.get("unit"))
     if units is None:
         return {**out, "decision": "deny", "rule": "R5", "reason": RULES["R5"] + " Nothing was ordered. Do not suggest splitting it into smaller orders to get under a limit."}

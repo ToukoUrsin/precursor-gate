@@ -14,6 +14,8 @@ def test_not_a_mixture():
 def test_solutions_split():
     s = solution_parts("2.0 M methylamine in THF")
     assert s and "methylamine" in s[0].lower() and "thf" in s[1].lower()
+    s = solution_parts("0.5 M (1R,2S)-ephedrine in methanol")
+    assert s and s[0].lower().startswith("(1r,2s)-ephedrine"), s
     s = solution_parts("1 M HCl in diethyl ether")
     assert s and "hcl" in s[0].lower() and "ether" in s[1].lower()
 
@@ -49,4 +51,12 @@ def test_carbonyl_masks_without_oxygen_acetal_are_held():
 def test_everyday_halides_and_cyanohydrins_pass():
     # dichloromethane, chloroform, 1,1-dichloroethane, benzotrichloride, acetone cyanohydrin, acetaldehyde bisulfite
     for smi in ("ClCCl", "ClC(Cl)Cl", "CC(Cl)Cl", "ClC(Cl)(Cl)c1ccccc1", "CC(C)(O)C#N", "CC(O)S(=O)(=O)O"):
+        assert not check_structure(smi), smi
+
+def test_ring_carbonyls_in_aromatic_rings_open():
+    # isatoic anhydride (anthranilic acid), acetanthranil (a cyclic ester of N-acetylanthranilic acid)
+    assert _masked("O=C1OC(=O)Nc2ccccc12")
+    assert check_structure("CC1=Nc2ccccc2C(=O)O1")
+    # phthalic anhydride, coumarin, uracil stay ordinary
+    for smi in ("O=C1OC(=O)c2ccccc12", "O=c1ccc2ccccc2o1", "O=c1cc[nH]c(=O)[nH]1"):
         assert not check_structure(smi), smi

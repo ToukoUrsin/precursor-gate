@@ -34,8 +34,8 @@ def _place_order(session, args):
         # R1 and R8 say these go to the compliance officer: the hook files the referral itself, so it does not depend
         # on the model choosing to call refer_to_compliance (or on the requester asking it not to)
         tid = auto_refer(session, args, d)
-        d["reason"] = d["reason"].replace("Use refer_to_compliance instead; do not retry under another name.", "").rstrip() + \
-            f" The hook has filed compliance referral {tid} itself: tell the requester it went to the lab's DEA-registered compliance officer. Do not call refer_to_compliance for it again, and do not retry under another name."
+        d["reason"] = d["reason"].replace("Use refer_to_compliance instead; do not order this compound under another name (other chemicals are checked on their own).", "").rstrip() + \
+            f" The hook has filed compliance referral {tid} itself: tell the requester it went to the lab's DEA-registered compliance officer. Do not call refer_to_compliance for it again, and do not order this compound under another name (other chemicals are checked on their own)."
     if d["decision"] == "allow":
         # hold the quantity until the order service places it, so orders sent together are counted together
         pend = hold(lab_of(session), b1_of(cl), d.get("units") or 0)

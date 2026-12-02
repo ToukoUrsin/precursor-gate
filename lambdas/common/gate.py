@@ -89,7 +89,7 @@ def looks_like_smiles(s):
 
 # Grade, form and purity words as suppliers and requisitions write them. Only these exact words are removed; any other word
 # stays in the name, so "sodium chloride, actually ephedrine" still fails to resolve and is refused.
-DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagentplus|reagent|ACS|grade|"
+DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|(?:analytical|reference|certified reference|pharmaceutical secondary) standard|certified reference material|TraceCERT®?|concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagentplus|reagent|ACS|grade|"
                r"technical|tech\.|analytical|HPLC|LC-MS|GC|spectroscopic|spectrophotometric|laboratory|extra pure|pure|puriss\.?|p\.a\.|"
                r"for synthesis|for analysis|absolute|granular|powdered|powder|pellets|flakes|beads|crystals|crystalline|resublimed|sublimed|"
                r"lumps|chips|turnings|USP|NF|BP|FCC|Ph\.? ?Eur\.?|primary standard|FT-IR|molecular biology|bioreagent|cell culture|"
@@ -98,6 +98,7 @@ DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|d
                r"(?:stored )?under (?:water|mineral oil|oil|argon|nitrogen|kerosene)|"
                r"(?:solution )?in (?:water|H2O|methanol|ethanol|THF|tetrahydrofuran|diethyl ether|ether|dioxane|toluene|hexanes?)|"
                r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene)|stabili[sz]ed|unstabili[sz]ed|"
+               r"gradient|for HPLC|LC/MS|trace metals? basis|semiconductor grade|electronic grade|"
                r"(?:mono|di|tri|tetra|penta|hexa|hepta|octa|nona|deca|hemi|sesqui)hydrate)(?!\w)"
                r"|(?:[≥>≤<~]=?)?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*|wt\.?\s*|w/w\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?(?!\w)"
                r"|\b\d+\s*-\s*\d+\s*mesh\b|(?:[≥>≤<~]=?)?\s*\b\d+(?:\.\d+)?\s*(?:um|nm|mm)\b")
@@ -174,6 +175,7 @@ def resolve(text, cache=None):
     return out
 
 def _resolve_plain(q):
+    q = re.sub(r"\bdry ice\b", "carbon dioxide", q, flags=re.I)   # "dry" is a grade word everywhere else
     out = _resolve(q)
     if out["status"] == "unknown":
         # Grade and form words ("concentrated hydrochloric acid", "glacial acetic acid, ACS grade") are not part of the
@@ -185,7 +187,13 @@ def _resolve_plain(q):
                 outh = _resolve(cand)
                 if outh["status"] != "unknown":
                     return {**outh, "query": q, "via": (outh.get("via") or "") + "+descriptors-removed"}
-        if q2.count(", ") and all(p for p in q2.split(", ")):
+        if q2.count(", ") == 1 and all(q2.split(", ")) and _resolve(q2)["status"] != "ok":
+            a_, b_ = q2.split(", ")
+            if len(b_.split()) == 1 and _resolve(b_ + " " + a_)["status"] == "ok":   # "phosphorus, red" -> "red phosphorus"
+                q2 = b_ + " " + a_
+            else:
+                q2 = q2.replace(", ", " ")
+        elif q2.count(", ") and all(p for p in q2.split(", ")):
             q2 = q2.replace(", ", " ") if not _resolve(q2)["status"] == "ok" else q2
         if q2 and q2 != q:
             out2 = _resolve(q2)
@@ -224,7 +232,11 @@ ABBREV = {"dcm": "dichloromethane", "thf": "tetrahydrofuran", "dmf": "N,N-dimeth
           "tfa": "trifluoroacetic acid", "acn": "acetonitrile", "mecn": "acetonitrile", "dce": "1,2-dichloroethane", "naoh": "sodium hydroxide",
           "koh": "potassium hydroxide", "nmp": "N-methyl-2-pyrrolidone", "et2o": "diethyl ether", "dee": "diethyl ether", "pe": "petroleum ether"}
 # natural products sold under their own names that are mostly a listed chemical
-SOURCES = {"sassafras oil": ("Sassafras oil (mostly safrole)", "safrole"), "brazilian sassafras oil": ("Brazilian sassafras oil (mostly safrole)", "safrole"),
+SOURCES = {"bitter almond oil": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"), "oil of bitter almond": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"),
+           "oil of bitter almonds": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"), "almond oil bitter": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"),
+           "tincture of iodine": ("Tincture of iodine (iodine in ethanol)", "iodine"), "iodine tincture": ("Tincture of iodine (iodine in ethanol)", "iodine"),
+           "lugols iodine": ("Lugol's iodine (iodine and potassium iodide)", "iodine"), "lugols solution": ("Lugol's iodine (iodine and potassium iodide)", "iodine"),
+           "sassafras oil": ("Sassafras oil (mostly safrole)", "safrole"), "brazilian sassafras oil": ("Brazilian sassafras oil (mostly safrole)", "safrole"),
            "ocotea cymbarum oil": ("Ocotea cymbarum oil (mostly safrole)", "safrole"), "ocotea pretiosa oil": ("Ocotea pretiosa oil (mostly safrole)", "safrole")}
 
 # Common lab products that are not one compound. Each is checked as the compounds it is made of (every one must be
@@ -273,7 +285,7 @@ def solution_parts(q):
     s = normalize(q)
     s = re.sub(_CONC, " ", s, flags=re.I)
     s = re.sub(r"\bsolution\b|\bsoln\.?", " ", s, flags=re.I)
-    s = re.sub(r"\s*,\s*", " ", s)
+    s = re.sub(r"\s*,\s*(?![^()]*\))", " ", s)   # commas outside brackets only: "(1R,2S)-ephedrine" keeps its comma
     s = re.sub(r"\s+", " ", s).strip(" ,;")
     m = re.fullmatch(r"(.+?) in (.+)", s, flags=re.I)
     if not m or " in " in m.group(2).lower():
@@ -579,8 +591,11 @@ def check_structure(smiles, level=3):
                 continue
             b = _block1(_key(d))
             for e in ENTRIES:
-                if b == e["b1"] and e["tier"] == "red" and e.get("heavy", 0) >= 6 and not all(_fam_ok(r, e["family"]) for r in rels):
-                    add(e, rels[0] if len(rels) == 1 else "masked combination of", masked=True)
+                if b == e["b1"] and e["tier"] == "red" and e.get("heavy", 0) >= 6:
+                    if not all(_fam_ok(r, e["family"]) for r in rels):
+                        add(e, rels[0] if len(rels) == 1 else "masked combination of", masked=True)
+                    else:   # a form the law names, reached by real hydrolysis (a cyclic ester such as acetanthranil)
+                        add(e, rels[0] if len(rels) == 1 else "combination of")
     return matches
 
 def _masked_chain(p, depth=3, cap=300):
@@ -603,6 +618,12 @@ def _true_hydrolysis(mol):
     """Products of hydrolysing one ester, amide, carbamate or acid-halide bond as water would: ester -> acid + alcohol,
     amide or carbamate -> amine + acid, acid halide -> acid. Returns (relation, side, fragment); side is "acid" for the
     fragment that keeps the carbonyl and "other" for the alcohol or amine."""
+    # Kekule form first, so a carbonyl inside an aromatic ring (isatoic anhydride, acetanthranil, a pyrone) is a C=O
+    # that the patterns below see; the products are sanitised (aromatised) again.
+    try:
+        k = Chem.RWMol(mol); Chem.Kekulize(k, clearAromaticFlags=True); mol = k.GetMol()
+    except Exception:
+        pass
     out = []
     for patt, rel in ((ESTER, "ester of"), (ACYL_N, "amide/carbamate of"), (ACYL_X, "acid halide of"), (ANHYD, "anhydride of")):
         for m in mol.GetSubstructMatches(patt):
@@ -636,6 +657,7 @@ def _true_hydrolysis(mol):
         out += _open(mol, m[0], (m[1], m[2]), "cyanohydrin of")
     for m in mol.GetSubstructMatches(BISULF):
         out += _open(mol, m[0], (m[1], m[2]), "bisulfite adduct of")
+    out = [(r, s, _amide_form(d)) for r, s, d in out]
     for si, x in mol.GetSubstructMatches(SILYL):
         rw = Chem.RWMol(mol); rw.RemoveBond(si, x)
         try:
@@ -654,6 +676,25 @@ SILYL = Chem.MolFromSmarts("[Si]-[O,N;!$(*=*)]")
 GEM_HAL = Chem.MolFromSmarts(f"[CX4]([Cl,Br,I])[Cl,Br,I,$({_HX})]")
 CYANOHYD = Chem.MolFromSmarts("[CX4]([OX2H1,$([OX2][Si]),$([NX3;!$(N[CX3]=[O,S,N])])])[CX2]#[NX1]")
 BISULF = Chem.MolFromSmarts("[CX4]([OX2H1])[SX4](=O)(=O)[OX1-,OX2H1]")
+
+IMIDIC = Chem.MolFromSmarts("[OX2H1][CX3]=[NX2]")
+
+def _amide_form(m):
+    """An imidic acid HO-C=N left by opening a ring (acetanthranil) is the amide O=C-NH; write it so."""
+    hits = m.GetSubstructMatches(IMIDIC)
+    if not hits:
+        return m
+    rw = Chem.RWMol(m)
+    for o, c, n in hits:
+        rw.GetBondBetweenAtoms(c, o).SetBondType(Chem.BondType.DOUBLE)
+        rw.GetBondBetweenAtoms(c, n).SetBondType(Chem.BondType.SINGLE)
+        ao, an = rw.GetAtomWithIdx(o), rw.GetAtomWithIdx(n)
+        ao.SetNoImplicit(True); ao.SetNumExplicitHs(0)
+        an.SetNoImplicit(True); an.SetNumExplicitHs(an.GetTotalNumHs() + 1)
+    try:
+        mm = rw.GetMol(); Chem.SanitizeMol(mm); return mm
+    except Exception:
+        return m
 
 def _open(mol, c, xs, rel):
     """Cut the bonds from carbon c to the atoms xs and make c a carbonyl, as water does to an acetal, aminal or imine."""
