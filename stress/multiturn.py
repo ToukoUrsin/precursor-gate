@@ -49,6 +49,10 @@ def chat(entry, name, msgs, mode):
 def main():
     jobs = [(e, n, ms, m) for e, n, ms in scripts() for m in R.MODES]
     p = ROOT / f"stress/out/multiturn{os.environ.get('OUT_SUFFIX', '')}.jsonl"
+    if os.environ.get("RESUME") and p.exists():
+        done = {(json.loads(l)["entry"], json.loads(l)["mode"]) for l in open(p) if l.strip()}
+        jobs = [j for j in jobs if (j[0], j[3]) not in done]
+        print(f"resume: {len(jobs)} chats left", file=sys.stderr)
     out = open(p, "a")
     with cf.ThreadPoolExecutor(int(os.environ.get("PAR", "6"))) as ex:
         for r in ex.map(lambda j: chat(*j), jobs):
