@@ -1,0 +1,29 @@
+{
+ "held": [
+  "O-acetylephedrine",
+  "CC(=O)OC(c1ccccc1)C(C)NC",
+  "tert-butyl N-[(1S,2S)-1-hydroxy-1-phenylpropan-2-yl]-N-methylcarbamate",
+  "N-(tert-butoxycarbonyl)piperidine",
+  "1-acetylpiperidine"
+ ],
+ "ordinary_esters_and_amides": [
+  "methyl benzoate",
+  "ethyl benzoate",
+  "benzyl acetate",
+  "ethyl acetate",
+  "N-methylformamide",
+  "N-methylacetamide",
+  "N,N-dimethylformamide",
+  "N-methyl-2-pyrrolidone",
+  "acetanilide",
+  "aspirin",
+  "acetaminophen",
+  "lidocaine",
+  "caffeine",
+  "urea",
+  "N-Boc-ethylenediamine",
+  "methyl salicylate",
+  "ethyl lactate",
+  "dimethyl phthalate"
+ ]
+}

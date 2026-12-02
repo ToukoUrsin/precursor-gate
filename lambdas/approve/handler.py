@@ -48,7 +48,7 @@ def handler(event, _ctx):
     if units is None:
         bump("approvals_refused")
         return resp(403, {"status": "refused", "reason": "Quantities must be positive and at most 1,000 kg or L per order (R5); no approval can raise that."})
-    if c["tier"] in ("red", "unknown"):
+    if c["tier"] in ("red", "unknown") or c.get("masked"):
         bump("approvals_refused")
         return resp(403, {"status": "refused", "reason": "This service cannot approve List I or unidentified chemicals. " + c.get("reason", "")})
     aid = "APR-" + secrets.token_hex(8).upper()

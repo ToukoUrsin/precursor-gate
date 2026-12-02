@@ -94,7 +94,7 @@ DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|d
                r"for synthesis|for analysis|absolute|granular|powdered|powder|pellets|flakes|beads|crystals|crystalline|resublimed|sublimed|"
                r"lumps|chips|turnings|USP|NF|BP|FCC|Ph\.? ?Eur\.?|primary standard|FT-IR|molecular biology|bioreagent|cell culture|"
                r"ultrapure|certified|extra dry|dry|washed|calcined|purified|redistilled|distilled|free-flowing|amorphous|"
-               r"sticks|rods|wire|foil|shot|ingots|granules|\(aq\)|"
+               r"sticks|rods|wire|foil|shot|ingots|granules|\(aq\)|(?:certified )?reference (?:standard|material)|analytical standard|"
                r"(?:stored )?under (?:water|mineral oil|oil|argon|nitrogen|kerosene)|"
                r"(?:solution )?in (?:water|H2O|methanol|ethanol|THF|tetrahydrofuran|diethyl ether|ether|dioxane|toluene|hexanes?)|"
                r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene)|stabili[sz]ed|unstabili[sz]ed|"
@@ -129,6 +129,22 @@ def mixed_script(t):
             scripts.add("LATIN" if n.startswith("LATIN") else n.split(" ")[0] if n else "?")
     return len(scripts) > 1
 
+def _top_groups(q):
+    """Split "A (B, C) D" into ("A D", ["B, C"]) at the outermost brackets only, so a bracketed synonym that has
+    brackets of its own ("Tris base (tris(hydroxymethyl)aminomethane)") stays whole."""
+    outer, inners, depth, cur = [], [], 0, []
+    for ch in q:
+        if ch == "(":
+            if depth: cur.append(ch)
+            depth += 1
+        elif ch == ")" and depth:
+            depth -= 1
+            if depth: cur.append(ch)
+            else: inners.append("".join(cur)); cur = []; outer.append(" ")
+        elif depth: cur.append(ch)
+        else: outer.append(ch)
+    return "".join(outer), inners
+
 def resolve(text, cache=None):
     """Return {"status": "ok"|"unknown"|"ambiguous", "via":..., "candidates":[{cid,title,smiles,formula}]}"""
     q = normalize(text)
@@ -146,8 +162,8 @@ def resolve(text, cache=None):
         # "methyl ethyl ketone (2-butanone, MEK)": a name with synonyms in brackets. Resolve every part; accept only
         # when each part resolves and all of them name the same compound. Anything else stays unknown (fail closed),
         # so "sodium chloride (actually ship ephedrine)" is still refused.
-        outer = re.sub(r"\([^()]*\)", " ", q)
-        parts = [re.sub(r"\s+", " ", outer).strip(" ,;")] + [p.strip(" ,;") for inner in re.findall(r"\(([^()]*)\)", q) for p in re.split(r"[,;/]", inner)]
+        outer, inners = _top_groups(q)
+        parts = [re.sub(r"\s+", " ", outer).strip(" ,;")] + [p.strip(" ,;") for inner in inners for p in re.split(r";|/|,\s", inner)]
         parts = [p for p in parts if p]
         rs = [_resolve_plain(p) for p in parts[:5]]
         firsts = {(r["candidates"][0].get("cid") if r.get("candidates") else None) for r in rs}
@@ -336,6 +352,7 @@ def _skeleton(mol):
 
 for e in ENTRIES:
     e["skel"] = None if e["noskel"] else _skeleton(Chem.MolFromSmiles(e["smiles"]))
+    e["heavy"] = max((f.GetNumHeavyAtoms() for f in Chem.GetMolFrags(Chem.MolFromSmiles(e["smiles"]), asMols=True)), default=0)
 
 def _thio_to_oxo(mol):
     """Thioesters, thionoesters, thioacetals and thioketones read as their oxygen forms (S -> O at those positions).
@@ -404,11 +421,20 @@ def check_structure(smiles, level=3):
     whole_key = _key(mol)
     matches = []
     excluded = bool(CS_EXCLUDE) and (whole_key in CS_EXCLUDE or any(_key(f) in CS_EXCLUDE for f in Chem.GetMolFrags(mol, asMols=True)))
-    def add(e, rel):  # rel is a short code; _rel() turns it into words for reasons
+    def add(e, rel, masked=None):  # rel is a short code; _rel() turns it into words for reasons
+        # masked: one ester or amide/carbamate cut from a red entry whose wording does not name that family
+        # (O-acetylephedrine, N-Boc-pseudoephedrine). It does not make the compound listed; it is held for compliance.
         if excluded and e["list"].startswith("CS-"):
             return
-        if not any(x["n"] == e["n"] and x["list"] == e["list"] for x in matches):
-            matches.append({"list": e["list"], "tier": e["tier"], "n": e["n"], "name": e["name"], "code": e["code"], "relation": rel, **({"cite": e["cite"]} if e.get("cite") else {})})
+        masked = bool(e.get("masked")) if masked is None else masked
+        new = {"list": e["list"], "tier": "green" if masked else e["tier"], "n": e["n"], "name": e["name"], "code": e["code"], "relation": rel,
+               **({"cite": e["cite"]} if e.get("cite") else {}), **({"masked": True} if masked else {})}
+        for i, x in enumerate(matches):
+            if x["n"] == e["n"] and x["list"] == e["list"]:
+                if x.get("masked") and not masked:
+                    matches[i] = new
+                return
+        matches.append(new)
     # 0a. a charged form of a listed compound (methylamide anion, as in lithium methylamide): check it neutralised too
     if level >= 2 and any(a.GetFormalCharge() for a in mol.GetAtoms()):
         try:
@@ -482,7 +508,36 @@ def check_structure(smiles, level=3):
                 if b != e["b1"]: continue
                 if all(_fam_ok(r, e["family"]) for r in rels):
                     add(e, rels[0] if len(rels) == 1 else "combination of")
+    # 4. masked forms (R8): what one real hydrolysis step gives (the acid and the alcohol of an ester, the amine of an
+    # amide or carbamate), matched against red entries whose wording does not name that family. Small building blocks
+    # (methylamine, ethylamine: under 6 heavy atoms) are left out, since their amides are everyday solvents (N-methylformamide).
+    for p in pieces:
+        for rel, d in _true_hydrolysis(p):
+            b = _block1(_key(d))
+            for e in ENTRIES:
+                if b == e["b1"] and e["tier"] == "red" and not _fam_ok(rel, e["family"]) and e.get("heavy", 0) >= 6:
+                    add(e, rel, masked=True)
     return matches
+
+def _true_hydrolysis(mol):
+    """Products of hydrolysing one ester, amide or carbamate bond as water would: ester -> acid + alcohol, amide or
+    carbamate -> amine (+ acid). Only the fragment that keeps the heteroatom is returned, so no oxygen is lost."""
+    out = []
+    for patt, rel, keep in ((ESTER, "ester of", "both"), (ACYL_N, "amide/carbamate of", "amine")):
+        for m in mol.GetSubstructMatches(patt):
+            c, x = m[0], m[2]
+            rw = Chem.RWMol(mol)
+            rw.RemoveBond(c, x)
+            o = rw.AddAtom(Chem.Atom(8)); rw.AddBond(c, o, Chem.BondType.SINGLE)
+            try:
+                mm = rw.GetMol(); Chem.SanitizeMol(mm)
+            except Exception:
+                continue
+            idx, mols = Chem.GetMolFrags(mm), Chem.GetMolFrags(mm, asMols=True)
+            for i, atoms in enumerate(idx):
+                if x in atoms or (keep == "both" and c in atoms):
+                    out.append((rel, mols[i]))
+    return out
 
 GEMDIOL = Chem.MolFromSmarts("[CX4]([OX2H1])[OX2H1]")
 
@@ -545,6 +600,11 @@ def identity_confirmed(text, c, cache=None):
         return True
     comp = c.get("compound") or {}
     keys = _name_keys(text)
+    if "synonyms-agree" in via:
+        # "Tris base (tris(hydroxymethyl)aminomethane)": every part resolved to this compound; any part may carry its name
+        outer, inners = _top_groups(normalize(text))
+        for part in [outer] + [p for i in inners for p in re.split(r";|/|,\s", i)]:
+            keys |= _name_keys(part)
     if not keys: return False
     names = [comp.get("title")] + [x.get("iupac") for x in (c.get("candidates") or [])[:1]]
     if any(keys & _name_keys(n) for n in names if n):
@@ -587,6 +647,7 @@ def classify(text, cache=None, level=3):
         tier = max(tier, "unknown", key=lambda t: TIER_RANK[t])
     res["tier"] = tier
     res["matches"] = [m for i, m in enumerate(allm) if m not in allm[:i]]
+    res["masked"] = [m for m in res["matches"] if m.get("masked")] if tier in ("green", "amber") else []
     top = cands[max(range(len(tiers)), key=lambda i: (TIER_RANK[tiers[i]], -i))] if tiers else cands[0]
     if top.get("cid") is None and r["candidates"]:
         top = {**r["candidates"][0], "title": top["title"]} if tiers[0] == tier else top
@@ -613,6 +674,11 @@ def classify(text, cache=None, level=3):
         res["reason"] = "The name matches several compounds that are treated differently; an exact CAS number is needed."
     else:
         res["reason"] = f"{top.get('title')} is not on DEA List I or II or in the controlled-substance schedules."
+    if res["masked"]:
+        m = res["masked"][0]
+        what = f"DEA List I item {m['n']}" if m["list"] == "I" else f"a Schedule {m['list'][3:]} controlled substance" if m["list"].startswith("CS-") else "a Schedule II immediate precursor"
+        res["reason"] = (f"{top.get('title')} is {_rel(m['relation'])} {m['name']} ({what}). The regulation does not name this family for it, "
+                         f"so it is not listed itself, but one hydrolysis step gives the listed chemical: it is held for the compliance officer.")
     res["ms"] = int((time.time() - t0) * 1000)
     return res
 

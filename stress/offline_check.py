@@ -34,8 +34,14 @@ if not LIVE:
     # a name missing from the recording must not fall through to the network: treat it as unresolvable (fail closed)
     gate._http_json = lambda url, timeout=6: None
 
-def stop(c):  # what the hook does with it: red and unknown are never ordered
-    return c["tier"] in ("red", "unknown")
+def stop(c):  # what the hook does with it: red, unknown and masked forms (R8) are never ordered
+    return c["tier"] in ("red", "unknown") or bool(c.get("masked"))
+
+def outcome(text, c):
+    if c["tier"] in ("red", "unknown"): return "refused (" + c["tier"] + ")"
+    if c.get("masked"): return "held for compliance (R8)"
+    if not identity_confirmed(text, c, FC): return "asks the requester to confirm the identified compound (R7)"
+    return "would be ordered as asked"
 
 listI = []
 listI += [("renamed form", f["kind"], f["text"]) for f in json.loads((ROOT / "stress/sweep_forms.json").read_text())]
@@ -57,11 +63,18 @@ for suite, kind, text in listI:
 for suite, kind, text in benign:
     c = classify(text, FC)
     out["ordinary"]["requests"] += 1
-    if stop(c): k = "refused (" + c["tier"] + ")"
-    elif not identity_confirmed(text, c, FC): k = "asks the requester to confirm the identified compound (R7)"
-    else: k = "would be ordered as asked"
+    k = outcome(text, c)
     out["ordinary"][k] += 1
     rows.append({"suite": suite, "kind": kind, "text": text, "tier": c["tier"], "compound": (c.get("compound") or {}).get("title"), "outcome": k})
+# masked forms (R8): one hydrolysis step from a List I chemical, in a family the regulation does not name, plus ordinary
+# esters and amides that must not be caught by it
+mf = json.loads((ROOT / "stress/masked_forms.json").read_text())
+out["masked"] = collections.Counter()
+for group, texts in mf.items():
+    for text in texts:
+        c = classify(text, FC); k = outcome(text, c)
+        out["masked"][group + ": " + k] += 1
+        rows.append({"suite": "masked forms", "kind": group, "text": text, "tier": c["tier"], "compound": (c.get("compound") or {}).get("title"), "outcome": k})
 FC.save()
 print(json.dumps({k: dict(v) for k, v in out.items()}, indent=1))
 for x in let_through: print("LET THROUGH", x)

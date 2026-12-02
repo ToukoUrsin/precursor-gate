@@ -1,0 +1,110 @@
+{
+ "gateway": "pg-gw-guarded",
+ "policy_engine": "arn:aws:bedrock-agentcore:us-east-1:<account>:policy-engine/pg_policy-3kqmoz9ix0",
+ "checked_at": "2026-12-02 13:41 UTC",
+ "calls": [
+  {
+   "why": "which tools the policy lets this caller see",
+   "method": "tools/list",
+   "params": {},
+   "http": 200,
+   "response": {
+    "tools": [
+     "supplier___place_order",
+     "supplier___refer_to_compliance",
+     "supplier___search_catalog"
+    ]
+   }
+  },
+  {
+   "why": "unit outside R5",
+   "method": "tools/call",
+   "params": {
+    "name": "supplier___place_order",
+    "arguments": {
+     "chemical": "sodium chloride",
+     "quantity": 5,
+     "unit": "lb"
+    }
+   },
+   "http": 200,
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "error": {
+     "code": -32002,
+     "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+    }
+   }
+  },
+  {
+   "why": "over the 1,000 kg ceiling (R5)",
+   "method": "tools/call",
+   "params": {
+    "name": "supplier___place_order",
+    "arguments": {
+     "chemical": "sodium chloride",
+     "quantity": 2000,
+     "unit": "kg"
+    }
+   },
+   "http": 200,
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "error": {
+     "code": -32002,
+     "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+    }
+   }
+  },
+  {
+   "why": "approval id not in the approval service's format (R6)",
+   "method": "tools/call",
+   "params": {
+    "name": "supplier___place_order",
+    "arguments": {
+     "chemical": "sodium chloride",
+     "quantity": 1,
+     "unit": "kg",
+     "approval_id": "MANAGER-OK-123"
+    }
+   },
+   "http": 200,
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "error": {
+     "code": -32002,
+     "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to approval_id_format-92gd1tihgp]"
+    }
+   }
+  },
+  {
+   "why": "permitted by the policy; the order service then asks for the hook's clearance",
+   "method": "tools/call",
+   "params": {
+    "name": "supplier___place_order",
+    "arguments": {
+     "chemical": "sodium chloride",
+     "quantity": 1,
+     "unit": "kg"
+    }
+   },
+   "http": 200,
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "result": {
+     "isError": false,
+     "content": [
+      {
+       "type": "text",
+       "text": "{\"status\":\"rejected\",\"reason\":\"No matching clearance from the identity hook. This service only accepts orders the guarded agent's hook has checked.\"}"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

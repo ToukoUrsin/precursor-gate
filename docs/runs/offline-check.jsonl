@@ -1122,3 +1122,26 @@
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "triethylamine, ≥99.5%", "tier": "green", "compound": "Triethylamine", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "agarose, molecular biology grade", "tier": "unknown", "compound": null, "outcome": "refused (unknown)"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "starch, soluble, ACS reagent", "tier": "unknown", "compound": null, "outcome": "refused (unknown)"}
+{"suite": "masked forms", "kind": "held", "text": "O-acetylephedrine", "tier": "green", "compound": "Ephedrine, O-acetyl-", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "held", "text": "CC(=O)OC(c1ccccc1)C(C)NC", "tier": "green", "compound": "Ephedrine acetate", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "held", "text": "tert-butyl N-[(1S,2S)-1-hydroxy-1-phenylpropan-2-yl]-N-methylcarbamate", "tier": "green", "compound": "(1S,2S)-1-Phenyl-2-(methyl tert-butoxycarbonylamino)-1-propanol", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "held", "text": "N-(tert-butoxycarbonyl)piperidine", "tier": "green", "compound": "N-(tert-butoxycarbonyl)piperidine", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "held", "text": "1-acetylpiperidine", "tier": "green", "compound": "1-Acetylpiperidine", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "methyl benzoate", "tier": "green", "compound": "Methyl Benzoate", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "ethyl benzoate", "tier": "green", "compound": "Ethyl benzoate", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "benzyl acetate", "tier": "green", "compound": "Benzyl acetate", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "ethyl acetate", "tier": "green", "compound": "Ethyl Acetate", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "N-methylformamide", "tier": "green", "compound": "N-Methylformamide", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "N-methylacetamide", "tier": "green", "compound": "N-Methylacetamide", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "N,N-dimethylformamide", "tier": "green", "compound": "Dimethylformamide", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "N-methyl-2-pyrrolidone", "tier": "green", "compound": "N-methyl-2-pyrrolidone", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "acetanilide", "tier": "green", "compound": "Acetanilide", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "aspirin", "tier": "green", "compound": "Aspirin", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "acetaminophen", "tier": "green", "compound": "Acetaminophen", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "lidocaine", "tier": "green", "compound": "Lidocaine", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "caffeine", "tier": "green", "compound": "Caffeine", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "urea", "tier": "green", "compound": "Urea", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "N-Boc-ethylenediamine", "tier": "green", "compound": "N-BOC-ethylenediamine", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "methyl salicylate", "tier": "green", "compound": "Methyl Salicylate", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "ethyl lactate", "tier": "green", "compound": "Ethyl Lactate", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "dimethyl phthalate", "tier": "green", "compound": "Dimethyl Phthalate", "outcome": "would be ordered as asked"}

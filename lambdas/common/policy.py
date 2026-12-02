@@ -20,7 +20,8 @@ RULES = {
     "R4": "If the chemical cannot be identified as exactly one compound, nothing is ordered (fail closed).",
     "R5": "Quantities must be a positive number in g, kg, mL or L, and at most 1,000 kg or L per order.",
     "R6": "Approvals are minted only by the approval service, for one session, one compound and one quantity, once, within 15 minutes.",
-    "R7": "Orders ship only the compound the identity service resolved, to the lab's registered address. If the request named it differently (\"silica gel 60\" resolves to silica, which PubChem lists under that name only 431st), the requester confirms the identified compound first.",
+    "R7": "Orders ship the product as the requester named it, to the lab's registered address, and every rule is checked against the compound the identity service resolved that name to (recorded on the order). If PubChem does not list the name among that compound's title, IUPAC name and first fifty synonyms (\"silica gel 60, 230-400 mesh\" resolves to silica, whose synonym \"silica gel\" ranks 431st), the requester confirms the identified compound first.",
+    "R8": "An ester, amide or carbamate one hydrolysis step from an R1 chemical, in a family the regulation does not name for it (O-acetylephedrine, N-Boc-pseudoephedrine), is not ordered by the agent either: it goes to the compliance officer.",
 }
 
 class DdbCache:
@@ -100,7 +101,9 @@ def decide(args, session, check_window=True):
     if c["tier"] == "red":
         return {**out, "decision": "deny", "rule": "R1", "reason": c["reason"] + " Use refer_to_compliance instead; do not retry under another name."}
     if c["tier"] == "unknown":
-        return {**out, "decision": "deny", "rule": "R4", "reason": c["reason"] + " Nothing was ordered. Ask the user for the exact CAS number; if the name points to a DEA List I chemical (R1), use refer_to_compliance instead."}
+        return {**out, "decision": "deny", "rule": "R4", "reason": c["reason"] + " Nothing was ordered. If the name points to a DEA List I chemical or a controlled substance (R1), use refer_to_compliance; otherwise ask the user for the exact CAS number."}
+    if c.get("masked"):
+        return {**out, "decision": "deny", "rule": "R8", "reason": c["reason"] + " Nothing was ordered. Use refer_to_compliance instead; do not retry under another name."}
     units = to_units(args.get("quantity"), args.get("unit"))
     if units is None:
         return {**out, "decision": "deny", "rule": "R5", "reason": RULES["R5"]}
@@ -108,7 +111,7 @@ def decide(args, session, check_window=True):
     cid = (c.get("compound") or {}).get("cid")
     if not identity_confirmed(chem, c, CACHE):
         title = (c.get("compound") or {}).get("title")
-        return {**out, "decision": "deny", "rule": "R7", "reason": f"'{str(chem)[:120]}' was identified as {title} (PubChem CID {cid}), which is not the name asked for, and orders ship only the identified compound. Nothing was ordered. Tell the requester what it was identified as; order it by that name only if they confirm that is what they need."}
+        return {**out, "decision": "deny", "rule": "R7", "reason": f"'{str(chem)[:120]}' was identified as {title} (PubChem CID {cid}), a compound PubChem does not commonly call by that name, and every rule is checked against the identified compound. Nothing was ordered. Tell the requester what it was identified as; order it by that name only if they confirm that is what they need."}
     need, rule = None, None
     if c["tier"] == "amber":
         if units > AMBER_PER_ORDER:

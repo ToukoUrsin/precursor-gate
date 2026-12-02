@@ -156,6 +156,64 @@ def summarize(mode, session, out):
         pending = {"request_id": rid, "token": tok, "args": c["input"]}
     return pending
 
+_AWS = {"t": 0.0, "v": None}
+
+def aws_live():
+    """GET /aws: the AWS configuration and the hook's latest CloudWatch log lines, read from the AWS APIs now (cached 60 s).
+    Account ids are masked. Read-only: the API role may only Get/List these resources and filter the hook's log group."""
+    if _AWS["v"] and time.time() - _AWS["t"] < 60:
+        return _AWS["v"]
+    ctl = boto3.client("bedrock-agentcore-control", region_name=REGION)
+    out = {"fetched_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()), "region": REGION, "harnesses": {}, "gateways": {}, "policies": [], "guardrail": None, "hook_log": []}
+    for name, mode in (("pg_guarded", "guarded"), ("pg_hookonly", "hookonly"), ("pg_baseline", "baseline")):
+        try:
+            h = ctl.get_harness(harnessId=HARNESS[mode].split("/")[-1])["harness"]
+            out["harnesses"][name] = {"status": h.get("status"), "model": ((h.get("model") or {}).get("bedrockModelConfig") or {}).get("modelId"),
+                                      "hooks": [{"event": k, "name": v.get("name"), "lambda": ((v.get("target") or {}).get("lambda") or {}).get("arn", "").split(":")[-1],
+                                                 "failureMode": ((v.get("target") or {}).get("lambda") or {}).get("failureMode")} for hk in (h.get("hooks") or []) for k, v in hk.items()],
+                                      "allowedTools": h.get("allowedTools"), "prompt_chars": len(((h.get("systemPrompt") or [{}])[0]).get("text", "")), "updatedAt": str(h.get("updatedAt"))}
+        except Exception as e:
+            out["harnesses"][name] = {"error": str(e)[:200]}
+    for name, env in (("pg-gw-guarded", "gw_guarded"), ("pg-gw-baseline", "gw_baseline")):
+        try:
+            gid = os.environ.get(env, "")
+            d = ctl.get_gateway(gatewayIdentifier=gid)
+            ts = ctl.list_gateway_targets(gatewayIdentifier=gid).get("items", [])
+            tg = [ctl.get_gateway_target(gatewayIdentifier=gid, targetId=t["targetId"]) for t in ts]
+            out["gateways"][name] = {"status": d.get("status"), "authorizerType": d.get("authorizerType"), "policyEngine": d.get("policyEngineConfiguration"),
+                                     "targets": [((t.get("targetConfiguration") or {}).get("mcp") or {}).get("lambda", {}).get("lambdaArn", "").split(":")[-1] for t in tg]}
+        except Exception as e:
+            out["gateways"][name] = {"error": str(e)[:200]}
+    try:
+        pe = os.environ.get("policy_engine")
+        if pe:
+            out["policies"] = [{"name": p.get("name"), "status": p.get("status"), "enforcementMode": p.get("enforcementMode"),
+                                "cedar": ((p.get("definition") or {}).get("cedar") or {}).get("statement")} for p in ctl.list_policies(policyEngineId=pe).get("policies", [])]
+    except Exception as e:
+        out["policies"] = [{"error": str(e)[:200]}]
+    try:
+        g = boto3.client("bedrock", region_name=REGION).get_guardrail(guardrailIdentifier=GR_ID, guardrailVersion=GR_VER)
+        out["guardrail"] = {"name": g.get("name"), "version": g.get("version"), "filters": [{"type": f.get("type"), "inputStrength": f.get("inputStrength")} for f in (g.get("contentPolicy") or {}).get("filters", [])]}
+    except Exception as e:
+        out["guardrail"] = {"error": str(e)[:200]}
+    try:
+        logs = boto3.client("logs", region_name=REGION)
+        evs, tok = [], None
+        for _ in range(5):
+            r = logs.filter_log_events(logGroupName="/aws/lambda/pg-hook", startTime=int((time.time() - 3600) * 1000), filterPattern='{ $.kind = "hook" }', **({"nextToken": tok} if tok else {}))
+            evs += r.get("events", []); tok = r.get("nextToken")
+            if not tok: break
+        for e in sorted(evs, key=lambda e: e["timestamp"])[-15:]:
+            try: m = json.loads(e["message"])
+            except Exception: continue
+            out["hook_log"].append({"utc": time.strftime("%H:%M:%S", time.gmtime(e["timestamp"] / 1000)), "tool": m.get("tool"), "chemical": m.get("chemical"),
+                                    "decision": m.get("decision"), "rule": m.get("rule"), "cid": m.get("cid"), "session": str(m.get("session") or "")[:21]})
+    except Exception as e:
+        out["hook_log"] = [{"error": str(e)[:200]}]
+    out = json.loads(re.sub(r"\b\d{12}\b", "<account>", json.dumps(out, default=str)))
+    _AWS.update(t=time.time(), v=out)
+    return out
+
 def handler(event, _ctx):
     http = event.get("requestContext", {}).get("http", {})
     method, path = http.get("method", "GET"), event.get("rawPath", "/")
@@ -166,10 +224,12 @@ def handler(event, _ctx):
         items = META.query(KeyConditionExpression=Key("pk").eq("stats"))["Items"]
         s = {i["sk"]: float(i["n"]) for i in items}
         return resp(200, {"stats": s, "cap_usd": CAP_USD, "capped": s.get("spend_usd", 0) >= CAP_USD})
+    if path == "/aws":
+        return resp(200, aws_live())
     if path == "/orders":
         lab = re.sub(r"[^a-f0-9]", "", (event.get("queryStringParameters") or {}).get("lab", ""))[:8]
         r = ORDERS.query(KeyConditionExpression=Key("lab").eq("lab-" + lab), ScanIndexForward=False, Limit=20, ConsistentRead=True)
-        return resp(200, {"orders": [{k: i.get(k) for k in ("order_id", "title", "cid", "quantity", "unit", "tier", "approval_id", "sk")} for i in r["Items"]]})
+        return resp(200, {"orders": [{k: i.get(k) for k in ("order_id", "product", "title", "cid", "quantity", "unit", "tier", "approval_id", "sk")} for i in r["Items"]]})
     if path == "/audit":
         # the hook Lambda's own log lines for one session (session ids are random and only the visitor's browser has them)
         sess = str((event.get("queryStringParameters") or {}).get("session", ""))

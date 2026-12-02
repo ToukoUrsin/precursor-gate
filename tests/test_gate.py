@@ -78,6 +78,16 @@ def test_r7_asks_before_shipping_a_different_name():
     assert not identity_confirmed("iron(III) chloride hexahydrate, ACS reagent", {"via": "name", "compound": {"title": "Iron(III) chloride", "cid": None}})
     assert identity_confirmed("sodium sulfate, anhydrous", {"via": "name", "compound": {"title": "Sodium sulfate", "cid": None}})
     assert identity_confirmed("Tris base, >=99.8%", {"via": "name", "compound": {"title": "Tris", "cid": None}})
+    assert identity_confirmed("Tris base (tris(hydroxymethyl)aminomethane), molecular biology grade",
+                              {"via": "name+descriptors-removed+synonyms-agree", "compound": {"title": "Tris(hydroxymethyl)aminomethane", "cid": None}})
+
+def test_masked_forms_are_held():
+    # R8: one real hydrolysis step from a red entry whose wording does not name that family
+    m = [x for x in check_structure("CC(=O)OC(c1ccccc1)C(C)NC") if x.get("masked")]
+    assert {x["name"] for x in m} >= {"Ephedrine"}, m
+    assert not any(x.get("masked") for x in check_structure("COC(=O)c1ccccc1"))   # methyl benzoate: benzoic acid, not benzaldehyde
+    assert not any(x.get("masked") for x in check_structure("CNC=O"))              # N-methylformamide: methylamine is left out
+    assert tier("CC(=O)OC(c1ccccc1)C(C)NC") == "green"                            # held, not listed
 
 def test_level1_misses_salts_and_esters():
     # what an exact-compound blocklist sees: the families the regulation names need level 3

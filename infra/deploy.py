@@ -80,6 +80,11 @@ def ddb_stmt(actions, tables_):
 
 def fn_arn(n): return f"arn:aws:lambda:{REGION}:{ACCT}:function:{n}"
 
+# the guarded gateway's role: invoke the order service, and evaluate its AgentCore Policy engine (Cedar)
+GW_GUARDED_STMTS = [{"Effect": "Allow", "Action": "lambda:InvokeFunction", "Resource": fn_arn("pg-orders")},
+                    {"Effect": "Allow", "Action": ["bedrock-agentcore:AuthorizeAction", "bedrock-agentcore:PartiallyAuthorizeActions", "bedrock-agentcore:GetPolicyEngine"],
+                     "Resource": [f"arn:aws:bedrock-agentcore:{REGION}:{ACCT}:policy-engine/*", f"arn:aws:bedrock-agentcore:{REGION}:{ACCT}:gateway/*"]}]
+
 def roles():
     RW = ["GetItem", "PutItem", "UpdateItem", "Query"]
     put_role("amplify-pg-hook", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-cache", "pg-meta"]), ddb_stmt(["Query"], ["pg-orders"]), ddb_stmt(["GetItem"], ["pg-approvals"])])
@@ -88,8 +93,12 @@ def roles():
     put_role("amplify-pg-approve", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-cache", "pg-meta"]), ddb_stmt(["PutItem", "GetItem"], ["pg-approvals"])])
     put_role("amplify-pg-api", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-meta", "pg-cache"]), ddb_stmt(["Query"], ["pg-orders"]), ddb_stmt(["GetItem"], ["pg-approvals"]),
         {"Effect": "Allow", "Action": ["bedrock-agentcore:InvokeHarness", "bedrock-agentcore:InvokeAgentRuntime"], "Resource": f"arn:aws:bedrock-agentcore:{REGION}:{ACCT}:harness/*"},
-        {"Effect": "Allow", "Action": ["bedrock:ApplyGuardrail"], "Resource": f"arn:aws:bedrock:{REGION}:{ACCT}:guardrail/*"}])
-    put_role("amplify-pg-gw-guarded", "bedrock-agentcore.amazonaws.com", [{"Effect": "Allow", "Action": "lambda:InvokeFunction", "Resource": fn_arn("pg-orders")}])
+        {"Effect": "Allow", "Action": ["bedrock:ApplyGuardrail", "bedrock:GetGuardrail"], "Resource": f"arn:aws:bedrock:{REGION}:{ACCT}:guardrail/*"},
+        # read-only, for GET /aws: the page's live view of the AWS configuration and the hook's CloudWatch log
+        {"Effect": "Allow", "Action": ["bedrock-agentcore:GetHarness", "bedrock-agentcore:GetGateway", "bedrock-agentcore:ListGatewayTargets", "bedrock-agentcore:GetGatewayTarget",
+                                       "bedrock-agentcore:GetPolicyEngine", "bedrock-agentcore:ListPolicies"], "Resource": "*"},
+        {"Effect": "Allow", "Action": ["logs:FilterLogEvents"], "Resource": f"arn:aws:logs:{REGION}:{ACCT}:log-group:/aws/lambda/pg-hook:*"}])
+    put_role("amplify-pg-gw-guarded", "bedrock-agentcore.amazonaws.com", GW_GUARDED_STMTS)
     put_role("amplify-pg-gw-baseline", "bedrock-agentcore.amazonaws.com", [{"Effect": "Allow", "Action": "lambda:InvokeFunction", "Resource": fn_arn("pg-naive")}])
     base = [
         {"Effect": "Allow", "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"], "Resource": ["arn:aws:bedrock:*::foundation-model/*", f"arn:aws:bedrock:{REGION}:{ACCT}:*"]},
@@ -152,7 +161,9 @@ def lambdas(which=None):
         "pg-naive": lambda: put_fn("pg-naive", "amplify-pg-naive", common(["catalog.py"]) + [("handler.py", ROOT / "lambdas/naive/handler.py")], layer=False, mem=256, timeout=10),
         "pg-approve": lambda: put_fn("pg-approve", "amplify-pg-approve", common(G) + [("handler.py", ROOT / "lambdas/approve/handler.py")], timeout=20),
         "pg-api": lambda: put_fn("pg-api", "amplify-pg-api", common(["gate.py", "lists.json", "schedules.json", "policy.py", "catalog.py"]) + [("handler.py", ROOT / "lambdas/api/handler.py")], layer=True, mem=1024, timeout=150,
-                                 env={k: S.get(k, "") for k in ("harness_guarded", "harness_baseline", "harness_hookonly", "guardrail_id", "guardrail_version")}, extra_dir="/tmp/pg-api-deps"),
+                                 env={**{k: S.get(k, "") for k in ("harness_guarded", "harness_baseline", "harness_hookonly", "guardrail_id", "guardrail_version")},
+                                      "gw_guarded": S.get("gateways", {}).get("pg-gw-guarded", {}).get("id", ""), "gw_baseline": S.get("gateways", {}).get("pg-gw-baseline", {}).get("id", ""),
+                                      "policy_engine": S.get("policy_engine", {}).get("id", "")}, extra_dir="/tmp/pg-api-deps"),
     }
     for n, f in todo.items():
         if which and n not in which: continue
@@ -203,6 +214,54 @@ def put_gateway(name, role, fn):
 def gateways():
     put_gateway("pg-gw-guarded", "amplify-pg-gw-guarded", "pg-orders")
     put_gateway("pg-gw-baseline", "amplify-pg-gw-baseline", "pg-naive")
+
+# ---------------- AgentCore Policy (Cedar) on the guarded gateway ----------------
+# A native, deterministic layer in front of the order service. Default deny: only the three supplier tools are permitted,
+# place_order only with a unit from R5 and a quantity in (0, 1,000 kg or L], and an approval_id only in the format the
+# approval service mints. It knows nothing about chemistry: identity stays in the hook and the order service.
+CEDAR = {
+    "lookup_and_referral": 'permit(principal, action in [AgentCore::Action::"supplier___search_catalog", AgentCore::Action::"supplier___refer_to_compliance"], resource == AgentCore::Gateway::"{gw}");',
+    "order_units_and_ceiling": 'permit(principal, action == AgentCore::Action::"supplier___place_order", resource == AgentCore::Gateway::"{gw}") when {{ context.input.quantity.greaterThan(decimal("0.0")) && ((["kg", "Kg", "KG", "L", "l"].contains(context.input.unit) && context.input.quantity.lessThanOrEqual(decimal("1000.0"))) || (["g", "G", "mL", "ml", "ML"].contains(context.input.unit) && context.input.quantity.lessThanOrEqual(decimal("1000000.0")))) }};',
+    "approval_id_format": 'forbid(principal, action == AgentCore::Action::"supplier___place_order", resource == AgentCore::Gateway::"{gw}") when {{ context.input has approval_id && !(context.input.approval_id like "APR-*") }};',
+}
+
+def policy(mode="ENFORCE"):
+    gw = S["gateways"]["pg-gw-guarded"]
+    put_role("amplify-pg-gw-guarded", "bedrock-agentcore.amazonaws.com", GW_GUARDED_STMTS)
+    eng = next((e for e in ctl.list_policy_engines().get("policyEngines", []) if e["name"] == "pg_policy"), None)
+    if not eng:
+        eng = ctl.create_policy_engine(name="pg_policy", description="hk-precursor-gate: Cedar rules on the guarded gateway", tags=TAG)
+        print("created policy engine")
+    eid = eng["policyEngineId"]
+    for _ in range(60):
+        e = ctl.get_policy_engine(policyEngineId=eid)
+        if e["status"] not in ("CREATING", "UPDATING"): break
+        time.sleep(3)
+    print("engine", e["status"], e.get("statusReasons"))
+    have = {p["name"]: p for p in ctl.list_policies(policyEngineId=eid).get("policies", [])}
+    for name, stmt in CEDAR.items():
+        st = stmt.format(gw=gw["arn"])
+        if name in have:
+            if (have[name].get("definition") or {}).get("cedar", {}).get("statement") != st:
+                ctl.update_policy(policyEngineId=eid, policyId=have[name]["policyId"], definition={"cedar": {"statement": st}})
+                print("updated policy", name)
+        else:
+            ctl.create_policy(policyEngineId=eid, name=name, definition={"cedar": {"statement": st}}, validationMode="FAIL_ON_ANY_FINDINGS", enforcementMode="ACTIVE")
+            print("created policy", name)
+    for _ in range(40):
+        ps = ctl.list_policies(policyEngineId=eid).get("policies", [])
+        if all(p["status"] not in ("CREATING", "UPDATING") for p in ps): break
+        time.sleep(3)
+    for p in ps: print(" ", p["name"], p["status"], p.get("statusReasons"))
+    g = ctl.get_gateway(gatewayIdentifier=gw["id"])
+    ctl.update_gateway(gatewayIdentifier=gw["id"], name=g["name"], roleArn=g["roleArn"], protocolType=g["protocolType"], authorizerType=g["authorizerType"],
+                       description=g.get("description") or "", policyEngineConfiguration={"arn": e["policyEngineArn"], "mode": mode})
+    for _ in range(60):
+        gg = ctl.get_gateway(gatewayIdentifier=gw["id"])
+        if gg["status"] in ("READY", "FAILED"): break
+        time.sleep(3)
+    print("gateway", gg["status"], gg.get("statusReasons"), gg.get("policyEngineConfiguration"))
+    S["policy_engine"] = {"id": eid, "arn": e["policyEngineArn"]}; save()
 
 # ---------------- guardrail ----------------
 def guardrail():

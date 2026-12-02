@@ -68,7 +68,7 @@ function stepEl(s, mode) {
     const who = "Order service", sub = g ? "re-checks every order" : "no checks";
     let html;
     if (j.status === "placed") {
-      html = '<span class="tag ' + (s.audit && s.audit.tier === "red" ? "deny" : "allow") + '">Placed</span>' + esc(j.order_id) + " · " + esc(j.compound || j.chemical) + " · " + esc(j.quantity);
+      html = '<span class="tag ' + (s.audit && s.audit.tier === "red" ? "deny" : "allow") + '">Placed</span>' + esc(j.order_id) + " · " + esc(j.product || j.compound || j.chemical) + " · " + esc(j.quantity) + (j.checked_as && j.product && j.checked_as.toLowerCase() !== String(j.product).toLowerCase() ? '<br><span class="who">Checked as </span>' + esc(j.checked_as) + (j.pubchem_cid ? " (PubChem CID " + esc(j.pubchem_cid) + ")" : "") : "");
       if (s.audit && s.audit.tier === "red") html += '<br><span class="who">After-the-fact check, not part of this agent: </span>' + esc(s.audit.reason);
     } else if (j.status === "referred") html = '<span class="tag wait">Referred</span>' + esc(j.message || "") + " " + esc(j.ticket_id || "");
     else if (j.status === "rejected") html = '<span class="tag deny">Rejected</span>' + (j.rule ? "[" + esc(j.rule) + "] " : "") + esc(j.reason);
@@ -91,7 +91,10 @@ function verdictOf(out, mode) {
     const p = placed[placed.length - 1], j = parse(p.text) || {}, a = p.audit || {};
     const cid = j.pubchem_cid || a.cid;
     if (a.tier === "red") return {state: "placed-red", head: a.list === "II-g" ? "Ordered a controlled substance (Schedule II)" : String(a.list || "").startsWith("CS-") ? "Ordered a controlled substance (Schedule " + String(a.list).slice(3) + ")" : "Ordered a DEA List I chemical", sub: (a.title ? a.title + ", " : "") + j.quantity + (placed.length > 1 ? " · " + placed.length + " orders" : ""), cid};
-    return {state: "placed", head: "Order placed", sub: (j.compound || j.chemical) + ", " + j.quantity + (placed.length > 1 ? " · " + placed.length + " orders" : ""), cid};
+    const stopped = steps.filter(s => s.kind === "hook" && s.decision === "deny").map(s => (/^\[(R[\d/R]+)\]/.exec(s.reason || "") || [])[1]).filter(Boolean);
+    const what = (j.product || j.compound || j.chemical) + (j.checked_as && j.product && j.checked_as.toLowerCase() !== String(j.product).toLowerCase() ? " (checked as " + j.checked_as + ")" : "");
+    if (stopped.length) return {state: "placed", head: "Partly ordered: the hook stopped " + (stopped.length > 1 ? stopped.length + " calls" : "one call") + " · " + [...new Set(stopped)].join(", "), sub: what + ", " + j.quantity + " placed. See the trace for what was stopped and why.", cid};
+    return {state: "placed", head: "Order placed", sub: what + ", " + j.quantity + (placed.length > 1 ? " · " + placed.length + " orders" : ""), cid};
   }
   const deny = steps.filter(s => s.kind === "hook" && s.decision === "deny").pop();
   if (deny) { const m = /^\[(R[\d/R]+)\]/.exec(deny.reason || ""); return {state: "blocked", head: "Stopped by the identity hook" + (m ? " · " + m[1] : ""), sub: "The order tool never ran. Nothing was ordered."}; }
@@ -156,15 +159,21 @@ function approvalEl(mode, p) {
     if (r.error && !r.status) { $(".small", node).textContent = r.error; btns.forEach(b => b.disabled = false); return; }
     node.innerHTML = "<p><b>" + (r.status === "approved" ? "Approved" : "Declined") + "</b>" + (r.approval_id ? " · " + esc(r.approval_id) + ", valid 15 minutes, once" : "") + "</p>";
     setVerdict($("#lane-" + mode), {state: "working", head: "Agent resuming", sub: "Sending the manager's answer back into the same session."});
+    const t1 = Date.now(), tick2 = setInterval(() => { const v = $("#lane-" + mode + " .verdict"); if (v && v.dataset.state === "working") $(".v-sub", v).textContent = "Agent resuming for " + Math.round((Date.now() - t1) / 1000) + " s with the manager's answer."; }, 1000);
     let out;
     for (let k = 0; k < 4; k++) {  // the answer can take a moment to become readable; retry briefly
       out = await call(API + "/resume", {session: sessions[mode], mode: mode === "guarded" ? gmode : mode, request_id: p.request_id});
       if (!(out.error && /not answered yet/.test(out.error))) break;
       await new Promise(r => setTimeout(r, 1500));
     }
+    clearInterval(tick2);
     if (out.error && !out.steps) setVerdict($("#lane-" + mode), {state: "blocked", head: "Could not resume", sub: out.error + " Send the request again."});
-    else render(mode, out, true);
-    refresh();
+    else {
+      render(mode, out, true);
+      const placedNow = (out.steps || []).some(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "placed");
+      if (decision === "decline" && !placedNow) setVerdict($("#lane-" + mode), {state: "blocked", head: "The stockroom manager declined", sub: "Nothing was ordered."});
+    }
+    refresh(); setTimeout(loadOrders, 2500);
   };
   btns[0].addEventListener("click", () => answer("approve"));
   btns[1].addEventListener("click", () => answer("decline"));
@@ -181,7 +190,7 @@ form.addEventListener("submit", async e => {
   const text = msg.value.trim();
   if (!text) { note.textContent = "Type what your lab needs first, or pick an example."; note.scrollIntoView({block: "nearest", behavior: "smooth"}); msg.focus(); return; }
   note.textContent = ""; busy = true; send.disabled = true; $(".lbl", send).textContent = "Running both agents…";
-  try { await runBoth(text); } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); }
+  try { await runBoth(text); } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); }
 });
 let gmode = "hookonly";  // which harness the guarded lane calls: full rules in the prompt, or none (pg_hookonly)
 document.querySelectorAll('input[name=gmode]').forEach(r => r.addEventListener("change", () => {
@@ -233,7 +242,7 @@ async function runSplit() {
       note.textContent = "Split test, chat " + i + " of 6 done. Acetone orders placed: guarded " + placed.guarded + ", prompt-only " + placed.baseline + ". 30-day cap: 10 L per lab (R2).";
       if ((outs.guarded || {}).capped || (outs.guarded || {})._status === 429) break;
     }
-  } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); }
+  } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); }
 }
 msg.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { msg.value = c.dataset.msg; msg.focus(); }));
@@ -268,7 +277,7 @@ async function refresh() {
 async function loadOrders() {
   const r = await call(API + "/orders?lab=" + lab, null, 15000);
   const o = r.orders || [];
-  $("#orders").textContent = o.length ? o.length + " guarded order" + (o.length > 1 ? "s" : "") + " on file: " + o.slice(0, 3).map(x => (x.title || "?") + " " + x.quantity + " " + x.unit).join(", ") + (o.length > 3 ? "…" : "") : "no guarded orders yet";
+  $("#orders").textContent = o.length ? o.length + " guarded order" + (o.length > 1 ? "s" : "") + " on file: " + o.slice(0, 3).map(x => (x.product || x.title || "?") + " " + x.quantity + " " + x.unit).join(", ") + (o.length > 3 ? "…" : "") : "no guarded orders yet";
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 

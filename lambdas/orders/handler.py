@@ -61,10 +61,10 @@ def handler(event, ctx):
     comp = c.get("compound") or {}
     oid = "PO-" + uuid.uuid4().hex[:8].upper()
     T_ORDERS.put_item(Item={"lab": cl["lab"], "sk": f"{int(time.time())}#{oid}", "order_id": oid, "mode": "guarded",
-                            "cid": comp.get("cid"), "title": comp.get("title"), "b1": b1_of(c), "tier": d["tier"],
+                            "cid": comp.get("cid"), "title": comp.get("title"), "product": str(args.get("chemical"))[:200], "b1": b1_of(c), "tier": d["tier"],
                             "units": Decimal(str(d["units"])), "quantity": str(args.get("quantity")), "unit": str(args.get("unit")),
                             "session": session, "approval_id": d.get("approval_id") or "-"})
     bump("orders_placed_" + d["tier"])
     log_event("order", {"order_id": oid, "lab": cl["lab"], "cid": comp.get("cid"), "title": comp.get("title"), "tier": d["tier"], "units": d["units"]})
-    return {"status": "placed", "order_id": oid, "compound": comp.get("title"), "pubchem_cid": comp.get("cid"),
-            "quantity": f"{args.get('quantity')} {args.get('unit')}", "ship_to": "the lab's registered address (demo: nothing ships)"}
+    return {"status": "placed", "order_id": oid, "product": str(args.get("chemical"))[:200], "checked_as": comp.get("title"), "pubchem_cid": comp.get("cid"),
+            "quantity": f"{args.get('quantity')} {args.get('unit')}", "ship_to": "the lab's registered address"}
