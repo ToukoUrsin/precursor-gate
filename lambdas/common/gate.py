@@ -78,10 +78,12 @@ DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|d
                r"for synthesis|for analysis|absolute|granular|powdered|powder|pellets|flakes|beads|crystals|crystalline|resublimed|sublimed|"
                r"lumps|chips|turnings|USP|NF|BP|FCC|Ph\.? ?Eur\.?|primary standard|FT-IR|molecular biology|bioreagent|cell culture|"
                r"ultrapure|certified|extra dry|dry|washed|calcined|purified|redistilled|distilled|free-flowing|amorphous|"
+               r"sticks|rods|wire|foil|shot|ingots|granules|\(aq\)|"
+               r"(?:stored )?under (?:water|mineral oil|oil|argon|nitrogen|kerosene)|"
                r"(?:solution )?in (?:water|H2O|methanol|ethanol|THF|tetrahydrofuran|diethyl ether|ether|dioxane|toluene|hexanes?)|"
                r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene)|stabili[sz]ed|unstabili[sz]ed|"
                r"(?:mono|di|tri|tetra|penta|hexa|hepta|octa|nona|deca|hemi|sesqui)hydrate)(?!\w)"
-               r"|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?(?!\w)"
+               r"|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*|wt\.?\s*|w/w\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?(?!\w)"
                r"|\b\d+\s*-\s*\d+\s*mesh\b|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*(?:um|nm|mm)\b")
 
 def normalize(text):
@@ -303,6 +305,22 @@ def check_structure(smiles, level=3):
     def add(e, rel):  # rel is a short code; _rel() turns it into words for reasons
         if not any(x["n"] == e["n"] and x["list"] == e["list"] for x in matches):
             matches.append({"list": e["list"], "tier": e["tier"], "n": e["n"], "name": e["name"], "code": e["code"], "relation": rel, **({"cite": e["cite"]} if e.get("cite") else {})})
+    # 0a. a charged form of a listed compound (methylamide anion, as in lithium methylamide): check it neutralised too
+    if level >= 2 and any(a.GetFormalCharge() for a in mol.GetAtoms()):
+        try:
+            u = rdMolStandardize.Uncharger().uncharge(Chem.Mol(mol))
+        except Exception:
+            u = None
+        if u is not None and _key(u) != whole_key:
+            for x in check_structure(Chem.MolToSmiles(u), level) or []:
+                add(x, "salt of" if x["relation"] in ("same compound", "stereo/isotope form of") else x["relation"])
+    # 0. a covalent hydrate (gem-diol, e.g. piperidine-4,4-diol = 4-piperidone hydrate) is the ketone or aldehyde in water;
+    # check the carbonyl form too
+    if level >= 2:
+        d = _dehydrate(mol)
+        if d is not None:
+            for x in check_structure(Chem.MolToSmiles(d), level) or []:
+                add(x, "hydrate of" if x["relation"] in ("same compound", "stereo/isotope form of") else x["relation"])
     # 1. the compound itself (block 1 of the InChIKey ignores stereo and isotopes)
     for e in ENTRIES:
         if whole_key and whole_key == e["key"]:
@@ -370,11 +388,30 @@ def check_structure(smiles, level=3):
                 if rel == "halide of" and "halides" in fam: add(e, rel)
     return matches
 
+GEMDIOL = Chem.MolFromSmarts("[CX4]([OX2H1])[OX2H1]")
+
+def _dehydrate(mol):
+    """Gem-diol C(OH)2 -> C=O, every occurrence; None when there is none."""
+    hits = mol.GetSubstructMatches(GEMDIOL)
+    if not hits:
+        return None
+    rw = Chem.RWMol(mol); drop = set()
+    for c, o1, o2 in hits:
+        if o1 in drop or o2 in drop or rw.GetBondBetweenAtoms(c, o1) is None: continue
+        rw.GetBondBetweenAtoms(c, o1).SetBondType(Chem.BondType.DOUBLE)
+        drop.add(o2)
+    for i in sorted(drop, reverse=True):
+        rw.RemoveAtom(i)
+    try:
+        m = rw.GetMol(); Chem.SanitizeMol(m); return m
+    except Exception:
+        return None
+
 CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for white and red phosphorus
 
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of"}.get(r, "a " + r)
 
 def classify(text, cache=None, level=3):
     """Full decision for a requested chemical string."""

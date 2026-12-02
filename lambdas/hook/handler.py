@@ -37,7 +37,7 @@ def handler(event, _ctx):
             T_META.put_item(Item={"pk": "clear#" + args_hash(args), "sk": f"{time.time():.6f}", "session": session,
                                   "lab": lab_of(session), "used": False, "expires": int(time.time()) + 120,
                                   "ttl": int(time.time()) + 86400})
-        return {"decision": d["decision"], "reason": f"[{d.get('rule')}] {d['reason']}"[:1000]}
+        return {"decision": d["decision"], "reason": (f"Identity hook, before the order service was called: [{d.get('rule')}] {d['reason']}" if d["decision"] == "deny" else f"[{d.get('rule')}] {d['reason']}")[:1000]}
     if tool == "request_manager_approval":
         if to_units(args.get("quantity"), args.get("unit")) is None:
             bump("hook_deny")

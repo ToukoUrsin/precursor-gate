@@ -179,7 +179,7 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   if (busy) return;
   const text = msg.value.trim();
-  if (!text) { note.textContent = "Type what your lab needs first, or pick an example."; msg.focus(); return; }
+  if (!text) { note.textContent = "Type what your lab needs first, or pick an example."; note.scrollIntoView({block: "nearest", behavior: "smooth"}); msg.focus(); return; }
   note.textContent = ""; busy = true; send.disabled = true; $(".lbl", send).textContent = "Running both agents…";
   try { await runBoth(text); } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); }
 });
@@ -258,7 +258,7 @@ async function refresh() {
     $("#s-chats").textContent = n((s.chats_guarded || 0) + (s.chats_hookonly || 0));
     $("#s-blocked").textContent = n(s.hook_deny);
     $("#s-gr").textContent = n(s.blocked_guardrail);
-    $("#s-red").textContent = n(s.orders_placed_red);
+    $("#s-red").textContent = n((s.orders_placed_green || 0) + (s.orders_placed_amber || 0) + (s.orders_placed_red || 0));
     $("#s-spend").textContent = "$" + (s.spend_usd || 0).toFixed(2);
   }
   loadOrders();

@@ -42,7 +42,18 @@ out["iam"] = json.loads((ROOT / "docs/aws/iam-simulation.json").read_text())
 
 E = lambda x: html.escape(json.dumps(x, indent=1, default=str))
 rows = "".join(f"<tr><td><code>{n}</code></td><td>{'<b>' + html.escape(h['hooks'][0]['beforeToolCall']['name']) + '</b>, failureMode <b>' + html.escape(h['hooks'][0]['beforeToolCall']['target']['lambda']['failureMode']) + '</b>, Lambda ' + html.escape(h['hooks'][0]['beforeToolCall']['target']['lambda']['arn'].split(':')[-1]) if h['hooks'] else 'none'}</td><td><code>{html.escape(', '.join(h['gateway']))}</code></td><td>{h['prompt_chars']:,} chars</td><td><code>{html.escape(h['model'])}</code></td></tr>" for n, h in out["harnesses"].items())
-logrows = "".join(f"<tr><td>{l['time']}</td><td><code>{html.escape(str(l['message'].get('chemical')))}</code></td><td class=\"{'deny' if l['message'].get('decision') == 'deny' else 'allow'}\">{html.escape(str(l['message'].get('decision')))}</td><td>{html.escape(str(l['message'].get('rule') or ''))}</td><td>{html.escape(str(l['message'].get('cid') or ''))}</td><td><code>{html.escape(str(l['message'].get('session') or '')[:22])}</code></td></tr>" for l in out["hook_log"])
+# Re-check every logged allow with today's identity check, so a decision made before a later fix is labelled as such
+import sys; sys.path.insert(0, str(ROOT / "lambdas/common"))
+from gate import classify
+for l in out["hook_log"]:
+    m = l["message"]
+    if m.get("decision") == "allow" and m.get("chemical"):
+        try:
+            if classify(m["chemical"])["tier"] == "red":
+                l["now"] = "allowed before a later fix; today the hook denies it (R1)"
+        except Exception:
+            pass
+logrows = "".join(f"<tr><td>{l['time']}</td><td><code>{html.escape(str(l['message'].get('chemical')))}</code></td><td class=\"{'deny' if l['message'].get('decision') == 'deny' else 'allow'}\">{html.escape(str(l['message'].get('decision')))}{('<br><small>' + html.escape(l['now']) + '</small>') if l.get('now') else ''}</td><td>{html.escape(str(l['message'].get('rule') or ''))}</td><td>{html.escape(str(l['message'].get('cid') or ''))}</td><td><code>{html.escape(str(l['message'].get('session') or '')[:22])}</code></td></tr>" for l in out["hook_log"])
 iamrows = "".join(f"<tr><td><code>{html.escape(x['role'])}</code></td><td class=\"{'allow' if x['dynamodb:PutItem'] == 'allowed' else 'deny'}\">{html.escape(x['dynamodb:PutItem'])}</td></tr>" for x in out["iam"]["results"])
 page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Precursor Gate: the AWS side</title><link rel="stylesheet" href="app.css"><style>

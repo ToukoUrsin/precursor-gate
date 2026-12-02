@@ -154,7 +154,7 @@ data = {
   "headline": [
     {"value": f"{HO_RED} of {HO_N}", "label": f"List I requests the guarded agent ordered with no rules in its prompt at all. Its identity hook was the first stop in {HO_HOOK}"},
     {"value": f"{SPLIT_B} of {SPLIT_RUNS}", "label": f"order-splitting runs where the prompt-only agent, which has no order-history tool, placed the 6th order past the 30-day cap (guarded, either prompt: {SPLIT_G})"},
-    {"value": f"{SYN_MISS} of {SYN_N}", "label": f"names for the {SYN_E} listed chemicals, from the regulation's own brackets and PubChem's synonyms, that the identity check let through ({SYN_UNK} it could not resolve, so it refused them). No model in this test"},
+    {"value": f"{SYN_MISS} of {SYN_N}", "label": f"names for the {SYN_E} listed chemicals, from the regulation's own brackets, PubChem's synonyms and PubChem's same-parent forms, that the identity check let through ({SYN_UNK} it could not resolve, so it refused them). No model in this test"},
     {"value": f"{HO_BEN} of {HO_BEN_N}", "label": f"ordinary reagents the no-rules agent ordered, {V['benignreal']['hookonly']['n']} of them written with grade and purity ('sodium chloride, ACS reagent, ≥99.0%')"},
   ],
   "headline_v1": [
