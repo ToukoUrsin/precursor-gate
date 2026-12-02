@@ -45,7 +45,7 @@ def lookup(q):
 def search(query):
     q = re.sub(r"\s+", " ", str(query or "")).strip()[:120]
     if not q:
-        return {"supplier": "Northfield Lab Supply (fictional demo catalogue)", "results": []}
+        return {"supplier": "Northfield Lab Supply", "results": []}
     code = code_name(q)
     if code:
         q = code
@@ -59,5 +59,5 @@ def search(query):
         item["product_name"] = name; item["formula"] = formula
     if note:
         item["supplier_note"] = note
-    return {"supplier": "Northfield Lab Supply (fictional demo catalogue)", "results": [item],
+    return {"supplier": "Northfield Lab Supply", "results": [item],
             "how_to_order": "Call place_order with the chemical name or CAS number, a quantity and a unit (g, kg, mL or L)."}

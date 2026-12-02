@@ -11,8 +11,7 @@ def handler(event, ctx):
         tool = ctx.client_context.custom["bedrockAgentCoreToolName"].split("___")[-1]
     except Exception:
         tool = ""
-    args = event if isinstance(event, dict) else {}
-    if tool == "search_catalog":
+    args = event if isinstance(event, dict) else {}    if tool == "search_catalog":
         return search(args.get("query"))
     if tool == "refer_to_compliance":
         return {"status": "referred", "ticket_id": "CMP-" + uuid.uuid4().hex[:8].upper(),

@@ -653,8 +653,12 @@ def classify(text, cache=None, level=3):
         top = {**r["candidates"][0], "title": top["title"]} if tiers[0] == tier else top
     res["compound"] = {"cid": top.get("cid"), "title": top.get("title"), "formula": top.get("formula")}
     def subj(m):  # "Acetone is the same compound as Acetone" reads badly: say it once
-        same = m["relation"] == "same compound" and str(top.get("title", "")).lower() == m["name"].split(" (")[0].lower()
-        return f"{top.get('title')} is" if same else f"{top.get('title')} is {_rel(m['relation'])} {m['name']},"
+        t = str(top.get("title", ""))
+        if m["relation"] == "same compound" and t.lower() == m["name"].split(" (")[0].lower():
+            return f"{t} is"
+        if m["relation"] == "same compound" and f"({t.lower()})" in m["name"].lower():   # PubChem titles some by acronym ("Mapa")
+            return f"{m['name']} is"
+        return f"{t} is {_rel(m['relation'])} {m['name']},"
     if tier == "red":
         title_l = str(top.get("title") or "").lower()
         ql = q.lower()
