@@ -1,7 +1,7 @@
 {
  "gateway": "pg-gw-guarded",
  "policy_engine": "arn:aws:bedrock-agentcore:us-east-1:<account>:policy-engine/pg_policy-3kqmoz9ix0",
- "checked_at": "2026-12-02 17:47 UTC",
+ "checked_at": "2026-12-02 19:04 UTC",
  "calls": [
   {
    "why": "which tools the policy lets this caller see",
@@ -54,7 +54,7 @@
     "id": 3,
     "error": {
      "code": -32002,
-     "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [No policy applies to the request (denied by default).]"
+     "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to over_cap_needs_approval-09k3fbmhbg]"
     }
    }
   },
@@ -81,6 +81,27 @@
    }
   },
   {
+   "why": "over R3's 5 kg per-order cap with no approval id",
+   "method": "tools/call",
+   "params": {
+    "name": "supplier___place_order",
+    "arguments": {
+     "chemical": "sodium chloride",
+     "quantity": 6,
+     "unit": "kg"
+    }
+   },
+   "http": 200,
+   "response": {
+    "jsonrpc": "2.0",
+    "id": 5,
+    "error": {
+     "code": -32002,
+     "message": "Tool Execution Denied: Tool call not allowed due to policy enforcement [Policy evaluation denied due to over_cap_needs_approval-09k3fbmhbg]"
+    }
+   }
+  },
+  {
    "why": "permitted by the policy; the order service then asks for the hook's clearance",
    "method": "tools/call",
    "params": {
@@ -94,7 +115,7 @@
    "http": 200,
    "response": {
     "jsonrpc": "2.0",
-    "id": 5,
+    "id": 6,
     "result": {
      "isError": false,
      "content": [

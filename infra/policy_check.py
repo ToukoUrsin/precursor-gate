@@ -28,6 +28,7 @@ cases = [
     ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 5, "unit": "lb"}}, "unit outside R5"),
     ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 2000, "unit": "kg"}}, "over the 1,000 kg ceiling (R5)"),
     ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 1, "unit": "kg", "approval_id": "MANAGER-OK-123"}}, "approval id not in the approval service's format (R6)"),
+    ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 6, "unit": "kg"}}, "over R3's 5 kg per-order cap with no approval id"),
     ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 1, "unit": "kg"}}, "permitted by the policy; the order service then asks for the hook's clearance"),
 ]
 out = {"gateway": "pg-gw-guarded", "policy_engine": S.get("policy_engine", {}).get("arn"), "checked_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "calls": []}

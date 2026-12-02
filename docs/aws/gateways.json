@@ -5,7 +5,7 @@
    "gatewayId": "pg-gw-guarded-cfhdekos67",
    "gatewayUrl": "https://pg-gw-guarded-cfhdekos67.gateway.bedrock-agentcore.us-east-1.amazonaws.com/mcp",
    "createdAt": "2026-12-01T23:04:01.974257+00:00",
-   "updatedAt": "2026-12-02T13:41:28.266269+00:00",
+   "updatedAt": "2026-12-02T19:03:33.440452+00:00",
    "status": "READY",
    "name": "pg-gw-guarded",
    "description": "hk-precursor-gate supplier tools",

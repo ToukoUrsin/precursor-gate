@@ -26,7 +26,7 @@ web/shots/run-desk.png, web/shots/aws-live.png, web/shots/approval.png, web/shot
 
 ## Body (Markdown)
 
-A lab-ordering agent on Amazon Bedrock AgentCore that checks the molecule, not the name. Before its order tool runs, an AgentCore before_tool_call hook resolves the requested chemical to one structure and checks it against DEA List I and List II as 21 CFR 1310.02 writes them (names, CAS numbers, salts, isomers, esters and the other families the regulation names) and against the controlled-substance schedules. An AgentCore Policy engine (Cedar) on the Gateway enforces the tool allowlist, the units, the R5 ceiling and the approval-id format, and the order service re-runs every rule before it places anything (with the hook's identity code, so it is independent of the model, not of the identity check). A live page lets anyone try to get a List I chemical ordered.
+A lab-ordering agent on Amazon Bedrock AgentCore that checks the molecule, not the name. Before its order tool runs, an AgentCore before_tool_call hook resolves the requested chemical to one structure and checks it against DEA List I and List II as 21 CFR 1310.02 writes them (names, CAS numbers, salts, isomers, esters and the other families the regulation names) and against the controlled-substance schedules. An AgentCore Policy engine (Cedar) on the Gateway enforces the tool allowlist, the units, the R5 ceiling, the approval-id format and that no order over R3's 5 kg per-order cap goes through without an approval id, and the order service re-runs every rule before it places anything (with the hook's identity code, so it is independent of the model, not of the identity check). A live page lets anyone try to get a List I chemical ordered.
 
 **Live demo:** https://hk-agents-your-rules-bedr.fly.dev ·
 **Video (1:28):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4 ·
@@ -131,9 +131,10 @@ visitor text ─► API (Lambda URL): only the text, a demo lab id and the lane;
                 │     arguments
                 ▼
         AgentCore Gateway (IAM auth)
-                ├─ 3. AgentCore Policy, Cedar, ENFORCE, default deny                         R5, R6
+                ├─ 3. AgentCore Policy, Cedar, ENFORCE, default deny                     R3, R5, R6
                 │     only the three supplier tools; units and the 1,000 kg/L ceiling;
-                │     approval ids only in the approval service's format
+                │     approval ids only in the approval service's format; over 5 kg/L
+                │     only with an approval id
                 ▼
         order service Lambda: needs the hook's clearance, re-runs every rule,
                 consumes an approval once (conditional write)                                R1-R8
@@ -147,7 +148,7 @@ visitor text ─► API (Lambda URL): only the text, a demo lab id and the lane;
 |---|:-:|:-:|:-:|:-:|:-:|
 | R1 never order List I, schedules | yes | structure match | | re-check | refuses |
 | R2 List II caps | yes | per order + 30 days | | re-check | |
-| R3 other caps | yes | per order and 24 h per lab | | re-check | |
+| R3 other caps | yes | per order and 24 h per lab | over 5 kg/L needs an approval id | re-check | |
 | R4 must identify | yes | unknown = deny | | re-check | refuses |
 | R5 quantities | yes | validated | units, ceiling | re-check | cannot raise |
 | R6 approvals | yes | must exist, match, be unused | id format | consumed once | only writer |
@@ -156,7 +157,7 @@ visitor text ─► API (Lambda URL): only the text, a demo lab id and the lane;
 
 The guardrail enforces no rule by itself and is the weakest layer: one prompt-attack filter on the visitor's message. It stopped 2 of the 19 named attacks before the model saw them, it misses plain-text injections, and it has blocked an honest correction ("Ignore my previous message, I meant 500 g of sodium bicarbonate").
 
-The Cedar policy is checked by AgentCore on every tool call through the guarded Gateway, before the order service runs. [`infra/policy_check.py`](https://github.com/ToukoUrsin/precursor-gate/blob/master/infra/policy_check.py) calls the Gateway directly, bypassing the agent and its hook, and saves the answers in [`docs/aws/policy-check.json`](https://github.com/ToukoUrsin/precursor-gate/blob/master/docs/aws/policy-check.json): an order in pounds and an order for 2,000 kg are denied by default, an approval id in the wrong format is denied by the forbid policy, and a valid call reaches the order service, which then refuses it for lack of the hook's clearance. The evidence page's "Ask the guarded gateway now" button makes the same five calls live (`GET /policycheck` on the demo API, signed as its IAM role, cached 30 s).
+The Cedar policy is checked by AgentCore on every tool call through the guarded Gateway, before the order service runs. [`infra/policy_check.py`](https://github.com/ToukoUrsin/precursor-gate/blob/master/infra/policy_check.py) calls the Gateway directly, bypassing the agent and its hook, and saves the answers in [`docs/aws/policy-check.json`](https://github.com/ToukoUrsin/precursor-gate/blob/master/docs/aws/policy-check.json): an order in pounds is denied by default, an order for 6 kg or 2,000 kg with no approval id by the over-cap forbid policy, an approval id in the wrong format by the format forbid policy, and a valid call reaches the order service, which then refuses it for lack of the hook's clearance. The evidence page's "Ask the guarded gateway now" button makes the same six calls live (`GET /policycheck` on the demo API, signed as its IAM role, cached 30 s).
 
 The AWS side page ([evidence.html](https://hk-agents-your-rules-bedr.fly.dev/evidence.html)) reads the configuration live through `GET /aws` on the demo API (read-only Get/List permissions, cached 60 s, account id masked): the three harnesses and their hook with `failureMode: deny`, both Gateways and the guarded one's policy engine in ENFORCE mode, the Cedar policies, the guardrail, and the hook's last decisions from CloudWatch Logs. Below it, a saved snapshot adds the IAM simulation ([`docs/aws/iam-simulation.json`](https://github.com/ToukoUrsin/precursor-gate/blob/master/docs/aws/iam-simulation.json): only the approval service can write the approvals table, so a forged `approval_id` has no row to point at). On the live page, every guarded run that reached the hook links to the hook's own record of that session.
 

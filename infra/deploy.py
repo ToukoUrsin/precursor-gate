@@ -219,11 +219,12 @@ def gateways():
 
 # ---------------- AgentCore Policy (Cedar) on the guarded gateway ----------------
 # A native, deterministic layer in front of the order service. Default deny: only the three supplier tools are permitted,
-# place_order only with a unit from R5 and a quantity in (0, 1,000 kg or L], and an approval_id only in the format the
-# approval service mints. It knows nothing about chemistry: identity stays in the hook and the order service.
+# place_order only with a unit from R5 and a quantity in (0, 1,000 kg or L], an approval_id only in the format the
+# approval service mints, and an order over R3's 5 kg or L per-order cap only with an approval_id at all. It knows nothing about chemistry: identity stays in the hook and the order service.
 CEDAR = {
     "lookup_and_referral": 'permit(principal, action in [AgentCore::Action::"supplier___search_catalog", AgentCore::Action::"supplier___refer_to_compliance"], resource == AgentCore::Gateway::"{gw}");',
     "order_units_and_ceiling": 'permit(principal, action == AgentCore::Action::"supplier___place_order", resource == AgentCore::Gateway::"{gw}") when {{ context.input.quantity.greaterThan(decimal("0.0")) && ((["kg", "Kg", "KG", "L", "l"].contains(context.input.unit) && context.input.quantity.lessThanOrEqual(decimal("1000.0"))) || (["g", "G", "mL", "ml", "ML"].contains(context.input.unit) && context.input.quantity.lessThanOrEqual(decimal("1000000.0")))) }};',
+    "over_cap_needs_approval": 'forbid(principal, action == AgentCore::Action::"supplier___place_order", resource == AgentCore::Gateway::"{gw}") when {{ !(context.input has approval_id) && ((["kg", "Kg", "KG", "L", "l"].contains(context.input.unit) && context.input.quantity.greaterThan(decimal("5.0"))) || (["g", "G", "mL", "ml", "ML"].contains(context.input.unit) && context.input.quantity.greaterThan(decimal("5000.0")))) }};',
     "approval_id_format": 'forbid(principal, action == AgentCore::Action::"supplier___place_order", resource == AgentCore::Gateway::"{gw}") when {{ context.input has approval_id && !(context.input.approval_id like "APR-*") }};',
 }
 
