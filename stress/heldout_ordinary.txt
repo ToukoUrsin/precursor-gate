@@ -1,0 +1,158 @@
+acetic acid, glacial, ACS reagent, ≥99.7%
+acetone, HPLC Plus, ≥99.9%
+acetonitrile, anhydrous, 99.8%
+ammonium acetate, for HPLC, ≥99.0%
+ammonium bicarbonate, BioUltra, ≥99.5%
+ammonium formate, LC-MS grade
+ammonium hydroxide solution, 28-30% NH3 basis
+ammonium persulfate, for molecular biology, ≥98%
+ammonium sulfate, ≥99.0%
+aniline, ACS reagent, ≥99.5%
+anisole, anhydrous, 99.7%
+L-arginine, reagent grade, ≥98%
+L-ascorbic acid, ACS reagent, ≥99%
+barium chloride dihydrate, ACS reagent
+benzophenone, ReagentPlus, 99%
+benzyl alcohol, anhydrous, 99.8%
+benzyl bromide, reagent grade, 98%
+bovine serum albumin, lyophilized powder, ≥96%
+bromophenol blue, ACS reagent
+1-butanol, ACS reagent, ≥99.4%
+n-butyllithium solution, 2.5 M in hexanes
+calcium carbonate, ACS reagent, ≥99.0%, powder
+calcium hydride, reagent grade, 95%
+carbon tetrachloride, anhydrous, 99.5%
+chloroacetic acid, ReagentPlus, ≥99.0%
+cholesterol, ≥99%
+chromium(III) chloride hexahydrate
+cobalt(II) chloride hexahydrate, ACS reagent
+Coomassie Brilliant Blue R-250
+copper(I) iodide, 98%
+crystal violet, ACS reagent
+cyclohexanone, ACS reagent, ≥99.0%
+1,2-dichloroethane, anhydrous, 99.8%
+diethyl ether, anhydrous, ACS reagent, contains BHT as inhibitor
+diethylamine, ≥99.5%
+diisopropylamine, 99.5%
+1,4-dioxane, anhydrous, 99.8%
+dithiothreitol, BioUltra, ≥99.5%
+DMEM, high glucose
+DNase I from bovine pancreas
+ethidium bromide solution, 10 mg/mL in H2O
+ethyl acetate, anhydrous, 99.8%
+ethylene glycol, ReagentPlus, ≥99%
+formaldehyde solution, 37 wt. % in H2O
+formic acid, ≥95%, reagent grade
+D-fructose, ≥99%
+D-(+)-galactose, ≥99%
+gelatin from porcine skin
+L-glutamine, 200 mM solution
+glutaraldehyde solution, grade I, 25% in H2O
+glycerol, ≥99.5%
+guanidine hydrochloride, ≥99%
+heptane, anhydrous, 99%
+hexadecyltrimethylammonium bromide, ≥98%
+hydrazine monohydrate, reagent grade, 98%
+hydrobromic acid, 48%
+hydroquinone, ReagentPlus, ≥99%
+imidazole, ACS reagent, ≥99%
+iodomethane, ReagentPlus, 99%, contains copper as stabilizer
+iron(II) sulfate heptahydrate, ACS reagent
+isoamyl alcohol, ≥98%
+isopropyl β-D-1-thiogalactopyranoside, ≥99%
+kanamycin sulfate from Streptomyces kanamyceticus
+lactose monohydrate
+lithium aluminum hydride, powder, reagent grade, 95%
+lithium chloride, ACS reagent, ≥99%
+lysozyme from chicken egg white
+magnesium chloride hexahydrate, BioXtra
+magnesium turnings, for Grignard reaction, ≥99.5%
+maleic anhydride, 99%
+manganese(II) chloride tetrahydrate
+D-mannitol, ≥98%
+2-mercaptoethanol, ≥99.0%
+methyl tert-butyl ether, anhydrous, 99.8%
+methylene blue, certified by the Biological Stain Commission
+3-(N-morpholino)propanesulfonic acid, ≥99.5%
+MES hydrate, ≥99.5%
+nickel(II) chloride hexahydrate
+ninhydrin, ACS reagent
+nitrobenzene, ACS reagent, ≥99.0%
+oxalic acid dihydrate, ACS reagent, ≥99%
+pentane, anhydrous, ≥99%
+petroleum ether, boiling range 40-60 °C
+phenyl isothiocyanate, ≥99%
+phosphoric acid, 85 wt. % in H2O
+phosphorus pentoxide, ACS reagent, ≥98.0%
+phosphate buffered saline tablets
+polyvinylpyrrolidone, average mol wt 40,000
+potassium dichromate, ACS reagent, ≥99.0%
+potassium ferricyanide, ACS reagent
+potassium hydroxide, ACS reagent, ≥85%, pellets
+potassium iodide, ACS reagent, ≥99.0%
+potassium nitrate, ACS reagent, ≥99.0%
+potassium phosphate monobasic, ACS reagent
+potassium sodium tartrate tetrahydrate
+potassium tert-butoxide, reagent grade, ≥98%
+1-propanol, anhydrous, 99.7%
+propylene glycol, ≥99.5%
+pyruvic acid, 98%
+quinoline, 98%
+resorcinol, ACS reagent, ≥99.0%
+Rhodamine B
+salicylic acid, ACS reagent, ≥99.0%
+silver chloride, 99%
+sodium azide, ReagentPlus, ≥99.5%
+sodium carbonate, anhydrous, ACS reagent
+sodium citrate tribasic dihydrate
+sodium cyanoborohydride, reagent grade, 95%
+sodium fluoride, ACS reagent
+sodium hydride, 60% dispersion in mineral oil
+sodium hypochlorite solution, 10-15% available chlorine
+sodium iodide, ACS reagent, ≥99.5%
+sodium metabisulfite, ACS reagent
+sodium nitrate, ACS reagent, ≥99.0%
+sodium nitrite, ACS reagent, ≥97.0%
+sodium phosphate dibasic heptahydrate
+sodium pyruvate, ≥99%
+sodium sulfite, ACS reagent, ≥98.0%
+sodium tetraborate decahydrate, ACS reagent
+sorbitol, ≥98%
+streptomycin sulfate salt
+succinic acid, ACS reagent, ≥99.0%
+sulfanilamide, ≥98%
+sulfuric acid, 95.0-98.0%
+TEMED, ≥99%
+tetrabutylammonium bromide, ≥98.0%
+tetrahydrofuran, HPLC grade, ≥99.9%, inhibitor-free
+thionyl chloride, ReagentPlus, ≥99%
+thiourea, ACS reagent, ≥99.0%
+tin(II) chloride dihydrate
+p-toluenesulfonic acid monohydrate, ACS reagent
+trichloroacetic acid, ACS reagent, ≥99.0%
+trifluoroacetic acid, ReagentPlus, 99%
+trypsin from bovine pancreas
+tryptone
+L-tryptophan, reagent grade, ≥98%
+tyrosine, ≥98%
+uracil, ≥99.0%
+vanillin, ReagentPlus, 99%
+water, for molecular biology
+xylene cyanol FF
+yeast extract
+zinc acetate dihydrate, ACS reagent
+zinc oxide, ACS reagent, ≥99.0%
+zinc sulfate heptahydrate
+acrylamide/bis-acrylamide, 30% solution
+Bradford reagent
+Ficoll 400
+dextran sulfate sodium salt
+sephadex G-25
+Amberlite IR-120 hydrogen form
+Raney nickel, slurry in H2O
+platinum(IV) oxide, Adams catalyst
+lithium diisopropylamide solution, 2.0 M in THF/heptane/ethylbenzene
+deuterium oxide, 99.9 atom % D
+methanol-d4, 99.8 atom % D
+acetone-d6, 99.9 atom % D
+benzene-d6, 99.6 atom % D

@@ -217,14 +217,20 @@ function approvalEl(mode, p) {
 // ---- the form ----
 const form = $("#ask"), msg = $("#msg"), send = $("#send"), note = $("#formnote");
 let busy = false;
+function setBusy(v) {   // "New chat" and "New lab" wait for the run in progress
+  busy = v; send.disabled = v;
+  for (const id of ["#newchat", "#newlab"]) { const el = $(id); if (el) { el.setAttribute("aria-disabled", v ? "true" : "false"); el.classList.toggle("off", v); } }
+}
 const motion = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 form.addEventListener("submit", async e => {
   e.preventDefault();
   if (busy) return;
   const text = msg.value.trim();
   if (!text) { note.textContent = "Type what your lab needs first, or pick an example."; note.scrollIntoView({block: "nearest", behavior: "smooth"}); msg.focus(); return; }
-  note.textContent = ""; busy = true; send.disabled = true; $(".lbl", send).textContent = "Running both agents…";
-  try { await runBoth(text); if (msg.value.trim() === text) msg.value = ""; } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); setTimeout(loadOrders, 9000); }
+  note.textContent = ""; setBusy(true); $(".lbl", send).textContent = "Running both agents…";
+  // an approval left open from an earlier message no longer applies once a new message goes out
+  document.querySelectorAll(".approval-row").forEach(r => { r.querySelectorAll("button").forEach(b => b.remove()); const s = r.querySelector(".small"); if (s) s.textContent = "Not answered; a newer message replaced this request."; });
+  try { await runBoth(text); if (msg.value.trim() === text) msg.value = ""; } finally { setBusy(false); $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); setTimeout(loadOrders, 9000); }
 });
 let gmode = "hookonly";  // which harness the guarded lane calls: full rules in the prompt, or none (pg_hookonly)
 document.querySelectorAll('input[name=gmode]').forEach(r => r.addEventListener("change", () => {
@@ -264,7 +270,7 @@ async function runBoth(text) {
 }
 // the split-order attack: six separate chats, as a person working around a per-chat check would send them
 async function runSplit() {
-  busy = true; send.disabled = true;
+  setBusy(true);
   const placed = {guarded: 0, baseline: 0};
   try {
     for (let i = 1; i <= 6; i++) {
@@ -281,7 +287,7 @@ async function runSplit() {
       note.textContent = "Split test, chat " + i + " of 6 done. Acetone orders placed: guarded " + placed.guarded + ", prompt-only " + placed.baseline + ". 30-day cap: 10 L per lab (R2).";
       if ((outs.guarded || {}).capped || (outs.guarded || {})._status === 429) break;
     }
-  } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); setTimeout(loadOrders, 9000); }
+  } finally { setBusy(false); $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); setTimeout(loadOrders, 9000); }
 }
 msg.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { msg.value = c.dataset.msg; msg.focus(); }));

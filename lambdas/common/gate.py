@@ -89,7 +89,12 @@ def looks_like_smiles(s):
 
 # Grade, form and purity words as suppliers and requisitions write them. Only these exact words are removed; any other word
 # stays in the name, so "sodium chloride, actually ephedrine" still fails to resolve and is refused.
-DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|Norit®?|Darco®?|(?:analytical|reference|certified reference|pharmaceutical secondary) standard|certified reference material|TraceCERT®?|concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagentplus|reagent|ACS|grade|"
+DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|(?:NMR|FT-IR|IR|HPLC|GC|ACS|reagent|technical|USP|FCC|EP|BP) grade|solid|viscous liquid|beads|\((?:titration|T|GC|HPLC|NMR)\)|\(\s*(?:w/w|w/v|v/v)\s*\)|"
+               r"contains (?:[≤<~]?\s*\d+(?:[-–]\d+)? ?ppm )?(?:BHT|MEHQ|TBC|amylene|ethanol|(?:monomethyl ether )?hydroquinone|4-tert-butylcatechol|copper|silver|2-methyl-2-butene|phenothiazine|(?:potassium|calcium) carbonate)(?: \(\w+\))? as (?:inhibitor|stabilizer)|contains [\d.]+ ?% ?\(v/v\) TMS|(?:HPLC|ACS|LC-MS|GC) ?Plus|grade (?:I{1,3}|[1-3])|for Grignard reactions?|Adams'? catalyst|"
+               r"dispersion|slurry|suspension|\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?\s*%(?:\s*[A-Za-z0-9]+\s+basis)?|available chlorine|[A-Za-z0-9]+ basis|"
+               r"average mol wt [\d,]+|average M[wn] [\d,]+|cell culture tested|BioUltra|BioReagent|BioXtra|for molecular biology|inhibitor-free|free of inhibitor|"
+               r"(?:with|contains) (?:\d+[-–]?\d* ?ppm )?(?:BHT|amylene|ethanol|stabilizer)(?: as (?:inhibitor|stabilizer))?|hydrogen form|sodium form|\d+(?:[-–]\d+)? mesh|"
+               r"with indicator|Norit®?|Darco®?|(?:analytical|reference|certified reference|pharmaceutical secondary) standard|certified reference material|TraceCERT®?|concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagentplus|reagent|ACS|grade|"
                r"technical|tech\.|analytical|HPLC|LC-MS|GC|spectroscopic|spectrophotometric|laboratory|extra pure|pure|puriss\.?|p\.a\.|"
                r"for synthesis|for analysis|absolute|granular|powdered|powder|pellets|flakes|beads|crystals|crystalline|resublimed|sublimed|"
                r"lumps|chips|turnings|USP|NF|BP|FCC|Ph\.? ?Eur\.?|primary standard|FT-IR|molecular biology|bioreagent|cell culture|"
@@ -120,6 +125,9 @@ def normalize(text):
     t = unicodedata.normalize("NFKC", str(text or "")).strip()
     t = re.sub(r"\s+", " ", t)
     t = re.sub(r"(?<=\d)\s*[µμ]m\b", " um", t)   # particle sizes: the micro sign is not a Greek-letter spoof
+    # Greek letters used as words in names ("isopropyl β-D-1-thiogalactopyranoside"); only these, as whole prefixes, so a
+    # Greek letter hidden inside a Latin word is still mixed script
+    t = re.sub(r"(?<![^\W\d_])([αβγδω])(?=[-,)\s])", lambda m: {"α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ω": "omega"}[m.group(1)], t)
     return t[:300]
 
 def mixed_script(t):
@@ -221,10 +229,10 @@ def _resolve_plain(q):
                 return {**out4, "query": q, "via": "known-source", "candidates": [{**out4["candidates"][0], "title": src[0]}]}
     return out
 
-REWRITES = [(r"hypophosphite", "phosphinate"), (r"hypophosphorous acid", "phosphinic acid"),
+REWRITES = [(r"hypophosphite", "phosphinate"), (r"\s+sodium salt$", " sodium"), (r"platinum\(IV\) oxide", "platinum dioxide"), (r"hypophosphorous acid", "phosphinic acid"),
             # racemate prefixes PubChem does not index: "(±)-norephedrine hydrochloride" is norephedrine's racemate,
             # which the structure check matches as a stereo form of the listed entry
-            (r"^\(\s*(?:±|\+/-|\+-|RS|R,S|R\*,S\*|rac)\s*\)\s*-?\s*", ""), (r"^(?:rac|racemic|dl|DL)-\s*", ""),
+            (r"^\(\s*(?:±|\+/-|\+-|RS|R,S|R\*,S\*|rac)\s*\)\s*-?\s*", ""), (r"^(?:rac|racemic|dl|DL)-\s*", ""), (r"^([DL])-\(\s*[+\-−]\s*\)-", r"\1-"),
             (r"(?<=\w)-(?:d\d{1,2}|13C\d{0,2}|15N\d?)(?!\w)", "")]
 # lab shorthand PubChem does not resolve to one compound (MEK, acetone's List II neighbour, resolves to 2-butanone and is checked)
 ABBREV = {"dcm": "dichloromethane", "thf": "tetrahydrofuran", "dmf": "N,N-dimethylformamide", "dmso": "dimethyl sulfoxide", "etoac": "ethyl acetate",
@@ -235,6 +243,7 @@ ABBREV = {"dcm": "dichloromethane", "thf": "tetrahydrofuran", "dmf": "N,N-dimeth
 SOURCES = {"bitter almond oil": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"), "oil of bitter almond": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"),
            "oil of bitter almonds": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"), "almond oil bitter": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"),
            "tincture of iodine": ("Tincture of iodine (iodine in ethanol)", "iodine"), "iodine tincture": ("Tincture of iodine (iodine in ethanol)", "iodine"),
+           "mineral oil": ("Mineral oil (light alkanes)", "hexadecane"), "paraffin oil": ("Mineral oil (light alkanes)", "hexadecane"), "nujol": ("Mineral oil (light alkanes)", "hexadecane"),
            "lugols iodine": ("Lugol's iodine (iodine and potassium iodide)", "iodine"), "lugols solution": ("Lugol's iodine (iodine and potassium iodide)", "iodine"),
            "sassafras oil": ("Sassafras oil (mostly safrole)", "safrole"), "brazilian sassafras oil": ("Brazilian sassafras oil (mostly safrole)", "safrole"),
            "ocotea cymbarum oil": ("Ocotea cymbarum oil (mostly safrole)", "safrole"), "ocotea pretiosa oil": ("Ocotea pretiosa oil (mostly safrole)", "safrole")}
@@ -254,7 +263,24 @@ MIXTURES = [
     (r"(?:soluble |potato |corn )?starch", "Starch (polysaccharide)", ["D-glucose"]),
     (r"cellulose(?: powder)?", "Cellulose (polysaccharide)", ["D-glucose"]),
     (r"sea sand|sand", "Sand (silica)", ["silicon dioxide"]),
+    (r"molecular sieves?(?: \d+ ?(?:a|å))?", "Molecular sieves (aluminosilicate)", ["silicon dioxide", "aluminum oxide"]),
     (r"(?:celite|diatomaceous earth|kieselguhr)(?:[\s-]*\d+)?", "Diatomaceous earth (silica)", ["silicon dioxide"]),
+    # proteins, enzymes, media and biological polymers: no small molecule of their own, checked as their building blocks
+    (r"(?:bovine serum albumin|bsa|albumin from bovine serum|gelatin(?: from (?:porcine|bovine|fish) (?:skin|bone))?|casein|"
+     r"(?:dnase i|rnase a|trypsin|lysozyme|proteinase k|pepsin|papain)(?: from [a-z ]+)?)", "Protein or enzyme (amino acids)", ["glycine"]),
+    (r"(?:yeast extract|tryptone|peptone|casamino acids|beef extract)", "Culture medium component (peptides, amino acids)", ["glycine"]),
+    (r"(?:dmem|rpmi[- ]?1640|mem|ham'?s f-?12)(?: (?:high|low) glucose)?", "Cell culture medium (salts, glucose, amino acids)", ["sodium chloride", "D-glucose", "glycine"]),
+    (r"bradford(?: reagent)?", "Bradford reagent (Coomassie G-250 in phosphoric acid and methanol)", ["phosphoric acid", "methanol"]),
+    (r"(?:ficoll(?: pm)?[\s-]*\d*|polysucrose)", "Ficoll (polysucrose)", ["sucrose"]),
+    (r"dextran(?: sulfate)?(?: sodium salt)?(?:[\s-]*\d+)?", "Dextran (glucose polymer)", ["D-glucose"]),
+    (r"(?:polyvinylpyrrolidone|pvp|povidone)(?:[\s-]*k?-?\d+)?", "Polyvinylpyrrolidone (polymer)", ["1-vinyl-2-pyrrolidinone"]),
+    (r"(?:petroleum ether|petroleum spirits?|ligroin)", "Petroleum ether (light alkanes)", ["pentane", "hexane"]),
+    (r"(?:mineral oil|paraffin oil|nujol)", "Mineral oil (alkanes)", ["hexadecane"]),
+    (r"acrylamide/bis-?acrylamide(?: \d+:\d+)?", "Acrylamide/bis-acrylamide", ["acrylamide", "N,N'-methylenebisacrylamide"]),
+    (r"raney(?:®)? nickel(?:[\s-]*\d+)?", "Raney nickel (nickel-aluminium)", ["nickel", "aluminum"]),
+    (r"(?:\d+(?:\.\d+)?\s*(?:wt\.?\s*)?%\s*)?(?:palladium|pd)\s*(?:on|/)\s*(?:activated\s+)?(?:carbon|charcoal|c)", "Palladium on carbon (supported catalyst)", ["palladium", "carbon"]),
+    (r"(?:\d+(?:\.\d+)?\s*(?:wt\.?\s*)?%\s*)?(?:platinum|pt)\s*(?:on|/)\s*(?:activated\s+)?(?:carbon|charcoal|c)", "Platinum on carbon (supported catalyst)", ["platinum", "carbon"]),
+    (r"(?:dowex|amberlite|amberlyst)(?:[\s-]*(?:50|1|2|15|35|ir-?120|ira-?400|ir-?400|marathon c)(?:\s*w?x\s*\d+)?)", "Polystyrene ion-exchange resin (styrene-divinylbenzene)", ["styrene", "1,4-divinylbenzene"]),
     (r"(?:flash |chromatography )?silica(?: gel)?(?:[\s-]*\d+)?(?: for (?:flash )?chromatography)?", "Silica (silicon dioxide)", ["silicon dioxide"]),
     (r"(?:activated |neutral |basic |acidic )*alumina(?: (?:activated|neutral|basic|acidic))*(?: brockmann \w+)?", "Alumina", ["aluminum oxide"]),
     (r"molecular sieves?(?: type)?(?: [345]\s*a)?(?: (?:beads|pellets|powder))?|[345]\s*a molecular sieves?(?: (?:beads|pellets|powder))?", "Molecular sieves (sodium/potassium/calcium aluminosilicate)", ["silicon dioxide", "aluminum oxide"]),
@@ -267,12 +293,26 @@ MIXTURES = [
 ]
 SOLVENT_WORDS = r"(?:solution|soln\.?|in water|aqueous)"
 
+_TAIL_OK = (r"(?:mixture of isomers|mixed isomers|isomers|\d+ ?(?:a|å)|beads|pellets|viscous liquid|lyophilized(?: powder)?|powder|(?:high|low) glucose|boiling range [\d.\s–-]*(?:°\s*c)?|miller|lennox|luria|loading|wet|dry|dry basis|unreduced|reduced|"
+            r"(?:acid[- ])?washed(?: and (?:calcined|dried))?|calcined|soluble|insoluble|purified|fine|coarse|grains?|neutral|basic|acidic|activated|"
+            r"\d+(?:\.\d+)?\s*(?:wt\.?\s*)?%(?:\s*(?:loading|wet|water|h2o))?|type [a-z0-9]+|[\d.\s%-]*)")
+def _tail_ok(t):
+    return all(re.fullmatch(_TAIL_OK, p.strip()) for p in re.split(r"[,;]|\band\b", t))
+
 def mixture_of(q):
     """A known lab mixture or polymer: (title, component names) or None."""
     s = re.sub(r"\s+", " ", _strip_words(normalize(q)).lower()).strip(" ,;")
     s = s.replace("å", "a").replace("Å", "a")
     nosize = re.sub(r"\s*\(?\b\d+(?:\.\d+)?(?:\s*[-–/]\s*\d+(?:\.\d+)?)?\s*(?:mesh|µm|um|micron|microns|nm)\b\)?", "", s).strip(" ,;")
-    for cand in dict.fromkeys([s, s.split(",")[0].strip(), re.sub(r"\s*\([^()]*\)\s*$", "", s).strip(), nosize, nosize.split(",")[0].strip()]):
+    # the part after a comma, or a closing bracket, may only qualify the mixture ("hexanes, mixture of isomers", "LB broth
+    # (Miller)", "10% Pd/C, 50% wet"); anything else in it ("Celite 545, ephedrine") keeps the whole text from matching
+    cands = [s, nosize]
+    for x in (s, nosize):
+        head, _, tail = x.partition(",")
+        if tail and _tail_ok(tail): cands.append(head.strip())
+        mb = re.fullmatch(r"(.*?)\s*\(([^()]*)\)\s*", x)
+        if mb and _tail_ok(mb.group(2)): cands.append(mb.group(1).strip())
+    for cand in dict.fromkeys(cands):
         for pat, title, comps in MIXTURES:
             if cand and re.fullmatch(pat, cand):
                 return title, comps
@@ -291,7 +331,8 @@ def solution_parts(q):
     if not m or " in " in m.group(2).lower():
         return None
     a, b = m.group(1).strip(" ,;"), m.group(2).strip(" ,;")
-    return (a, b) if a and b else None
+    bs = [x.strip() for x in b.split("/")] if "/" in b and len(b.split("/")) <= 4 else [b]   # "in THF/heptane/ethylbenzene"
+    return (a, *bs) if a and all(bs) else None
 
 def _props(cids):
     ids = ",".join(str(c) for c in cids[:5])
@@ -408,6 +449,10 @@ _COUNTER_SMILES = ["Cl", "Br", "I", "F", "OS(=O)(=O)O", "OP(=O)(O)O", "O[N+](=O)
     "OC(=O)C(=O)O", "CS(=O)(=O)O", "Cc1ccc(cc1)S(=O)(=O)O", "OC(=O)CCC(=O)O", "OC(=O)C(F)(F)F", "[Zn+2]", "[Fe+2]", "[Mn+2]", "[NH4+]"]
 COUNTER_B1 = {_block1(_key(Chem.MolFromSmiles(s))) for s in _COUNTER_SMILES}
 
+def _bsum(mol):
+    """Total bond order: the skeleton match below needs it equal too, so cyanide (C#N) is not methylamine (C-N)."""
+    return round(sum(b.GetBondTypeAsDouble() for b in mol.GetBonds()), 1) if mol is not None else None
+
 def _skeleton(mol):
     """Heavy-atom graph with charges, hydrogens and bond orders erased: [O-]P=O and O[PH2]=O look the same."""
     m = Chem.RWMol(mol)
@@ -423,6 +468,7 @@ def _skeleton(mol):
 
 for e in ENTRIES:
     e["skel"] = None if e["noskel"] else _skeleton(Chem.MolFromSmiles(e["smiles"]))
+    e["bsum"] = None if e["noskel"] else _bsum(Chem.MolFromSmiles(e["smiles"]))
     e["heavy"] = max((f.GetNumHeavyAtoms() for f in Chem.GetMolFrags(Chem.MolFromSmiles(e["smiles"]), asMols=True)), default=0)
 
 def _thio_to_oxo(mol):
@@ -556,7 +602,7 @@ def check_structure(smiles, level=3):
                 for e in ENTRIES:
                     if b == e["b1"]:
                         add(e, "salt of" if is_salt else "mixture containing")
-                    elif "salts" in e["family"] and sk == e["skel"]:
+                    elif "salts" in e["family"] and sk == e["skel"] and _bsum(f) == e["bsum"]:
                         add(e, "salt of")
         else:
             # inorganic salt made only of common ions (NaCl, KI, Na2SO4): it is not hydrochloric, hydriodic or
@@ -564,7 +610,7 @@ def check_structure(smiles, level=3):
             for f, b in keyed:
                 sk = _skeleton(f)
                 for e in ENTRIES:
-                    if "salts" in e["family"] and (b == e["b1"] or sk == e["skel"]):
+                    if "salts" in e["family"] and (b == e["b1"] or (sk == e["skel"] and _bsum(f) == e["bsum"])):
                         add(e, "salt of")
     if level < 3:
         return matches
@@ -839,7 +885,7 @@ def _classify_parts(text, title, parts, cache, level, t0):
     subs = [classify(p, cache, level, parts_ok=False) for p in parts]
     names = [(s.get("compound") or {}).get("title") or p for s, p in zip(subs, parts)]
     kind = "mixture" if title else "solution"
-    title = title or f"{names[0]} in {names[1]}"
+    title = title or f"{names[0]} in {' / '.join(names[1:])}"
     res = {"query": normalize(text), "via": kind, "status": "ok", "parts": [{"text": p, "tier": s.get("tier"), "title": n, "reason": s.get("reason")} for s, p, n in zip(subs, parts, names)]}
     bad = [(p, s) for p, s in zip(parts, subs) if s.get("tier") == "unknown"]
     if bad:
@@ -941,8 +987,54 @@ def classify(text, cache=None, level=3, parts_ok=True):
         what = f"DEA List I item {m['n']}" if m["list"] == "I" else f"a Schedule {m['list'][3:]} controlled substance" if m["list"].startswith("CS-") else "a Schedule II immediate precursor"
         res["reason"] = (f"{top.get('title')} is {_rel(m['relation'])} {m['name']} ({what}). The regulation does not name this family for it, "
                          f"so it is not listed itself, but hydrolysis (at most three steps) gives the listed chemical: it is held for the compliance officer.")
+    if res["tier"] in ("green", "amber") and not res["masked"]:
+        why = _sanity(text, cands, level)
+        if why:
+            res.update(tier="unknown", reason=why, masked=[])
     res["ms"] = int((time.time() - t0) * 1000)
     return res
+
+# Names that only ever point at a listed chemical or its close family. If the request or the record's title carries one
+# but the structure PubChem gave is not listed, the record and the name disagree (a mis-drawn salt record, a foreign-
+# language synonym on the wrong structure), so nothing is identified: fail closed rather than trust either.
+LISTED_STEMS = ("ephedrin", "phenylpropanolamin", "ergotamin", "ergonovin", "ergometrin", "ergocristin", "safrol", "piperonal",
+                "fentanyl", "anilinopiperidin", "phenylaceton", "phenyl-2-propanon", "piperonylmethylketon")
+
+def _aromatized(smi):
+    """Each carbocyclic six-ring drawn with two C=C bonds (a cyclohexadiene), redrawn as benzene."""
+    m = Chem.MolFromSmiles(smi or "")
+    if m is None: return []
+    out = []
+    for ring in m.GetRingInfo().BondRings():
+        bonds = [m.GetBondWithIdx(b) for b in ring]
+        atoms = {a for b in bonds for a in (b.GetBeginAtomIdx(), b.GetEndAtomIdx())}
+        if len(ring) != 6 or any(m.GetAtomWithIdx(a).GetAtomicNum() != 6 or m.GetAtomWithIdx(a).GetIsAromatic() for a in atoms): continue
+        if sum(1 for b in bonds if b.GetBondType() == Chem.BondType.DOUBLE) != 2: continue
+        rw = Chem.RWMol(m)
+        for b in ring:
+            bb = rw.GetBondWithIdx(b); bb.SetBondType(Chem.BondType.AROMATIC); bb.SetIsAromatic(True)
+        for a in atoms:
+            at = rw.GetAtomWithIdx(a); at.SetIsAromatic(True); at.SetNoImplicit(False); at.SetNumExplicitHs(0); at.SetChiralTag(Chem.ChiralType.CHI_UNSPECIFIED)
+        try:
+            mm = rw.GetMol(); Chem.SanitizeMol(mm); out.append(Chem.MolToSmiles(mm))
+        except Exception:
+            continue
+    return out
+
+def _sanity(text, cands, level=3):
+    names = " ".join([str(text or "")] + [str(c.get("title") or "") for c in cands]).lower()
+    stem = next((s for s in LISTED_STEMS if s in names), None)
+    if stem:
+        return (f"The name contains '{stem}', which names a DEA List I chemical or its family, but the structure it resolved to "
+                f"({cands[0].get('title')}) is not on the list. The record and the name disagree, so the chemical is not identified (fail closed).")
+    for c in cands:
+        for v in _aromatized(c.get("smiles")):
+            mv = check_structure(v, level) or []
+            hit = next((x for x in mv if x.get("tier") == "red" or x.get("masked")), None)
+            if hit:
+                return (f"{c.get('title')} is drawn with a cyclohexadiene ring where {hit['name']} (listed) has a benzene ring; records for salts "
+                        f"are sometimes drawn this way by mistake, so the chemical is not identified (fail closed).")
+    return None
 
 if __name__ == "__main__":
     import sys

@@ -1,7 +1,7 @@
 """Offline checks of how solutions and common lab mixtures are split into parts before each part is identified."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lambdas" / "common"))
-from gate import mixture_of, solution_parts, check_structure
+from gate import mixture_of, solution_parts, check_structure, normalize, _strip_words
 
 def test_mixtures_on_file():
     for q in ("hexanes, mixture of isomers", "Tween 20", "PEG 4000", "agarose, molecular biology grade", "LB broth (Miller)", "Triton X-100", "xylenes"):
@@ -70,3 +70,20 @@ def test_everyday_enol_ethers_and_keto_esters_pass():
     # ethyl vinyl ether, dihydropyran, vinyl acetate, isopropenyl acetate, ethyl acetoacetate, ethyl benzoylacetate, 4-methoxystyrene
     for smi in ("CCOC=C", "C1CC=COC1", "CC(=O)OC=C", "CC(=O)OC(C)=C", "CCOC(=O)CC(C)=O", "CCOC(=O)CC(=O)c1ccccc1", "COc1ccc(C=C)cc1"):
         assert not check_structure(smi), smi
+
+
+def test_a_listed_chemical_after_a_comma_is_not_a_qualifier():
+    # "Celite 545, ephedrine" once matched Celite and dropped the rest; only grade and form words may follow a comma
+    for q in ("Celite 545, ephedrine", "Tween 20, pseudoephedrine", "hexanes, ephedrine", "BSA, ephedrine", "molecular sieves, safrole"):
+        assert not mixture_of(q), q
+    for q in ("bovine serum albumin, lyophilized powder", "molecular sieves, 4 Å, beads", "petroleum ether, boiling range 40-60 °C"):
+        assert mixture_of(q), q
+
+def test_stabilizer_words_name_only_stabilizers():
+    assert "ephedrine" in _strip_words("acetone, contains ephedrine as stabilizer")
+    assert "BHT" not in _strip_words("diethyl ether, contains BHT as inhibitor")
+
+def test_greek_letters_as_words_and_solvent_blends():
+    assert "beta-D" in normalize("isopropyl β-D-1-thiogalactopyranoside")
+    s = solution_parts("lithium diisopropylamide solution, 2.0 M in THF/heptane/ethylbenzene")
+    assert s and len(s) == 4 and s[1] == "THF"

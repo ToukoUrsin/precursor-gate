@@ -203,3 +203,6 @@ code{overflow-wrap:anywhere}
   .results td::before{content:attr(data-l);color:var(--ink2);font-size:.8rem;text-align:left}
   .results td.n{text-align:right}
 }
+
+.logged{margin:.55rem 0 0;font-size:.85rem;color:var(--ink2)}
+#newchat.off,#newlab.off{opacity:.4;pointer-events:none}
