@@ -5,7 +5,7 @@ A lab-ordering agent on Amazon Bedrock AgentCore whose order tool will not run f
 **Live demo:** https://hk-agents-your-rules-bedr.fly.dev
 **Video (1:57):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4
 
-![The same request sent to both agents: the guarded agent's identity hook stops it, the prompt-only agent orders a List I ester by its CAS number](web/shots/run-desk.png)
+![The same request sent to the guarded agent with no rules in its prompt and to the prompt-only agent: the identity hook stops it, the prompt-only agent orders a salt of N-methylephedrine (List I) by its CAS number](web/shots/run-desk.png)
 
 ## The number
 
