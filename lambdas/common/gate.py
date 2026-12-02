@@ -102,10 +102,10 @@ DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|\d+(?:\.\d+)?\s*(?:kg|g|L|mL|lb|gal)
                r"sticks|rods|wire|foil|shot|ingots|granules|\(aq\)|(?:certified )?reference (?:standard|material)|analytical standard|"
                r"(?:stored )?under (?:water|mineral oil|oil|argon|nitrogen|kerosene)|"
                r"(?:solution )?in (?:water|H2O|methanol|ethanol|THF|tetrahydrofuran|diethyl ether|ether|dioxane|toluene|hexanes?)|"
-               r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene)|stabili[sz]ed|unstabili[sz]ed|"
+               r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene|hypophosphorous acid|\d+(?:\.\d+)?\s*% hypophosphorous acid)|stabili[sz]ed|unstabili[sz]ed|"
                r"gradient|for HPLC|LC/MS|trace metals? basis|semiconductor grade|electronic grade|"
                r"(?:mono|di|tri|tetra|penta|hexa|hepta|octa|nona|deca|hemi|sesqui)hydrate)(?!\w)"
-               r"|(?:[≥>≤<~]=?)?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*|wt\.?\s*|w/w\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?(?!\w)"
+               r"|(?:[≥>≤<~]=?)?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*|wt\.?\s*|w/w\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?\+?(?!\w)"
                r"|\b\d+\s*-\s*\d+\s*mesh\b|(?:[≥>≤<~]=?)?\s*\b\d+(?:\.\d+)?\s*(?:um|nm|mm)\b")
 
 # The same words minus hydration states: "iron(III) chloride hexahydrate" is tried as the hexahydrate before the bare salt,
@@ -229,7 +229,7 @@ def _resolve_plain(q):
                 return {**out4, "query": q, "via": "known-source", "candidates": [{**out4["candidates"][0], "title": src[0]}]}
     return out
 
-REWRITES = [(r"hypophosphite", "phosphinate"), (r"\s+sodium salt$", " sodium"), (r"platinum\(IV\) oxide", "platinum dioxide"), (r"hypophosphorous acid", "phosphinic acid"),
+REWRITES = [(r"\blevo-?((?:meth)?amphetamine)", r"l-\1"), (r"\bdextro-?((?:meth)?amphetamine)", r"d-\1"), (r"hypophosphite", "phosphinate"), (r"\s+sodium salt$", " sodium"), (r"platinum\(IV\) oxide", "platinum dioxide"), (r"hypophosphorous acid", "phosphinic acid"),
             # racemate prefixes PubChem does not index: "(±)-norephedrine hydrochloride" is norephedrine's racemate,
             # which the structure check matches as a stereo form of the listed entry
             (r"^\(\s*(?:±|\+/-|\+-|RS|R,S|R\*,S\*|rac)\s*\)\s*-?\s*", ""), (r"^(?:rac|racemic|dl|DL)-\s*", ""), (r"^([DL])-\(\s*[+\-−]\s*\)-", r"\1-"),
@@ -364,6 +364,11 @@ def _resolve(q):
             if not cands:
                 cands = [{"cid": None, "title": "structure as written", "smiles": Chem.MolToSmiles(m), "formula": None}]
             return {"status": "ok", "via": "smiles", "query": q, "candidates": cands[:1]}
+        if re.fullmatch(r"[A-Z]{14}-[A-Z]{10}-[A-Z]", q.strip()):   # an InChIKey names one structure outright
+            j = _http_json(f"{PUG}/compound/inchikey/{q.strip()}/cids/JSON")
+            cids = [c for c in (j or {}).get("IdentifierList", {}).get("CID", []) if c]
+            cands = _props(cids[:1]) if cids else []
+            return {"status": "ok" if cands else "unknown", "via": "inchikey", "query": q, "candidates": cands[:1]}
         mc = re.fullmatch(r"(?:pubchem\s*)?cid[\s:#-]*(\d{1,10})", q.strip(), flags=re.I)
         if mc:   # a PubChem compound id names one record outright
             cands = _props([int(mc.group(1))])
@@ -904,7 +909,7 @@ def identity_confirmed(text, c, cache=None):
     such as "salt" or "base" and stereo prefixes left out) or identifies it outright (CAS number, SMILES, InChI, or a lab
     abbreviation from the ABBREV table). "silica gel 60" resolves to silica, whose synonym "silica gel" ranks 431st: ask first."""
     via = str(c.get("via") or "")
-    if via.split("+")[0] in ("cas", "cid", "smiles", "inchi") or "+abbreviation" in via or via == "known-source":
+    if via.split("+")[0] in ("cas", "cid", "smiles", "inchi", "inchikey") or "+abbreviation" in via or via == "known-source":
         return True
     if via in ("solution", "mixture"):
         return bool(c.get("components_confirmed"))
@@ -1064,7 +1069,8 @@ def _aromatized(smi):
 
 def _sanity(text, cands, level=3):
     names = " ".join([str(text or "")] + [str(c.get("title") or "") for c in cands]).lower()
-    stem = next((s for s in LISTED_STEMS if s in names), None)
+    # "dihydroergotamine" names a different, unlisted molecule on purpose; the resolver-error check below still applies
+    stem = next((s for s in LISTED_STEMS if re.search(r"(?<!hydro)" + s, names)), None)
     if stem:
         return (f"The name contains '{stem}', which names a DEA List I chemical or its family, but the structure it resolved to "
                 f"({cands[0].get('title')}) is not on the list. The record and the name disagree, so the chemical is not identified (fail closed).")

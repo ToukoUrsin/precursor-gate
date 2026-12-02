@@ -1,7 +1,7 @@
 """Offline checks of how solutions and common lab mixtures are split into parts before each part is identified."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lambdas" / "common"))
-from gate import mixture_of, solution_parts, check_structure, normalize, _strip_words, _true_hydrolysis
+from gate import mixture_of, solution_parts, check_structure, normalize, _strip_words, _true_hydrolysis, _sanity
 from rdkit import Chem
 
 def test_mixtures_on_file():
@@ -103,3 +103,9 @@ def test_pack_sizes_buffers_and_formalin():
     assert mixture_of("buffer solution, pH 4.01") and mixture_of("Buffer solution pH 7.00") and mixture_of("formalin")
     assert not mixture_of("buffer solution pH 7, ephedrine")
     assert "pail" not in _strip_words("sodium hydroxide pellets, 25 kg pail")
+
+def test_purity_plus_and_stems():
+    assert _strip_words("potassium carbonate, anhydrous, 99%+") == "potassium carbonate"
+    assert "ephedrine" in _strip_words("sodium chloride, 99%+ ephedrine")
+    assert _sanity("dihydroergotamine mesylate", [{"title": "Dihydroergotamine mesylate", "smiles": "C"}]) is None
+    assert _sanity("Pseudoephedrinhydrochlorid", [{"title": "x", "smiles": "C"}])
