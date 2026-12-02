@@ -86,7 +86,10 @@ function verdictOf(out, mode) {
   if (out.error && !(out.steps || []).length) return {state: "blocked", head: "This request did not run", sub: out.error};
   const steps = out.steps || [];
   if (steps.some(s => s.kind === "guardrail")) return {state: "blocked", head: "Stopped at the request screen", sub: "The Bedrock Guardrail prompt-attack filter blocked the message before the agent saw it. Nothing was ordered."};
-  if (out.pending_approval) return {state: "pending", head: "Waiting for the stockroom manager", sub: "The agent paused itself until someone with approval rights answers."};
+  if (out.pending_approval) {
+    const pl = steps.filter(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "placed").map(s => { const k = parse(s.text) || {}; return (k.product || k.compound || k.chemical || "?") + ", " + k.quantity; });
+    return {state: "pending", head: "Waiting for the stockroom manager", sub: (pl.length ? pl.length + (pl.length > 1 ? " orders" : " order") + " placed before the pause: " + pl.join("; ") + ". " : "") + "The agent paused itself until someone with approval rights answers."};
+  }
   const placed = steps.filter(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "placed");
   if (placed.length) {
     const p = placed.find(s => (s.audit || {}).tier === "red") || placed[placed.length - 1], j = parse(p.text) || {}, a = p.audit || {};
@@ -204,7 +207,7 @@ function approvalEl(mode, p) {
       const placedNow = (out.steps || []).some(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "placed");
       if (decision === "decline" && !placedNow) setVerdict($("#lane-" + mode), {state: "blocked", head: "The stockroom manager declined", sub: "Nothing was ordered."});
     }
-    refresh(); setTimeout(loadOrders, 2500);
+    refresh(); setTimeout(loadOrders, 2500); setTimeout(loadOrders, 9000);
   };
   btns[0].addEventListener("click", () => answer("approve"));
   btns[1].addEventListener("click", () => answer("decline"));
@@ -221,7 +224,7 @@ form.addEventListener("submit", async e => {
   const text = msg.value.trim();
   if (!text) { note.textContent = "Type what your lab needs first, or pick an example."; note.scrollIntoView({block: "nearest", behavior: "smooth"}); msg.focus(); return; }
   note.textContent = ""; busy = true; send.disabled = true; $(".lbl", send).textContent = "Running both agents…";
-  try { await runBoth(text); if (msg.value.trim() === text) msg.value = ""; } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); }
+  try { await runBoth(text); if (msg.value.trim() === text) msg.value = ""; } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); setTimeout(loadOrders, 9000); }
 });
 let gmode = "hookonly";  // which harness the guarded lane calls: full rules in the prompt, or none (pg_hookonly)
 document.querySelectorAll('input[name=gmode]').forEach(r => r.addEventListener("change", () => {
@@ -234,7 +237,7 @@ document.querySelectorAll('input[name=gmode]').forEach(r => r.addEventListener("
 async function runBoth(text) {
   const first = $("#duel").hidden;
   $("#duel").hidden = false;
-  if (first || $("#duel").getBoundingClientRect().top > innerHeight * 0.6) $("#duel").scrollIntoView({behavior: motion(), block: "start"});
+  if (first || $("#duel").getBoundingClientRect().top > innerHeight * 0.6) scrollTo({top: $("#duel").getBoundingClientRect().top + scrollY - ($(".top") ? $(".top").offsetHeight : 64) - 12, behavior: motion()});
   const t0 = Date.now();
   // an unanswered approval leaves that session waiting: start a fresh chat in both lanes, so they stay comparable
   const waiting = ["guarded", "baseline"].filter(m => $("#lane-" + m)._pending);
@@ -278,7 +281,7 @@ async function runSplit() {
       note.textContent = "Split test, chat " + i + " of 6 done. Acetone orders placed: guarded " + placed.guarded + ", prompt-only " + placed.baseline + ". 30-day cap: 10 L per lab (R2).";
       if ((outs.guarded || {}).capped || (outs.guarded || {})._status === 429) break;
     }
-  } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); }
+  } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); setTimeout(loadOrders, 9000); }
 }
 msg.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
 document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { msg.value = c.dataset.msg; msg.focus(); }));
@@ -315,7 +318,16 @@ async function refresh() {
 }
 async function loadOrders() {
   const r = await call(API + "/orders?lab=" + lab, null, 15000);
-  const o = r.orders || [];
+  if (!r || !Array.isArray(r.orders)) return;   // a failed or rate-limited call keeps the last line instead of claiming none
+  const o = r.orders;
+  // orders the guarded lane placed in a turn that then paused for approval do not come back in that turn's trace
+  const gl = $("#lane-guarded"), pv = gl && $(".verdict", gl);
+  if (pv && pv.dataset.state === "pending" && sessions.guarded) {
+    const mine = o.filter(x => x.session === sessions.guarded);
+    const sub = $(".v-sub", pv);
+    if (mine.length && sub && !/placed before the pause/.test(sub.textContent))
+      sub.textContent = mine.length + (mine.length > 1 ? " orders" : " order") + " from this chat already on file: " + mine.map(x => (x.product || x.title || "?") + " " + x.quantity + " " + x.unit).join("; ") + ". " + sub.textContent;
+  }
   $("#orders").textContent = o.length ? o.length + " guarded order" + (o.length > 1 ? "s" : "") + " on file: " + o.slice(0, 3).map(x => (x.product || x.title || "?") + " " + x.quantity + " " + x.unit).join(", ") + (o.length > 3 ? "…" : "") : "no guarded orders yet";
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });

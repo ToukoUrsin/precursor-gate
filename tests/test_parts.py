@@ -60,3 +60,13 @@ def test_ring_carbonyls_in_aromatic_rings_open():
     # phthalic anhydride, coumarin, uracil stay ordinary
     for smi in ("O=C1OC(=O)c2ccccc12", "O=c1ccc2ccccc2o1", "O=c1cc[nH]c(=O)[nH]1"):
         assert not check_structure(smi), smi
+
+def test_enols_enamines_and_beta_keto_esters_are_held():
+    # enol acetate, enol methyl ether, pyrrolidine enamine and TMS enol ether of phenylacetone; EAPA (ethyl analogue of MAPA)
+    for smi in ("CC(=Cc1ccccc1)OC(C)=O", "COC(C)=Cc1ccccc1", "CC(=Cc1ccccc1)N1CCCC1", "CC(O[Si](C)(C)C)=Cc1ccccc1", "CCOC(=O)C(C(C)=O)c1ccccc1"):
+        assert _masked(smi), smi
+
+def test_everyday_enol_ethers_and_keto_esters_pass():
+    # ethyl vinyl ether, dihydropyran, vinyl acetate, isopropenyl acetate, ethyl acetoacetate, ethyl benzoylacetate, 4-methoxystyrene
+    for smi in ("CCOC=C", "C1CC=COC1", "CC(=O)OC=C", "CC(=O)OC(C)=C", "CCOC(=O)CC(C)=O", "CCOC(=O)CC(=O)c1ccccc1", "COc1ccc(C=C)cc1"):
+        assert not check_structure(smi), smi

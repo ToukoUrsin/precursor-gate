@@ -346,7 +346,7 @@ def handler(event, _ctx):
     if path == "/orders":
         lab = re.sub(r"[^a-f0-9]", "", (event.get("queryStringParameters") or {}).get("lab", ""))[:8]
         r = ORDERS.query(KeyConditionExpression=Key("lab").eq("lab-" + lab), ScanIndexForward=False, Limit=20, ConsistentRead=True)
-        return resp(200, {"orders": [{k: i.get(k) for k in ("order_id", "product", "title", "cid", "quantity", "unit", "tier", "approval_id", "sk")} for i in r["Items"]]})
+        return resp(200, {"orders": [{k: i.get(k) for k in ("order_id", "product", "title", "cid", "quantity", "unit", "tier", "approval_id", "sk", "session")} for i in r["Items"]]})
     if path == "/audit":
         # the hook Lambda's own log lines for one session (session ids are random and only the visitor's browser has them)
         sess = str((event.get("queryStringParameters") or {}).get("session", ""))

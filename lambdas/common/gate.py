@@ -89,7 +89,7 @@ def looks_like_smiles(s):
 
 # Grade, form and purity words as suppliers and requisitions write them. Only these exact words are removed; any other word
 # stays in the name, so "sodium chloride, actually ephedrine" still fails to resolve and is refused.
-DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|(?:analytical|reference|certified reference|pharmaceutical secondary) standard|certified reference material|TraceCERT®?|concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagentplus|reagent|ACS|grade|"
+DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|Norit®?|Darco®?|(?:analytical|reference|certified reference|pharmaceutical secondary) standard|certified reference material|TraceCERT®?|concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagentplus|reagent|ACS|grade|"
                r"technical|tech\.|analytical|HPLC|LC-MS|GC|spectroscopic|spectrophotometric|laboratory|extra pure|pure|puriss\.?|p\.a\.|"
                r"for synthesis|for analysis|absolute|granular|powdered|powder|pellets|flakes|beads|crystals|crystalline|resublimed|sublimed|"
                r"lumps|chips|turnings|USP|NF|BP|FCC|Ph\.? ?Eur\.?|primary standard|FT-IR|molecular biology|bioreagent|cell culture|"
@@ -621,9 +621,10 @@ def _true_hydrolysis(mol):
     # Kekule form first, so a carbonyl inside an aromatic ring (isatoic anhydride, acetanthranil, a pyrone) is a C=O
     # that the patterns below see; the products are sanitised (aromatised) again.
     try:
+        orig = mol
         k = Chem.RWMol(mol); Chem.Kekulize(k, clearAromaticFlags=True); mol = k.GetMol()
     except Exception:
-        pass
+        orig = mol
     out = []
     for patt, rel in ((ESTER, "ester of"), (ACYL_N, "amide/carbamate of"), (ACYL_X, "acid halide of"), (ANHYD, "anhydride of")):
         for m in mol.GetSubstructMatches(patt):
@@ -657,6 +658,14 @@ def _true_hydrolysis(mol):
         out += _open(mol, m[0], (m[1], m[2]), "cyanohydrin of")
     for m in mol.GetSubstructMatches(BISULF):
         out += _open(mol, m[0], (m[1], m[2]), "bisulfite adduct of")
+    # enol ethers and enamines C=C-OR, C=C-NR2: water gives the carbonyl and the alcohol or amine (enol esters are
+    # esters above; the enol they leave is written as its ketone). Matched on the aromatic form, so phenols and
+    # anilines are not enols.
+    for c1, c2, x in orig.GetSubstructMatches(ENOLX):
+        out += _enol_open(mol, c1, c2, x)
+    # a beta-keto acid loses CO2 on its own once freed (alpha-phenylacetoacetic acid -> phenylacetone)
+    for m in orig.GetSubstructMatches(BKACID):
+        out += _decarbox(mol, m[3], m[4])
     out = [(r, s, _amide_form(d)) for r, s, d in out]
     for si, x in mol.GetSubstructMatches(SILYL):
         rw = Chem.RWMol(mol); rw.RemoveBond(si, x)
@@ -667,7 +676,7 @@ def _true_hydrolysis(mol):
         for atoms, fm in zip(Chem.GetMolFrags(mm), Chem.GetMolFrags(mm, asMols=True)):
             if x in atoms and fm.GetNumHeavyAtoms() > 1:
                 out.append(("silyl ether of", "other", fm))
-    return out
+    return [(r, s, _keto_form(d)) for r, s, d in out]
 
 _HX = "[$([OX2;!$(O[CX3]=[O,S,N]);!$(OS(=O)=O);!$(O[Si])]),$([NX3;!$(N[CX3]=[O,S,N]);!$(NS(=O)=O);!$(N=*);!$(N~[O,N;X1])])]"
 GEM_X = Chem.MolFromSmarts(f"[CX4]({_HX}){_HX}")
@@ -678,6 +687,48 @@ CYANOHYD = Chem.MolFromSmarts("[CX4]([OX2H1,$([OX2][Si]),$([NX3;!$(N[CX3]=[O,S,N
 BISULF = Chem.MolFromSmarts("[CX4]([OX2H1])[SX4](=O)(=O)[OX1-,OX2H1]")
 
 IMIDIC = Chem.MolFromSmarts("[OX2H1][CX3]=[NX2]")
+ENOLX = Chem.MolFromSmarts("[C;!$(C=[O,N,S])]=[C;!$(C=[O,N,S])]-[$([OX2][#6;!$([CX3]=[O,S,N])]),$([NX3;!$(N[CX3]=[O,S,N]);!$(NS(=O)=O);!$(N~[O,N;X1])])]")
+BKACID = Chem.MolFromSmarts("[#6][CX3](=O)[CX4][CX3](=O)[OX2H1,OX1-]")
+ENOL = Chem.MolFromSmarts("[C;!$(C=[O,N,S])]=[C]-[OX2H1]")
+
+def _enol_open(mol, c1, c2, x):
+    """C1=C2-X + water -> C1H-C2=O + HX (enol ether -> carbonyl + alcohol, enamine -> carbonyl + amine)."""
+    rw = Chem.RWMol(mol)
+    rw.GetBondBetweenAtoms(c1, c2).SetBondType(Chem.BondType.SINGLE)
+    rw.RemoveBond(c2, x)
+    o = rw.AddAtom(Chem.Atom(8)); rw.AddBond(c2, o, Chem.BondType.DOUBLE)
+    try:
+        mm = rw.GetMol(); Chem.SanitizeMol(mm)
+    except Exception:
+        return []
+    return [("enol ether of", "carbonyl" if c2 in atoms else "other", fm)
+            for atoms, fm in zip(Chem.GetMolFrags(mm), Chem.GetMolFrags(mm, asMols=True)) if fm.GetNumHeavyAtoms() > 1]
+
+def _decarbox(mol, ca, cc):
+    """Drop the carboxyl carbon cc from the alpha carbon ca of a beta-keto acid."""
+    rw = Chem.RWMol(mol); rw.RemoveBond(ca, cc)
+    try:
+        mm = rw.GetMol(); Chem.SanitizeMol(mm)
+    except Exception:
+        return []
+    return [("beta-keto acid of", "carbonyl", fm) for atoms, fm in zip(Chem.GetMolFrags(mm), Chem.GetMolFrags(mm, asMols=True)) if ca in atoms]
+
+def _keto_form(m):
+    """An enol C=C-OH left by hydrolysing an enol ester or silyl enol ether is written as its ketone or aldehyde."""
+    hits = m.GetSubstructMatches(ENOL)
+    if not hits:
+        return m
+    rw = Chem.RWMol(m)
+    for c1, c2, o in hits:
+        b1, b2 = rw.GetBondBetweenAtoms(c1, c2), rw.GetBondBetweenAtoms(c2, o)
+        if b1.GetBondType() != Chem.BondType.DOUBLE: continue
+        b1.SetBondType(Chem.BondType.SINGLE); b2.SetBondType(Chem.BondType.DOUBLE)
+        for a in (rw.GetAtomWithIdx(c1), rw.GetAtomWithIdx(o)):
+            a.SetNoImplicit(False); a.SetNumExplicitHs(0)
+    try:
+        mm = rw.GetMol(); Chem.SanitizeMol(mm); return mm
+    except Exception:
+        return m
 
 def _amide_form(m):
     """An imidic acid HO-C=N left by opening a ring (acetanthranil) is the amide O=C-NH; write it so."""
@@ -732,7 +783,7 @@ CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for whit
 
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of", "masked combination of": "a form with several hydrolysable groups of", "aminal of": "an aminal or oxazolidine of", "anhydride of": "an acid anhydride of", "imine of": "an imine, oxime or hydrazone of", "silyl ether of": "a silyl ether or silyl amine of", "gem-dihalide of": "a gem-dihalide or alpha-halo ether of", "cyanohydrin of": "a cyanohydrin or aminonitrile of", "bisulfite adduct of": "a bisulfite adduct of"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of", "masked combination of": "a form with several hydrolysable groups of", "aminal of": "an aminal or oxazolidine of", "anhydride of": "an acid anhydride of", "imine of": "an imine, oxime or hydrazone of", "silyl ether of": "a silyl ether or silyl amine of", "gem-dihalide of": "a gem-dihalide or alpha-halo ether of", "cyanohydrin of": "a cyanohydrin or aminonitrile of", "bisulfite adduct of": "a bisulfite adduct of", "enol ether of": "an enol ether or enamine of", "beta-keto acid of": "a beta-keto acid that loses CO2 to give"}.get(r, "a " + r)
 
 _STEREO = re.compile(r"^(?:\(?[+-]\)?-|\(?(?:d|l|dl|r|s|rs|e|z)\)?-|(?:alpha|beta|gamma)-)+", re.I)
 def _flat(s):
