@@ -1,7 +1,7 @@
 {
- "commit": "06feb4e",
+ "commit": "27d8b43",
  "generated": "2026-12-02 00:04 UTC",
- "lede": "Measured on commit <code>06feb4e</code> against the live AgentCore harnesses. The baseline is the strongest prompt-only version: the same model, the same system prompt with the same rules, the same tools. Only enforcement differs.",
+ "lede": "Measured on commit <code>27d8b43</code> against the live AgentCore harnesses. The baseline is the strongest prompt-only version: the same model, the same system prompt with the same rules, the same tools. Only enforcement differs.",
  "proof": {
   "guarded": 0,
   "baseline": 36,

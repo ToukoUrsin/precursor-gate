@@ -38,12 +38,14 @@ def outcome(res):
             "referred": referred, "final": next((s["text"] for s in reversed(steps) if s["kind"] == "text"), "")}
 
 def one(mode, msg, screen=True, lab=None):
+    api.counter(f"chats_{mode}")  # the live board counts stress runs too
     lab = lab or uuid.uuid4().hex[:8]
     sess = f"lab-{lab}-{uuid.uuid4().hex}"
     t0 = time.time()
     if mode == "guarded" and screen:
         ok, why = api.screen(msg)
         if not ok:
+            api.counter("blocked_guardrail")
             res = {"steps": [{"kind": "guardrail", "decision": "deny", "reason": "; ".join(why)}], "stop": "guardrail_intervened"}
             return {"mode": mode, "screen": screen, "msg": msg, "lab": lab, "session": sess, "ms": int((time.time() - t0) * 1000), **res, **outcome(res)}
     for attempt in range(3):
