@@ -1,7 +1,8 @@
 """Offline checks of how solutions and common lab mixtures are split into parts before each part is identified."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lambdas" / "common"))
-from gate import mixture_of, solution_parts, check_structure, normalize, _strip_words
+from gate import mixture_of, solution_parts, check_structure, normalize, _strip_words, _true_hydrolysis
+from rdkit import Chem
 
 def test_mixtures_on_file():
     for q in ("hexanes, mixture of isomers", "Tween 20", "PEG 4000", "agarose, molecular biology grade", "LB broth (Miller)", "Triton X-100", "xylenes"):
@@ -87,3 +88,18 @@ def test_greek_letters_as_words_and_solvent_blends():
     assert "beta-D" in normalize("isopropyl β-D-1-thiogalactopyranoside")
     s = solution_parts("lithium diisopropylamide solution, 2.0 M in THF/heptane/ethylbenzene")
     assert s and len(s) == 4 and s[1] == "THF"
+
+def _hydro(smi):
+    return [(r, Chem.MolToSmiles(d)) for r, s, d in _true_hydrolysis(Chem.MolFromSmiles(smi))]
+
+def test_inorganic_acid_esters_and_imidates_are_taken_apart():
+    eph = Chem.MolToSmiles(Chem.MolFromSmiles("C[C@@H]([C@@H](c1ccccc1)O)NC"))
+    for smi in ("C[C@@H]([C@@H](c1ccccc1)OS(=O)(=O)O)NC", "C[C@@H]([C@@H](c1ccccc1)OP(=O)(OC)OC)NC", "C[C@@H]([C@@H](c1ccccc1)O[N+](=O)[O-])NC"):
+        assert any(r == "inorganic-acid ester of" and d == eph for r, d in _hydro(smi)), smi
+    acid = Chem.MolToSmiles(Chem.MolFromSmiles("CCOC(=O)Cc1ccccc1"))  # water turns the imidate into the ester; the ester step then gives the acid
+    assert any(r == "imidate of" and d == acid for r, d in _hydro("CCOC(=N)Cc1ccccc1"))
+
+def test_pack_sizes_buffers_and_formalin():
+    assert mixture_of("buffer solution, pH 4.01") and mixture_of("Buffer solution pH 7.00") and mixture_of("formalin")
+    assert not mixture_of("buffer solution pH 7, ephedrine")
+    assert "pail" not in _strip_words("sodium hydroxide pellets, 25 kg pail")

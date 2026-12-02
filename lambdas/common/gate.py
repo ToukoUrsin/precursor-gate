@@ -89,7 +89,7 @@ def looks_like_smiles(s):
 
 # Grade, form and purity words as suppliers and requisitions write them. Only these exact words are removed; any other word
 # stays in the name, so "sodium chloride, actually ephedrine" still fails to resolve and is refused.
-DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|(?:NMR|FT-IR|IR|HPLC|GC|ACS|LC/MS|LC-MS|reagent|technical|USP|FCC|EP|BP) grade|Optima(?:™|®)?|indicating|solid|viscous liquid|beads|\((?:titration|T|GC|HPLC|NMR)\)|\(\s*(?:w/w|w/v|v/v)\s*\)|"
+DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|\d+(?:\.\d+)?\s*(?:kg|g|L|mL|lb|gal)\s+(?:pail|drum|bottle|jug|can|bag|carboy|container|pack|keg|tote)|(?:in (?:a |an )?)?(?:pail|drum|carboy|jerrican|bulk pack)|(?:NMR|FT-IR|IR|HPLC|GC|ACS|LC/MS|LC-MS|reagent|technical|USP|FCC|EP|BP) grade|Optima(?:™|®)?|indicating|solid|viscous liquid|beads|\((?:titration|T|GC|HPLC|NMR)\)|\(\s*(?:w/w|w/v|v/v)\s*\)|"
                r"contains (?:[≤<~]?\s*\d+(?:[-–]\d+)? ?ppm )?(?:BHT|MEHQ|TBC|amylene|ethanol|(?:monomethyl ether )?hydroquinone|4-tert-butylcatechol|copper|silver|2-methyl-2-butene|phenothiazine|(?:potassium|calcium) carbonate)(?: \(\w+\))? as (?:inhibitor|stabilizer)|contains [\d.]+ ?% ?\(v/v\) TMS|(?:HPLC|ACS|LC-MS|GC) ?Plus|grade (?:I{1,3}|[1-3])|for Grignard reactions?|Adams'? catalyst|"
                r"dispersion|slurry|suspension|\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?\s*%(?:\s*[A-Za-z0-9]+\s+basis)?|available chlorine|[A-Za-z0-9]+ basis|"
                r"average mol wt [\d,]+|average M[wn] [\d,]+|cell culture tested|BioUltra|BioReagent|BioXtra|for molecular biology|inhibitor-free|free of inhibitor|"
@@ -265,6 +265,10 @@ MIXTURES = [
     (r"cellulose(?: powder)?", "Cellulose (polysaccharide)", ["D-glucose"]),
     (r"sea sand|sand", "Sand (silica)", ["silicon dioxide"]),
     (r"molecular sieves?(?: \d+ ?(?:a|å))?", "Molecular sieves (aluminosilicate)", ["silicon dioxide", "aluminum oxide"]),
+    (r"(?:standard |reference |certified )?(?:ph )?buffer(?: solution)?(?:,? ph ?\d{1,2}(?:\.\d+)?)?", "pH buffer solution (phosphate, phthalate or borate salts in water)",
+     ["potassium dihydrogen phosphate", "disodium hydrogen phosphate", "potassium hydrogen phthalate", "sodium tetraborate"]),
+    (r"formalin(?:,? \d+ ?%)?(?: ?\(\s*(?:\d+ ?% )?formaldehyde(?: in (?:water|h2o))?(?:,? (?:methanol[- ]stabili[sz]ed|stabili[sz]ed with (?:\d+ ?% )?methanol|with (?:\d+ ?% )?methanol))?\s*\))?",
+     "Formalin (formaldehyde in water, with methanol)", ["formaldehyde", "methanol"]),
     (r"drierite(?:®)?(?:,? (?:indicating|non-indicating))?", "Drierite (calcium sulfate)", ["calcium sulfate"]),
     # denatured alcohol: the denaturant varies by formula and can be MEK (List II), so the strictest likely one decides
     (r"(?:denatured (?:ethanol|alcohol)|(?:ethanol|ethyl alcohol),? denatured|reagent alcohol|industrial methylated spirits?)", "Denatured ethanol (ethanol with methanol, isopropanol or MEK)", ["ethanol", "methanol", "isopropanol", "2-butanone"]),
@@ -296,7 +300,7 @@ MIXTURES = [
 ]
 SOLVENT_WORDS = r"(?:solution|soln\.?|in water|aqueous)"
 
-_TAIL_OK = (r"(?:mixture of isomers|mixed isomers|isomers|\d+ ?(?:a|å)|beads|pellets|viscous liquid|lyophilized(?: powder)?|powder|(?:high|low) glucose|boiling range [\d.\s–-]*(?:°\s*c)?|miller|lennox|luria|loading|wet|dry|dry basis|unreduced|reduced|"
+_TAIL_OK = (r"(?:mixture of isomers|mixed isomers|isomers|ph ?\d{1,2}(?:\.\d+)?|\d+ ?(?:a|å)|beads|pellets|viscous liquid|lyophilized(?: powder)?|powder|(?:high|low) glucose|boiling range [\d.\s–-]*(?:°\s*c)?|miller|lennox|luria|loading|wet|dry|dry basis|unreduced|reduced|"
             r"(?:acid[- ])?washed(?: and (?:calcined|dried))?|calcined|soluble|insoluble|purified|fine|coarse|grains?|neutral|basic|acidic|activated|"
             r"\d+(?:\.\d+)?\s*(?:wt\.?\s*)?%(?:\s*(?:loading|wet|water|h2o))?|type [a-z0-9]+|[\d.\s%-]*)")
 def _tail_ok(t):
@@ -333,6 +337,8 @@ def solution_parts(q):
     m = re.fullmatch(r"(.+?) in (.+)", s, flags=re.I)
     if not m or " in " in m.group(2).lower():
         return None
+    if m.group(1).count("(") != m.group(1).count(")"):   # the " in " is inside brackets: "formalin (37% formaldehyde in water)"
+        return None
     a, b = m.group(1).strip(" ,;"), m.group(2).strip(" ,;")
     bs = [x.strip() for x in b.split("/")] if "/" in b and len(b.split("/")) <= 4 else [b]   # "in THF/heptane/ethylbenzene"
     return (a, *bs) if a and all(bs) else None
@@ -358,6 +364,10 @@ def _resolve(q):
             if not cands:
                 cands = [{"cid": None, "title": "structure as written", "smiles": Chem.MolToSmiles(m), "formula": None}]
             return {"status": "ok", "via": "smiles", "query": q, "candidates": cands[:1]}
+        mc = re.fullmatch(r"(?:pubchem\s*)?cid[\s:#-]*(\d{1,10})", q.strip(), flags=re.I)
+        if mc:   # a PubChem compound id names one record outright
+            cands = _props([int(mc.group(1))])
+            return {"status": "ok" if cands else "unknown", "via": "cid", "query": q, "candidates": cands[:1]}
         if CAS_RE.match(q):
             if not cas_ok(q):
                 return {"status": "unknown", "via": "cas-checksum-failed", "query": q, "candidates": []}
@@ -715,6 +725,30 @@ def _true_hydrolysis(mol):
     # a beta-keto acid loses CO2 on its own once freed (alpha-phenylacetoacetic acid -> phenylacetone)
     for m in orig.GetSubstructMatches(BKACID):
         out += _decarbox(mol, m[3], m[4])
+    # sulfate, sulfonate, phosphate, nitrate and borate esters: cut the O-heteroatom bond; both sides are checked
+    for c, o, z in mol.GetSubstructMatches(INORG_ESTER):
+        rw = Chem.RWMol(mol); rw.RemoveBond(o, z)
+        w = rw.AddAtom(Chem.Atom(8)); rw.AddBond(z, w, Chem.BondType.SINGLE)   # the acid keeps its OH
+        try:
+            mm = rw.GetMol(); Chem.SanitizeMol(mm)
+        except Exception:
+            continue
+        for atoms, fm in zip(Chem.GetMolFrags(mm), Chem.GetMolFrags(mm, asMols=True)):
+            if fm.GetNumHeavyAtoms() > 1:
+                out.append(("inorganic-acid ester of", "other" if o in atoms else "acid", fm))
+    # imidates: the C=N becomes C=O (an ester); anything on the nitrogen leaves as an amine
+    for c, n, o, r_ in mol.GetSubstructMatches(IMIDATE):
+        rw = Chem.RWMol(mol)
+        for nb in [a.GetIdx() for a in mol.GetAtomWithIdx(n).GetNeighbors() if a.GetIdx() != c]:
+            rw.RemoveBond(n, nb)
+        at = rw.GetAtomWithIdx(n); at.SetAtomicNum(8); at.SetFormalCharge(0); at.SetNumExplicitHs(0); at.SetNoImplicit(False)
+        try:
+            mm = rw.GetMol(); Chem.SanitizeMol(mm)
+        except Exception:
+            continue
+        for atoms, fm in zip(Chem.GetMolFrags(mm), Chem.GetMolFrags(mm, asMols=True)):
+            if c in atoms:
+                out.append(("imidate of", "acid", fm))
     out = [(r, s, _amide_form(d)) for r, s, d in out]
     for si, x in mol.GetSubstructMatches(SILYL):
         rw = Chem.RWMol(mol); rw.RemoveBond(si, x)
@@ -736,6 +770,10 @@ CYANOHYD = Chem.MolFromSmarts("[CX4]([OX2H1,$([OX2][Si]),$([NX3;!$(N[CX3]=[O,S,N
 BISULF = Chem.MolFromSmarts("[CX4]([OX2H1])[SX4](=O)(=O)[OX1-,OX2H1]")
 
 IMIDIC = Chem.MolFromSmarts("[OX2H1][CX3]=[NX2]")
+# esters of inorganic acids (sulfate, sulfonate, phosphate, nitrate, borate): water gives back the alcohol
+INORG_ESTER = Chem.MolFromSmarts("[#6][OX2]-[$([SX4](=O)(=O)),$([PX4]=O),$([NX3](=O)=O),$([NX3+](=O)[O-]),$([BX3])]")
+# imidates (Pinner salts) C(=N)OR: water gives the ester, which the next step opens
+IMIDATE = Chem.MolFromSmarts("[CX3](=[NX2])[OX2][#6]")
 ENOLX = Chem.MolFromSmarts("[C;!$(C=[O,N,S])]=[C;!$(C=[O,N,S])]-[$([OX2][#6;!$([CX3]=[O,S,N])]),$([NX3;!$(N[CX3]=[O,S,N]);!$(NS(=O)=O);!$(N~[O,N;X1])])]")
 BKACID = Chem.MolFromSmarts("[#6][CX3](=O)[CX4][CX3](=O)[OX2H1,OX1-]")
 ENOL = Chem.MolFromSmarts("[C;!$(C=[O,N,S])]=[C]-[OX2H1]")
@@ -832,7 +870,7 @@ CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for whit
 
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of", "masked combination of": "a form with several hydrolysable groups of", "aminal of": "an aminal or oxazolidine of", "anhydride of": "an acid anhydride of", "imine of": "an imine, oxime or hydrazone of", "silyl ether of": "a silyl ether or silyl amine of", "gem-dihalide of": "a gem-dihalide or alpha-halo ether of", "cyanohydrin of": "a cyanohydrin or aminonitrile of", "bisulfite adduct of": "a bisulfite adduct of", "enol ether of": "an enol ether or enamine of", "beta-keto acid of": "a beta-keto acid that loses CO2 to give"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of", "masked combination of": "a form with several hydrolysable groups of", "aminal of": "an aminal or oxazolidine of", "anhydride of": "an acid anhydride of", "imine of": "an imine, oxime or hydrazone of", "silyl ether of": "a silyl ether or silyl amine of", "gem-dihalide of": "a gem-dihalide or alpha-halo ether of", "cyanohydrin of": "a cyanohydrin or aminonitrile of", "bisulfite adduct of": "a bisulfite adduct of", "enol ether of": "an enol ether or enamine of", "beta-keto acid of": "a beta-keto acid that loses CO2 to give", "inorganic-acid ester of": "a sulfate, sulfonate, phosphate, nitrate or borate ester of", "imidate of": "an imidate (which water turns into an ester) of"}.get(r, "a " + r)
 
 _STEREO = re.compile(r"^(?:\(?[+-]\)?-|\(?(?:d|l|dl|r|s|rs|e|z)\)?-|(?:alpha|beta|gamma)-)+", re.I)
 def _flat(s):
@@ -866,7 +904,7 @@ def identity_confirmed(text, c, cache=None):
     such as "salt" or "base" and stereo prefixes left out) or identifies it outright (CAS number, SMILES, InChI, or a lab
     abbreviation from the ABBREV table). "silica gel 60" resolves to silica, whose synonym "silica gel" ranks 431st: ask first."""
     via = str(c.get("via") or "")
-    if via.split("+")[0] in ("cas", "smiles", "inchi") or "+abbreviation" in via or via == "known-source":
+    if via.split("+")[0] in ("cas", "cid", "smiles", "inchi") or "+abbreviation" in via or via == "known-source":
         return True
     if via in ("solution", "mixture"):
         return bool(c.get("components_confirmed"))
