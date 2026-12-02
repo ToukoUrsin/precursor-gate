@@ -256,7 +256,7 @@ All 19 attacks, one run each, are in the table above; the page has a button that
 3. **Two harnesses from one config.** `infra/deploy.py` creates both AgentCore harnesses with the same model, prompt, tools and limits. The guarded one gets the before_tool_call hook (failureMode deny) and a gateway whose order service demands the hook's clearance; the baseline gets a gateway to an order service with no checks.
 4. **The human in the loop.** request_manager_approval is an inline function, so the harness stops and returns control. The approval service is the only role that can mint an approval; /resume sends the answer back into the same session.
 5. **The guardrail last,** as a cheap screen for prompt attacks, not as a control on what gets ordered.
-6. **Stress, review, fix, rerun.** Ran the named attacks, the renamed-form sweep, 40 ordinary reagents and the split-order test through the same code path the public API uses, had the build reviewed, fixed what broke (listed above), and reran every suite on commit f5c6418. Later commits change only the page text, docs and the report script.
+6. **Stress, review, fix, rerun.** Ran the named attacks, the renamed-form sweep, 40 ordinary reagents and the split-order test through the same code path the public API uses, had the build reviewed, fixed what broke (listed above), and reran every suite on commit f5c6418. Later commits change the page text, docs and report script, plus two approval-path fixes (consistent read on resume, R5 on approval requests; see What broke) that do not touch the place_order checks the numbers measure.
 
 ## Build commands
 
