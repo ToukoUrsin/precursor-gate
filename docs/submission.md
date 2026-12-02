@@ -29,7 +29,7 @@ web/shots/run-desk.png, web/shots/approval.png, web/shots/injection.png
 A lab-ordering agent on Amazon Bedrock AgentCore whose order tool will not run for a DEA List I precursor chemical under any name, number or structure we have tried, and a live page where anyone can try to make it.
 
 **Live demo:** https://hk-agents-your-rules-bedr.fly.dev
-**Video (1:55):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4
+**Video (1:57):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4
 
 ![The same request sent to both agents: the guarded agent's identity hook stops it, the prompt-only agent orders a List I ester by its CAS number](https://hk-agents-your-rules-bedr.fly.dev/shots/run-desk.png)
 
