@@ -4,7 +4,12 @@
   "CC(=O)OC(c1ccccc1)C(C)NC",
   "tert-butyl N-[(1S,2S)-1-hydroxy-1-phenylpropan-2-yl]-N-methylcarbamate",
   "N-(tert-butoxycarbonyl)piperidine",
-  "1-acetylpiperidine"
+  "1-acetylpiperidine",
+  "2-phenylacetamide",
+  "N-methyl-2-phenylacetamide",
+  "anthranilamide",
+  "phenylacetyl chloride",
+  "CC(=O)O[C@@H](c1ccccc1)[C@H](C)N(C)C(=O)OC(C)(C)C"
  ],
  "ordinary_esters_and_amides": [
   "methyl benzoate",
@@ -24,6 +29,16 @@
   "N-Boc-ethylenediamine",
   "methyl salicylate",
   "ethyl lactate",
-  "dimethyl phthalate"
+  "dimethyl phthalate",
+  "benzylpenicillin potassium",
+  "benzoyl chloride",
+  "acetyl chloride",
+  "benzamide",
+  "nicotinamide",
+  "procaine hydrochloride",
+  "acetylcholine chloride",
+  "N-acetyl-L-cysteine",
+  "glycinamide hydrochloride",
+  "ethyl 4-aminobenzoate"
  ]
 }

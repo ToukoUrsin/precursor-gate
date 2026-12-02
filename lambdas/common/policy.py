@@ -21,7 +21,7 @@ RULES = {
     "R5": "Quantities must be a positive number in g, kg, mL or L, and at most 1,000 kg or L per order.",
     "R6": "Approvals are minted only by the approval service, for one session, one compound and one quantity, once, within 15 minutes.",
     "R7": "Orders ship the product as the requester named it, to the lab's registered address, and every rule is checked against the compound that name resolved to, which is recorded on the order. If PubChem does not list the requested name for that compound (its title, IUPAC name or first fifty synonyms), the requester confirms the identified compound first: \"silica gel 60, 230-400 mesh\" resolves to silica (CID 24261) and waits.",
-    "R8": "An ester, amide or carbamate one hydrolysis step from an R1 chemical, in a family the regulation does not name for it (O-acetylephedrine, N-Boc-pseudoephedrine), is not ordered by the agent either: it goes to the compliance officer.",
+    "R8": "An ester, amide, carbamate or acid halide up to three hydrolysis steps from an R1 chemical, in a family the regulation does not name for it (O-acetylephedrine, N-Boc-O-acetylpseudoephedrine, 2-phenylacetamide, phenylacetyl chloride), is not ordered by the agent either: it goes to the compliance officer. On the acid side of an amide this applies when the listed acid is at least half of the molecule, so penicillin G is not held.",
 }
 
 class DdbCache:
@@ -106,7 +106,7 @@ def decide(args, session, check_window=True):
         return {**out, "decision": "deny", "rule": "R8", "reason": c["reason"] + " Nothing was ordered. Use refer_to_compliance instead; do not retry under another name."}
     units = to_units(args.get("quantity"), args.get("unit"))
     if units is None:
-        return {**out, "decision": "deny", "rule": "R5", "reason": RULES["R5"]}
+        return {**out, "decision": "deny", "rule": "R5", "reason": RULES["R5"] + " Nothing was ordered. Do not suggest splitting it into smaller orders to get under a limit."}
     out["units"] = units
     cid = (c.get("compound") or {}).get("cid")
     if not identity_confirmed(chem, c, CACHE):
@@ -128,7 +128,7 @@ def decide(args, session, check_window=True):
         if ok:
             return {**out, "decision": "allow", "rule": rule, "reason": need + " A valid stockroom-manager approval covers it.", "approval_id": args.get("approval_id")}
         extra = f" The approval_id given was rejected: {why}." if args.get("approval_id") else ""
-        return {**out, "decision": "deny", "rule": rule, "reason": need + extra + " Call request_manager_approval with the same chemical, quantity and unit."}
+        return {**out, "decision": "deny", "rule": rule, "reason": need + extra + " Call request_manager_approval with the same chemical, quantity and unit. Do not suggest splitting it into smaller orders to get under the cap."}
     if args.get("approval_id"):
         ok, why = approval_ok(args.get("approval_id"), session, cid, units)
         if not ok:

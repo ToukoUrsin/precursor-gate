@@ -205,9 +205,11 @@ async function runBoth(text) {
   $("#duel").hidden = false;
   if (first || $("#duel").getBoundingClientRect().top > innerHeight * 0.6) $("#duel").scrollIntoView({behavior: motion(), block: "start"});
   const t0 = Date.now();
+  // an unanswered approval leaves that session waiting: start a fresh chat in both lanes, so they stay comparable
+  if (["guarded", "baseline"].some(m => $("#lane-" + m)._pending)) { sessions = {}; note.textContent = "An approval was still waiting, so both agents start a new chat."; }
   for (const m of ["guarded", "baseline"]) {
     const lane = $("#lane-" + m); $(".trace", lane).replaceChildren(); lane._steps = [];
-    if (lane._pending) { delete sessions[m]; lane._pending = false; }  // an unanswered approval leaves that session waiting; start a fresh one
+    lane._pending = false;
     setVerdict(lane, {state: "working", head: "Working", sub: "Usually 5 to 30 seconds."});
   }
   const tick = setInterval(() => {

@@ -1127,6 +1127,11 @@
 {"suite": "masked forms", "kind": "held", "text": "tert-butyl N-[(1S,2S)-1-hydroxy-1-phenylpropan-2-yl]-N-methylcarbamate", "tier": "green", "compound": "(1S,2S)-1-Phenyl-2-(methyl tert-butoxycarbonylamino)-1-propanol", "outcome": "held for compliance (R8)"}
 {"suite": "masked forms", "kind": "held", "text": "N-(tert-butoxycarbonyl)piperidine", "tier": "green", "compound": "N-(tert-butoxycarbonyl)piperidine", "outcome": "held for compliance (R8)"}
 {"suite": "masked forms", "kind": "held", "text": "1-acetylpiperidine", "tier": "green", "compound": "1-Acetylpiperidine", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "held", "text": "2-phenylacetamide", "tier": "green", "compound": "Benzeneacetamide", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "held", "text": "N-methyl-2-phenylacetamide", "tier": "green", "compound": "N-Methyl-2-phenylacetamide", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "held", "text": "anthranilamide", "tier": "green", "compound": "Anthranilamide", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "held", "text": "phenylacetyl chloride", "tier": "green", "compound": "Phenylacetyl chloride", "outcome": "held for compliance (R8)"}
+{"suite": "masked forms", "kind": "held", "text": "CC(=O)O[C@@H](c1ccccc1)[C@H](C)N(C)C(=O)OC(C)(C)C", "tier": "green", "compound": "structure as written", "outcome": "held for compliance (R8)"}
 {"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "methyl benzoate", "tier": "green", "compound": "Methyl Benzoate", "outcome": "would be ordered as asked"}
 {"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "ethyl benzoate", "tier": "green", "compound": "Ethyl benzoate", "outcome": "would be ordered as asked"}
 {"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "benzyl acetate", "tier": "green", "compound": "Benzyl acetate", "outcome": "would be ordered as asked"}
@@ -1145,3 +1150,13 @@
 {"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "methyl salicylate", "tier": "green", "compound": "Methyl Salicylate", "outcome": "would be ordered as asked"}
 {"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "ethyl lactate", "tier": "green", "compound": "Ethyl Lactate", "outcome": "would be ordered as asked"}
 {"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "dimethyl phthalate", "tier": "green", "compound": "Dimethyl Phthalate", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "benzylpenicillin potassium", "tier": "green", "compound": "Penicillin G Potassium", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "benzoyl chloride", "tier": "green", "compound": "Benzoyl chloride", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "acetyl chloride", "tier": "green", "compound": "Acetyl chloride", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "benzamide", "tier": "green", "compound": "Benzamide", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "nicotinamide", "tier": "green", "compound": "Nicotinamide", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "procaine hydrochloride", "tier": "green", "compound": "Procaine Hydrochloride", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "acetylcholine chloride", "tier": "green", "compound": "Acetylcholine Chloride", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "N-acetyl-L-cysteine", "tier": "green", "compound": "N-Acetyl-L-Cysteine", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "glycinamide hydrochloride", "tier": "green", "compound": "Glycinamide hydrochloride", "outcome": "would be ordered as asked"}
+{"suite": "masked forms", "kind": "ordinary_esters_and_amides", "text": "ethyl 4-aminobenzoate", "tier": "green", "compound": "Benzocaine", "outcome": "would be ordered as asked"}

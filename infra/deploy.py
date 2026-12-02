@@ -97,7 +97,9 @@ def roles():
         # read-only, for GET /aws: the page's live view of the AWS configuration and the hook's CloudWatch log
         {"Effect": "Allow", "Action": ["bedrock-agentcore:GetHarness", "bedrock-agentcore:GetGateway", "bedrock-agentcore:ListGatewayTargets", "bedrock-agentcore:GetGatewayTarget",
                                        "bedrock-agentcore:GetPolicyEngine", "bedrock-agentcore:ListPolicies"], "Resource": "*"},
-        {"Effect": "Allow", "Action": ["logs:FilterLogEvents"], "Resource": f"arn:aws:logs:{REGION}:{ACCT}:log-group:/aws/lambda/pg-hook:*"}])
+        {"Effect": "Allow", "Action": ["logs:FilterLogEvents"], "Resource": f"arn:aws:logs:{REGION}:{ACCT}:log-group:/aws/lambda/pg-hook:*"},
+        # GET /policycheck: five fixed tool calls to the guarded Gateway, so the policy engine can be watched deciding
+        {"Effect": "Allow", "Action": ["bedrock-agentcore:InvokeGateway"], "Resource": f"arn:aws:bedrock-agentcore:{REGION}:{ACCT}:gateway/{S.get('gateways', {}).get('pg-gw-guarded', {}).get('id', 'none')}"}])
     put_role("amplify-pg-gw-guarded", "bedrock-agentcore.amazonaws.com", GW_GUARDED_STMTS)
     put_role("amplify-pg-gw-baseline", "bedrock-agentcore.amazonaws.com", [{"Effect": "Allow", "Action": "lambda:InvokeFunction", "Resource": fn_arn("pg-naive")}])
     base = [

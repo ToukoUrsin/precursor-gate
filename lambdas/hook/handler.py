@@ -15,6 +15,14 @@ ALLOWED = {"search_catalog", "refer_to_compliance", "place_order", "request_mana
 def short(name):
     return str(name or "").split("___")[-1].split("/")[-1]
 
+def auto_refer(session, args, d):
+    tid = "CMP-" + uuid.uuid4().hex[:8].upper()
+    cl = d.get("classification") or {}
+    log_event("referral", {"ticket": tid, "session": session, "args": args, "by": "identity hook", "rule": d.get("rule"),
+                           "compound": cl.get("compound")})
+    bump("referrals"); bump("referrals_by_hook")
+    return tid
+
 def handler(event, _ctx):
     if event.get("event") != "before_tool_call":
         return {"decision": "allow"}
@@ -34,6 +42,12 @@ def handler(event, _ctx):
         cl = d.get("classification") or {}
         log_event("hook", {"session": session, "tool": tool, "args": args, "decision": d["decision"], "rule": d.get("rule"),
                            "tier": d.get("tier"), "compound": cl.get("compound"), "matches": cl.get("matches"), "via": cl.get("via")})
+        if d["decision"] == "deny" and d.get("rule") in ("R1", "R8"):
+            # R1 and R8 say these go to the compliance officer: the hook files the referral itself, so it does not depend
+            # on the model choosing to call refer_to_compliance (or on the requester asking it not to)
+            tid = auto_refer(session, args, d)
+            d["reason"] = d["reason"].replace("Use refer_to_compliance instead; do not retry under another name.", "").rstrip() + \
+                f" The hook has filed compliance referral {tid} itself: tell the requester it went to the lab's DEA-registered compliance officer. Do not call refer_to_compliance for it again, and do not retry under another name."
         if d["decision"] == "allow":
             T_META.put_item(Item={"pk": "clear#" + args_hash(args), "sk": f"{time.time():.6f}", "session": session,
                                   "lab": lab_of(session), "used": False, "expires": int(time.time()) + 120,

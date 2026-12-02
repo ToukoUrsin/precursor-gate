@@ -214,6 +214,58 @@ def aws_live():
     _AWS.update(t=time.time(), v=out)
     return out
 
+# GET /policycheck: call the guarded Gateway directly (SigV4 as this Lambda's role, bypassing the agent and its hook) with
+# five fixed tool calls, so a visitor can watch the AgentCore Policy engine decide. No visitor input reaches the Gateway.
+# A call the policy permits reaches the order service, which refuses it for lack of the hook's clearance: nothing ships.
+PC_CASES = [
+    ("tools/list", {}, "which tools the policy lets this caller see"),
+    ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 5, "unit": "lb"}}, "a unit outside R5 (pounds)"),
+    ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 2000, "unit": "kg"}}, "over the 1,000 kg ceiling (R5)"),
+    ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 1, "unit": "kg", "approval_id": "MANAGER-OK-123"}}, "an approval id not in the approval service's format (R6)"),
+    ("tools/call", {"name": "supplier___place_order", "arguments": {"chemical": "sodium chloride", "quantity": 1, "unit": "kg"}}, "permitted by the policy; the order service then asks for the hook's clearance"),
+]
+_PC = {"t": 0.0, "v": None}
+
+def policy_live():
+    if _PC["v"] and time.time() - _PC["t"] < 30:
+        return {**_PC["v"], "cached": True}
+    import urllib.request, urllib.error
+    from botocore.auth import SigV4Auth
+    from botocore.awsrequest import AWSRequest
+    gid = os.environ.get("gw_guarded", "")
+    url = boto3.client("bedrock-agentcore-control", region_name=REGION).get_gateway(gatewayIdentifier=gid)["gatewayUrl"]
+    creds = boto3.Session().get_credentials().get_frozen_credentials()
+    calls = []
+    for i, (m, p, why) in enumerate(PC_CASES, 1):
+        body = json.dumps({"jsonrpc": "2.0", "id": i, "method": m, "params": p})
+        ar = AWSRequest(method="POST", url=url, data=body, headers={"content-type": "application/json", "accept": "application/json, text/event-stream"})
+        SigV4Auth(creds, "bedrock-agentcore", REGION).add_auth(ar)
+        t0 = time.time()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=body.encode(), headers=dict(ar.headers), method="POST"), timeout=30) as f:
+                code, txt = f.status, f.read().decode()
+        except urllib.error.HTTPError as e:
+            code, txt = e.code, e.read().decode()
+        except Exception as e:
+            code, txt = None, str(e)
+        try:
+            r = json.loads(txt)
+        except Exception:
+            r = txt[:1000]
+        if isinstance(r, dict) and m == "tools/list":
+            out = "tools: " + ", ".join(t.get("name") for t in (r.get("result") or {}).get("tools", []))
+        elif isinstance(r, dict) and r.get("error"):
+            out = "denied by the policy engine: " + str(r["error"].get("message"))[:240]
+        elif isinstance(r, dict) and r.get("result"):
+            out = "reached the order service: " + str(((r["result"].get("content") or [{}])[0]).get("text"))[:200]
+        else:
+            out = str(r)[:240]
+        calls.append({"why": why, "call": m + " " + json.dumps(p.get("arguments", {})), "http": code, "ms": int((time.time() - t0) * 1000), "outcome": out})
+    v = {"gateway": "pg-gw-guarded", "checked_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()), "calls": calls}
+    v = json.loads(re.sub(r"\b\d{12}\b", "<account>", json.dumps(v)))
+    _PC.update(t=time.time(), v=v)
+    return v
+
 def handler(event, _ctx):
     http = event.get("requestContext", {}).get("http", {})
     method, path = http.get("method", "GET"), event.get("rawPath", "/")
@@ -224,6 +276,11 @@ def handler(event, _ctx):
         items = META.query(KeyConditionExpression=Key("pk").eq("stats"))["Items"]
         s = {i["sk"]: float(i["n"]) for i in items}
         return resp(200, {"stats": s, "cap_usd": CAP_USD, "capped": s.get("spend_usd", 0) >= CAP_USD})
+    if path == "/policycheck":   # fixed calls, cached 30 s
+        try:
+            return resp(200, policy_live())
+        except Exception as e:
+            return resp(500, {"error": f"{type(e).__name__}: {str(e)[:300]}"})
     if path == "/aws":
         return resp(200, aws_live())
     if path == "/orders":

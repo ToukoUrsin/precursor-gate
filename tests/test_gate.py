@@ -88,6 +88,14 @@ def test_masked_forms_are_held():
     assert not any(x.get("masked") for x in check_structure("COC(=O)c1ccccc1"))   # methyl benzoate: benzoic acid, not benzaldehyde
     assert not any(x.get("masked") for x in check_structure("CNC=O"))              # N-methylformamide: methylamine is left out
     assert tier("CC(=O)OC(c1ccccc1)C(C)NC") == "green"                            # held, not listed
+    # the acid side, acid halides and chained protecting groups (judge round 13)
+    held = lambda s: {x["name"].split(" (")[0] for x in check_structure(s) if x.get("masked")}
+    assert "Phenylacetic acid" in held("NC(=O)Cc1ccccc1"), held("NC(=O)Cc1ccccc1")        # 2-phenylacetamide
+    assert "Phenylacetic acid" in held("CNC(=O)Cc1ccccc1")                                  # N-methyl-2-phenylacetamide
+    assert "Phenylacetic acid" in held("ClC(=O)Cc1ccccc1")                                  # phenylacetyl chloride
+    assert any("nthranilic" in n for n in held("NC(=O)c1ccccc1N"))                         # anthranilamide
+    assert "Pseudoephedrine" in held("CC(=O)O[C@@H](c1ccccc1)[C@H](C)N(C)C(=O)OC(C)(C)C")  # N-Boc, O-acetyl pseudoephedrine
+    assert not held("CC1(C)S[C@@H]2[C@H](NC(=O)Cc3ccccc3)C(=O)N2[C@H]1C(=O)O")             # penicillin G: the acid is the smaller part
 
 def test_level1_misses_salts_and_esters():
     # what an exact-compound blocklist sees: the families the regulation names need level 3

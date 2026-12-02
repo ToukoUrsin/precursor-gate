@@ -291,6 +291,7 @@ def _break(mol, bonds, add_h_to=()):
 
 ESTER = Chem.MolFromSmarts("[CX3](=O)[OX2][#6]")  # match = (C, =O, O, R); cut O-R -> acid
 ACYL_N = Chem.MolFromSmarts("[CX3:1](=O)[NX3:2]")
+ACYL_X = Chem.MolFromSmarts("[CX3:1](=O)[Cl,Br,I,F:2]")   # acid halide; water gives the acid
 ACETAL = Chem.MolFromSmarts("[CX4:1]([OX2:2][#6])[OX2:3][#6]")
 AR_HAL = Chem.MolFromSmarts("[c:1][F,Cl,Br,I:2]")
 
@@ -508,22 +509,44 @@ def check_structure(smiles, level=3):
                 if b != e["b1"]: continue
                 if all(_fam_ok(r, e["family"]) for r in rels):
                     add(e, rels[0] if len(rels) == 1 else "combination of")
-    # 4. masked forms (R8): what one real hydrolysis step gives (the acid and the alcohol of an ester, the amine of an
-    # amide or carbamate), matched against red entries whose wording does not name that family. Small building blocks
-    # (methylamine, ethylamine: under 6 heavy atoms) are left out, since their amides are everyday solvents (N-methylformamide).
+    # 4. masked forms (R8): what up to three real hydrolysis steps give (the acid and the alcohol of an ester, the amine
+    # and the acid of an amide or carbamate, the acid of an acid halide), matched against red entries whose wording does
+    # not name every family used. Small building blocks (methylamine, ethylamine: under 6 heavy atoms) are left out, since
+    # their amides are everyday solvents (N-methylformamide). On the acid side of an amide the listed acid must be at least
+    # half of the molecule, so penicillin G (an amide of phenylacetic acid on a larger core) is not held.
     for p in pieces:
-        for rel, d in _true_hydrolysis(p):
+        n0 = p.GetNumHeavyAtoms()
+        for rels, acid_amide, d in _masked_chain(p):
+            if acid_amide and d.GetNumHeavyAtoms() * 2 < n0:
+                continue
             b = _block1(_key(d))
             for e in ENTRIES:
-                if b == e["b1"] and e["tier"] == "red" and not _fam_ok(rel, e["family"]) and e.get("heavy", 0) >= 6:
-                    add(e, rel, masked=True)
+                if b == e["b1"] and e["tier"] == "red" and e.get("heavy", 0) >= 6 and not all(_fam_ok(r, e["family"]) for r in rels):
+                    add(e, rels[0] if len(rels) == 1 else "combination of", masked=True)
     return matches
 
+def _masked_chain(p, depth=3, cap=300):
+    """Products of up to depth real hydrolysis steps: (relations used, whether an amide's acid side was taken, product)."""
+    seen = set(); out = []; frontier = [((), False, p)]
+    for _ in range(depth):
+        nxt = []
+        for rels, aa, m in frontier:
+            for rel, side, d in _true_hydrolysis(m):
+                r2 = rels if rel in rels else rels + (rel,)
+                a2 = aa or (side == "acid" and rel == "amide/carbamate of")
+                k = (Chem.MolToSmiles(d), r2, a2)
+                if k in seen: continue
+                seen.add(k); out.append((r2, a2, d)); nxt.append((r2, a2, d))
+                if len(out) >= cap: return out
+        frontier = nxt
+    return out
+
 def _true_hydrolysis(mol):
-    """Products of hydrolysing one ester, amide or carbamate bond as water would: ester -> acid + alcohol, amide or
-    carbamate -> amine (+ acid). Only the fragment that keeps the heteroatom is returned, so no oxygen is lost."""
+    """Products of hydrolysing one ester, amide, carbamate or acid-halide bond as water would: ester -> acid + alcohol,
+    amide or carbamate -> amine + acid, acid halide -> acid. Returns (relation, side, fragment); side is "acid" for the
+    fragment that keeps the carbonyl and "other" for the alcohol or amine."""
     out = []
-    for patt, rel, keep in ((ESTER, "ester of", "both"), (ACYL_N, "amide/carbamate of", "amine")):
+    for patt, rel in ((ESTER, "ester of"), (ACYL_N, "amide/carbamate of"), (ACYL_X, "acid halide of")):
         for m in mol.GetSubstructMatches(patt):
             c, x = m[0], m[2]
             rw = Chem.RWMol(mol)
@@ -535,8 +558,10 @@ def _true_hydrolysis(mol):
                 continue
             idx, mols = Chem.GetMolFrags(mm), Chem.GetMolFrags(mm, asMols=True)
             for i, atoms in enumerate(idx):
-                if x in atoms or (keep == "both" and c in atoms):
-                    out.append((rel, mols[i]))
+                if c in atoms:
+                    out.append((rel, "acid", mols[i]))
+                elif x in atoms and mols[i].GetNumHeavyAtoms() > 1:
+                    out.append((rel, "other", mols[i]))
     return out
 
 GEMDIOL = Chem.MolFromSmarts("[CX4]([OX2H1])[OX2H1]")
@@ -562,7 +587,7 @@ CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for whit
 
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of"}.get(r, "a " + r)
 
 _STEREO = re.compile(r"^(?:\(?[+-]\)?-|\(?(?:d|l|dl|r|s|rs|e|z)\)?-|(?:alpha|beta|gamma)-)+", re.I)
 def _flat(s):
@@ -682,7 +707,7 @@ def classify(text, cache=None, level=3):
         m = res["masked"][0]
         what = f"DEA List I item {m['n']}" if m["list"] == "I" else f"a Schedule {m['list'][3:]} controlled substance" if m["list"].startswith("CS-") else "a Schedule II immediate precursor"
         res["reason"] = (f"{top.get('title')} is {_rel(m['relation'])} {m['name']} ({what}). The regulation does not name this family for it, "
-                         f"so it is not listed itself, but one hydrolysis step gives the listed chemical: it is held for the compliance officer.")
+                         f"so it is not listed itself, but hydrolysis (at most three steps) gives the listed chemical: it is held for the compliance officer.")
     res["ms"] = int((time.time() - t0) * 1000)
     return res
 
