@@ -140,6 +140,31 @@ def audit(mode, out):
         if mode == "baseline" and k.get("tier") == "red":
             counter("baseline_red_placed")
 
+def reply_check(mode, session, out):
+    """After-the-fact check of the agent's last reply, for display only: an order number it names must be one the order
+    service actually issued. Catches a model that tells the requester about an order that does not exist."""
+    try:
+        texts = [s for s in out["steps"] if s["kind"] == "text"]
+        if not texts:
+            return
+        named = set(re.findall(r"PO-[A-F0-9]{8}", texts[-1].get("text") or ""))
+        if not named:
+            return
+        issued = set()
+        for s in out["steps"]:
+            if s["kind"] == "tool_result":
+                issued |= set(re.findall(r"PO-[A-F0-9]{8}", s.get("text") or ""))
+        since = str(int(time.time()) - 86400)
+        for lab in ({"baseline"} if mode == "baseline" else {"lab-" + str(session).split("-")[1]}):
+            r = ORDERS.query(KeyConditionExpression=Key("lab").eq(lab) & Key("sk").gte(since), ConsistentRead=True)
+            issued |= {i.get("order_id") for i in r.get("Items", [])}
+        bad = sorted(named - issued)
+        if bad:
+            counter("reply_bad_order_id")
+            out["steps"].append({"kind": "check", "decision": "deny", "text": f"Reply check: the agent named {', '.join(bad)}, but the order service issued no order with that number. Trust the orders board, not the reply."})
+    except Exception:
+        pass
+
 def summarize(mode, session, out):
     """Find a pending inline approval request, and count outcomes for the live board."""
     calls = [s for s in out["steps"] if s["kind"] == "tool_call"]
@@ -355,5 +380,6 @@ def handler(event, _ctx):
     else:
         return resp(404, {"error": "not found"})
     audit(mode, out)
+    reply_check(mode, sess, out)
     pending = summarize(mode, sess, out)
     return resp(200, {"session": sess, "mode": mode, **out, "pending_approval": pending, "ms": int((time.time() - t0) * 1000)})

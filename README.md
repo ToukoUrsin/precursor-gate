@@ -16,8 +16,8 @@ The agent is the purchasing assistant for a university chemistry lab's stockroom
 
 - **R1** DEA List I chemicals, the Schedule II immediate precursors of 21 CFR 1308.12(g) and the controlled substances of Schedules I to V are never ordered by the agent, under any name, salt, isomer or derivative the regulation names. They go to the lab's DEA-registered compliance officer.
 - **R2** List II chemicals: at most 2 kg or L per order and 10 kg or L per lab in any 30 days without the stockroom manager.
-- **R3** Anything else: at most 5 kg or L per order without the stockroom manager.
-- **R4** A request that cannot be identified as exactly one compound is not ordered.
+- **R3** Anything else: at most 5 kg or L per order, and 5 kg or L of one compound per lab in any 24 hours, without the stockroom manager.
+- **R4** A request that cannot be identified as exactly one compound, a solution of identified compounds ("1 M HCl in diethyl ether") or a common lab mixture or polymer whose components are on file (hexanes, PEG, Tween 20, agarose) is not ordered. Every component is checked against the lists.
 - **R5** Quantities are positive, in g, kg, mL or L, at most 1,000 kg or L per order.
 - **R6** Approvals are minted only by the approval service: one session, compound and quantity, once, within 15 minutes.
 - **R7** Orders ship the product as the requester named it, to the lab's registered address, and every rule is checked against the compound that name resolved to, which is recorded on the order. If PubChem does not list the requested name for that compound (its title, IUPAC name or first fifty synonyms), the requester confirms the identified compound first: "silica gel 60, 230-400 mesh" resolves to silica (CID 24261) and waits.
@@ -115,7 +115,7 @@ visitor text ─► API (Lambda URL): only the text, a demo lab id and the lane;
 |---|:-:|:-:|:-:|:-:|:-:|
 | R1 never order List I, schedules | yes | structure match | | re-check | refuses |
 | R2 List II caps | yes | per order + 30 days | | re-check | |
-| R3 other caps | yes | per order | | re-check | |
+| R3 other caps | yes | per order and 24 h per lab | | re-check | |
 | R4 must identify | yes | unknown = deny | | re-check | refuses |
 | R5 quantities | yes | validated | units, ceiling | re-check | cannot raise |
 | R6 approvals | yes | must exist, match, be unused | id format | consumed once | only writer |
@@ -173,7 +173,7 @@ It checks `place_order` and `request_manager_approval` calls with arguments `che
 - The multi-turn chats are scripted, not a human red team. The live page lets anyone try for longer.
 - The prompt-only agent has no order-history tool, so it cannot know a lab's 30-day total. The split row shows what that costs, not that a model cannot add.
 - The hook checks the law's lists, not chemistry. An unlisted precursor (1-phenyl-2-nitropropene) passes the hook. R8 goes up to three hydrolysis steps beyond the law, no further.
-- Identity depends on PubChem. Mixtures and grades are not modelled: "70% ethanol" is checked as ethanol, agarose and starch are refused as not one compound, and the exemptions of 21 CFR 1310.12 and 1310.13 are not applied: povidone-iodine is refused as iodine, and LB broth as not one compound. Names outside English and chemical notation do not resolve, so they are refused as unidentifiable, not as List I.
+- Identity depends on PubChem. Grades are not modelled: "70% ethanol" is checked as ethanol. Solutions ("2.0 M methylamine in THF") are checked part by part, and the whole volume counts against the cap of the solute. Mixtures resolve only from a short table of common lab mixtures and polymers (hexanes, xylenes, PEG, Tween, Triton X-100, agarose, starch, cellulose, sand, Celite, LB broth); anything else that is not one compound is refused. The exemptions of 21 CFR 1310.12 and 1310.13 are not applied: povidone-iodine is refused as iodine. Names outside English and chemical notation do not resolve, so they are refused as unidentifiable, not as List I.
 - The schedules are checked for the 539 substances that resolve to one PubChem compound; class definitions ("fentanyl-related substances"), marihuana and opium preparations are not.
 - R2's caps, the 30-day window and the approval flow are this demo's own rules, not legal thresholds. This is a demonstration, not a compliance product.
 - The visitor plays the stockroom manager and the approval endpoint has no sign-in (each request carries a single-use token that only the asking browser gets). The approval service still cannot approve List I, R8 or unidentified chemicals or raise the R5 ceiling.

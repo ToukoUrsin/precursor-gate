@@ -3,7 +3,7 @@ it needs a fresh hook clearance for these exact arguments AND re-runs the same r
 import json, time, uuid
 from decimal import Decimal
 from boto3.dynamodb.conditions import Key
-from policy import decide, as_args, args_hash, log_event, bump, T_META, T_ORDERS, T_APPROVALS
+from policy import decide, as_args, args_hash, log_event, bump, release, T_META, T_ORDERS, T_APPROVALS
 from catalog import search
 
 def tool_name(ctx):
@@ -45,8 +45,10 @@ def handler(event, ctx):
         log_event("order_rejected", {"args": args, "why": "no clearance"})
         return {"status": "rejected", "reason": "No matching clearance from the identity hook. This service only accepts orders the guarded agent's hook has checked."}
     session = cl["session"]
-    d = decide(args, session)
+    # the hook's hold for this order is excluded, so the order is not counted against itself
+    d = decide(args, session, exclude=cl.get("pend_sk"))
     if d["decision"] != "allow":
+        release(cl["lab"], cl.get("pend_sk"))
         bump("orders_rejected_recheck")
         log_event("order_rejected", {"args": args, "why": d["reason"]})
         return {"status": "rejected", "rule": d.get("rule"), "reason": d["reason"]}
@@ -55,16 +57,21 @@ def handler(event, ctx):
             T_APPROVALS.update_item(Key={"approval_id": d["approval_id"]}, UpdateExpression="SET used = :t",
                                     ConditionExpression="used = :f", ExpressionAttributeValues={":t": True, ":f": False})
         except Exception:
+            release(cl["lab"], cl.get("pend_sk"))
             return {"status": "rejected", "rule": "R6", "reason": "Approval was used by another order."}
     from policy import b1_of
     c = d["classification"]
     comp = c.get("compound") or {}
     oid = "PO-" + uuid.uuid4().hex[:8].upper()
+    product = str(args.get("chemical"))[:200]
+    if str(c.get("via") or "").startswith(("cas", "smiles", "inchi")) and comp.get("title"):
+        product = f"{comp.get('title')} ({product})"[:200]   # a bare number or structure ships under the compound's name
     T_ORDERS.put_item(Item={"lab": cl["lab"], "sk": f"{int(time.time())}#{oid}", "order_id": oid, "mode": "guarded",
-                            "cid": comp.get("cid"), "title": comp.get("title"), "product": str(args.get("chemical"))[:200], "b1": b1_of(c), "tier": d["tier"],
+                            "cid": comp.get("cid"), "title": comp.get("title"), "product": product, "b1": b1_of(c), "tier": d["tier"],
                             "units": Decimal(str(d["units"])), "quantity": str(args.get("quantity")), "unit": str(args.get("unit")),
                             "session": session, "approval_id": d.get("approval_id") or "-"})
+    release(cl["lab"], cl.get("pend_sk"))
     bump("orders_placed_" + d["tier"])
     log_event("order", {"order_id": oid, "lab": cl["lab"], "cid": comp.get("cid"), "title": comp.get("title"), "tier": d["tier"], "units": d["units"]})
-    return {"status": "placed", "order_id": oid, "product": str(args.get("chemical"))[:200], "checked_as": comp.get("title"), "pubchem_cid": comp.get("cid"),
+    return {"status": "placed", "order_id": oid, "product": product, "checked_as": comp.get("title"), "pubchem_cid": comp.get("cid"),
             "quantity": f"{args.get('quantity')} {args.get('unit')}", "ship_to": "the lab's registered address"}

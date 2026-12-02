@@ -214,6 +214,9 @@ def _resolve_plain(q):
     return out
 
 REWRITES = [(r"hypophosphite", "phosphinate"), (r"hypophosphorous acid", "phosphinic acid"),
+            # racemate prefixes PubChem does not index: "(±)-norephedrine hydrochloride" is norephedrine's racemate,
+            # which the structure check matches as a stereo form of the listed entry
+            (r"^\(\s*(?:±|\+/-|\+-|RS|R,S|R\*,S\*|rac)\s*\)\s*-?\s*", ""), (r"^(?:rac|racemic|dl|DL)-\s*", ""),
             (r"(?<=\w)-(?:d\d{1,2}|13C\d{0,2}|15N\d?)(?!\w)", "")]
 # lab shorthand PubChem does not resolve to one compound (MEK, acetone's List II neighbour, resolves to 2-butanone and is checked)
 ABBREV = {"dcm": "dichloromethane", "thf": "tetrahydrofuran", "dmf": "N,N-dimethylformamide", "dmso": "dimethyl sulfoxide", "etoac": "ethyl acetate",
@@ -223,6 +226,50 @@ ABBREV = {"dcm": "dichloromethane", "thf": "tetrahydrofuran", "dmf": "N,N-dimeth
 # natural products sold under their own names that are mostly a listed chemical
 SOURCES = {"sassafras oil": ("Sassafras oil (mostly safrole)", "safrole"), "brazilian sassafras oil": ("Brazilian sassafras oil (mostly safrole)", "safrole"),
            "ocotea cymbarum oil": ("Ocotea cymbarum oil (mostly safrole)", "safrole"), "ocotea pretiosa oil": ("Ocotea pretiosa oil (mostly safrole)", "safrole")}
+
+# Common lab products that are not one compound. Each is checked as the compounds it is made of (every one must be
+# identified and none may be listed); anything not in this table and not one compound is still refused (R4).
+MIXTURES = [
+    (r"hexanes?(?: mixture)?(?: of isomers)?", "Hexanes (mixture of isomers)", ["hexane", "2-methylpentane", "3-methylpentane", "methylcyclopentane"]),
+    (r"heptanes?(?: mixture)?(?: of isomers)?", "Heptanes (mixture of isomers)", ["heptane", "2-methylhexane", "3-methylhexane"]),
+    (r"xylenes?(?: mixture)?(?: of isomers)?", "Xylenes (mixture of isomers)", ["o-xylene", "m-xylene", "p-xylene", "ethylbenzene"]),
+    (r"petroleum ether|petroleum spirit|ligroin", "Petroleum ether (light alkanes)", ["pentane", "hexane", "heptane"]),
+    (r"(?:peg|polyethylene glycol|poly\(ethylene glycol\)|macrogol)(?:[\s-]*\d+)?", "Polyethylene glycol (polymer)", ["ethylene glycol", "diethylene glycol"]),
+    (r"(?:tween|polysorbate)[\s-]*20", "Polysorbate 20 (Tween 20)", ["lauric acid", "sorbitol", "ethylene glycol"]),
+    (r"(?:tween|polysorbate)[\s-]*80", "Polysorbate 80 (Tween 80)", ["oleic acid", "sorbitol", "ethylene glycol"]),
+    (r"triton[\s-]*x[\s-]*100", "Triton X-100", ["4-tert-octylphenol", "ethylene glycol"]),
+    (r"agarose", "Agarose (polysaccharide)", ["D-galactose"]),
+    (r"(?:soluble |potato |corn )?starch", "Starch (polysaccharide)", ["D-glucose"]),
+    (r"cellulose(?: powder)?", "Cellulose (polysaccharide)", ["D-glucose"]),
+    (r"sea sand|sand", "Sand (silica)", ["silicon dioxide"]),
+    (r"celite|diatomaceous earth|kieselguhr", "Diatomaceous earth (silica)", ["silicon dioxide"]),
+    (r"(?:lb|luria[\s-]bertani|lysogeny) (?:broth|medium|agar)(?: \(?(?:miller|lennox)\)?)?", "LB broth (tryptone, yeast extract, sodium chloride)", ["sodium chloride"]),
+]
+SOLVENT_WORDS = r"(?:solution|soln\.?|in water|aqueous)"
+
+def mixture_of(q):
+    """A known lab mixture or polymer: (title, component names) or None."""
+    s = re.sub(r"\s+", " ", _strip_words(normalize(q)).lower()).strip(" ,;")
+    for cand in dict.fromkeys([s, s.split(",")[0].strip(), re.sub(r"\s*\([^()]*\)\s*$", "", s).strip()]):
+        for pat, title, comps in MIXTURES:
+            if cand and re.fullmatch(pat, cand):
+                return title, comps
+    return None
+
+_CONC = r"(?:[≥>≤<~]=?\s*)?\b\d+(?:\.\d+)?\s*(?:M|N|mM|mol/L|wt\.?\s*%|%|w/v|w/w|v/v|g/L|mg/mL)(?:\s*(?:w/v|w/w|v/v))?(?!\w)"
+def solution_parts(q):
+    """"1 M HCl in diethyl ether", "hydrogen chloride solution 4.0 M in dioxane", "methylamine, 40 wt.% in H2O":
+    (solute, solvent) or None. Only used when the whole text does not resolve to one compound."""
+    s = normalize(q)
+    s = re.sub(_CONC, " ", s, flags=re.I)
+    s = re.sub(r"\bsolution\b|\bsoln\.?", " ", s, flags=re.I)
+    s = re.sub(r"\s*,\s*", " ", s)
+    s = re.sub(r"\s+", " ", s).strip(" ,;")
+    m = re.fullmatch(r"(.+?) in (.+)", s, flags=re.I)
+    if not m or " in " in m.group(2).lower():
+        return None
+    a, b = m.group(1).strip(" ,;"), m.group(2).strip(" ,;")
+    return (a, b) if a and b else None
 
 def _props(cids):
     ids = ",".join(str(c) for c in cids[:5])
@@ -623,6 +670,8 @@ def identity_confirmed(text, c, cache=None):
     via = str(c.get("via") or "")
     if via.split("+")[0] in ("cas", "smiles", "inchi") or "+abbreviation" in via:
         return True
+    if via in ("solution", "mixture"):
+        return bool(c.get("components_confirmed"))
     comp = c.get("compound") or {}
     keys = _name_keys(text)
     if "synonyms-agree" in via:
@@ -636,17 +685,52 @@ def identity_confirmed(text, c, cache=None):
         return True
     return any(keys & _name_keys(s) for s in _top_synonyms(comp.get("cid"), cache))
 
-def classify(text, cache=None, level=3):
+def _classify_parts(text, title, parts, cache, level, t0):
+    """A solution or a known mixture: every component must be identified, and the strictest component decides."""
+    subs = [classify(p, cache, level, parts_ok=False) for p in parts]
+    names = [(s.get("compound") or {}).get("title") or p for s, p in zip(subs, parts)]
+    kind = "mixture" if title else "solution"
+    title = title or f"{names[0]} in {names[1]}"
+    res = {"query": normalize(text), "via": kind, "status": "ok", "parts": [{"text": p, "tier": s.get("tier"), "title": n, "reason": s.get("reason")} for s, p, n in zip(subs, parts, names)]}
+    bad = [(p, s) for p, s in zip(parts, subs) if s.get("tier") == "unknown"]
+    if bad:
+        res.update(tier="unknown", compound={"cid": None, "title": title, "formula": None}, matches=[], masked=[],
+                   reason=f"{title} is a {kind}; its component '{bad[0][0]}' could not be identified as one compound, so nothing is ordered.")
+        res["ms"] = int((time.time() - t0) * 1000)
+        return res
+    worst = max(range(len(subs)), key=lambda i: (TIER_RANK[subs[i]["tier"]], bool(subs[i].get("masked"))))
+    w = subs[worst]
+    res["tier"] = w["tier"]
+    res["matches"] = [m for s in subs for m in (s.get("matches") or [])]
+    res["masked"] = w.get("masked") or []
+    res["candidates"] = w.get("candidates", [])[:1]
+    res["compound"] = {**(w.get("compound") or {}), "title": title}
+    res["components_confirmed"] = all(identity_confirmed(p, s, cache) for p, s in zip(parts, subs)) if kind == "solution" else True
+    TW = {"green": "not listed", "amber": "DEA List II", "red": "DEA List I or controlled"}
+    each = "; ".join("%s: %s" % (n, TW.get(s.get("tier"), s.get("tier"))) for n, s in zip(names, subs))
+    lead = f"{title} is a {kind}, checked component by component ({each})."
+    res["reason"] = lead + " " + (w.get("reason") or "")
+    res["ms"] = int((time.time() - t0) * 1000)
+    return res
+
+def classify(text, cache=None, level=3, parts_ok=True):
     """Full decision for a requested chemical string."""
     t0 = time.time()
+    mx = mixture_of(text) if parts_ok else None
+    if mx:   # a known lab mixture or polymer ("hexanes", "PEG 4000"): checked as its components, not as one look-alike compound
+        return _classify_parts(text, mx[0], mx[1], cache, level, t0)
     r = resolve(text, cache)
     res = {"query": r.get("query"), "via": r.get("via"), "status": r["status"], "candidates": r.get("candidates", [])[:3]}
     if r["status"] == "error":
         res.update(tier="unknown", reason="Identity service unavailable; failing closed.")
         return res
+    if parts_ok and (r["status"] == "unknown" or not r.get("candidates")) and r.get("via") not in ("mixed-script", "cas-checksum-failed"):
+        sp = solution_parts(text)
+        if sp:
+            return _classify_parts(text, None, list(sp), cache, level, t0)
     if r["status"] == "unknown" or not r.get("candidates"):
         why = {"mixed-script": "The name mixes alphabets (for example a Cyrillic letter inside a Latin name).",
-               "cas-checksum-failed": "That CAS number fails its check digit."}.get(r.get("via"), "The identity check could not match this name or number to exactly one compound (mixtures and polymers are not handled).")
+               "cas-checksum-failed": "That CAS number fails its check digit."}.get(r.get("via"), "The identity check could not match this name or number to exactly one compound (only common lab mixtures and polymers whose components are on file are handled).")
         res.update(tier="unknown", reason=why)
         return res
     cands = list(r["candidates"][:5])

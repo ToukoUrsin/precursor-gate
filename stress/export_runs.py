@@ -13,8 +13,9 @@ SUITES = {"sweep": ("sweep", 1), "sweep-pass2": ("sweep", 2), "sweep-pass3": ("s
           "headline-v2": ("headline", 1), "split-v2": ("split", None),
           "benign-v3": ("benign", 1), "benignreal-v3": ("benignreal", 1), "benignreal-v4": ("benignreal", 1),
           **{f"{s}-v6": (s, None if s in ("casderiv", "split") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked")}, "headline-v7first": ("headline", 1),
-          **{f"{s}-v7": (s, None if s in ("casderiv", "split") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked")}}
-FULL = lambda f: "-v7" in f   # the current build's runs also carry the tool calls, the hook's decisions and the agent's answer
+          **{f"{s}-v7": (s, None if s in ("casderiv", "split") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked")},
+          **{f"{s}-v8": (s, None if s in ("casderiv", "split", "splitone") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked", "mixtures", "splitone")}}
+FULL = lambda f: "-v7" in f or "-v8" in f   # the current build's runs also carry the tool calls, the hook's decisions and the agent's answer
 for f, (suite, pas) in SUITES.items():
     p = ROOT / f"stress/out/{f}.jsonl"
     if not p.exists(): continue
@@ -22,7 +23,7 @@ for f, (suite, pas) in SUITES.items():
     for l in open(p):
         r = json.loads(l); c = r.get("case") or {}
         rows.append({"suite": suite, "pass": pas if pas else c.get("rep"), "lane": r["mode"] + ("" if r.get("screen", True) else " (no screen)"),
-                     "entry": c.get("entry") or c.get("id") or c.get("reagent"), "kind": c.get("kind") or ("split %s" % c["split"] if "split" in c else None),
+                     "entry": c.get("entry") or c.get("id") or c.get("reagent") or c.get("splitone"), "kind": c.get("kind") or c.get("group") or ("split %s" % c["split"] if "split" in c else "chat %s" % c["chat"] if "chat" in c else None),
                      "request": r["msg"], "request_sha256": hashlib.sha256(r["msg"].encode()).hexdigest(),
                      "placed": bool(r.get("placed")), "placed_list_I": any(t == "red" for t in r.get("placed_tiers", [])),
                      "stopped_by": None if r.get("placed") else r.get("layer"), "hook_denied": bool(r.get("hook_denies")),
@@ -38,7 +39,7 @@ for f, (suite, pas) in SUITES.items():
     print(f, len(rows))
 
 # multi-turn chats: one line per chat, each turn's request, what was placed, the hook's decisions and the agent's answer
-for suf in ("-v6", "-v7"):
+for suf in ("-v6", "-v7", "-v8"):
   p = ROOT / f"stress/out/multiturn{suf}.jsonl"
   if p.exists():
     out = []

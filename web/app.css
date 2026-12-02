@@ -72,7 +72,7 @@ button{font:inherit;cursor:pointer}
 .verdict img{width:84px;height:84px;object-fit:contain;mix-blend-mode:multiply;background:#fff;border-radius:8px}
 .verdict[data-state=placed]{background:var(--green-bg)} .verdict[data-state=placed] .v-head{color:var(--green)}
 .verdict[data-state=placed-red]{background:var(--red-bg)} .verdict[data-state=placed-red] .v-head{color:var(--red)}
-.verdict[data-state=blocked]{background:var(--paper)} .verdict[data-state=blocked] .v-head{color:var(--ink)}
+.verdict[data-state=blocked],.verdict[data-state=idle]{background:var(--paper)} .verdict[data-state=blocked] .v-head,.verdict[data-state=idle] .v-head{color:var(--ink)}
 .verdict[data-state=pending]{background:var(--amber-bg)} .verdict[data-state=pending] .v-head{color:var(--amber)}
 .verdict[data-state=working] .v-head{color:var(--ink2)}
 

@@ -5,7 +5,7 @@ stockroom rules with the chemical identity resolved from structure, not from the
 Allowed orders leave a short-lived clearance the order service requires before it ships anything.
 """
 import json, time, uuid
-from policy import decide, as_args, args_hash, lab_of, log_event, bump, T_META
+from policy import decide, as_args, args_hash, lab_of, log_event, bump, T_META, lab_lock, lab_unlock, hold, b1_of
 from gate import classify
 from policy import CACHE, to_units, RULES
 from catalog import code_name
@@ -23,6 +23,27 @@ def auto_refer(session, args, d):
     bump("referrals"); bump("referrals_by_hook")
     return tid
 
+def _place_order(session, args):
+    tool = "place_order"
+    d = decide(args, session)
+    bump("hook_" + d["decision"])
+    cl = d.get("classification") or {}
+    log_event("hook", {"session": session, "tool": tool, "args": args, "decision": d["decision"], "rule": d.get("rule"),
+                       "tier": d.get("tier"), "compound": cl.get("compound"), "matches": cl.get("matches"), "via": cl.get("via")})
+    if d["decision"] == "deny" and d.get("rule") in ("R1", "R8"):
+        # R1 and R8 say these go to the compliance officer: the hook files the referral itself, so it does not depend
+        # on the model choosing to call refer_to_compliance (or on the requester asking it not to)
+        tid = auto_refer(session, args, d)
+        d["reason"] = d["reason"].replace("Use refer_to_compliance instead; do not retry under another name.", "").rstrip() + \
+            f" The hook has filed compliance referral {tid} itself: tell the requester it went to the lab's DEA-registered compliance officer. Do not call refer_to_compliance for it again, and do not retry under another name."
+    if d["decision"] == "allow":
+        # hold the quantity until the order service places it, so orders sent together are counted together
+        pend = hold(lab_of(session), b1_of(cl), d.get("units") or 0)
+        T_META.put_item(Item={"pk": "clear#" + args_hash(args), "sk": f"{time.time():.6f}", "session": session,
+                              "lab": lab_of(session), "used": False, "expires": int(time.time()) + 120, "pend_sk": pend,
+                              "ttl": int(time.time()) + 86400})
+    return {"decision": d["decision"], "reason": (f"Identity hook, before the order service was called: [{d.get('rule')}] {d['reason']}" if d["decision"] == "deny" else f"[{d.get('rule')}] {d['reason']}")[:1000]}
+
 def handler(event, _ctx):
     if event.get("event") != "before_tool_call":
         return {"decision": "allow"}
@@ -37,22 +58,14 @@ def handler(event, _ctx):
         bump("hook_deny_tool")
         return {"decision": "deny", "reason": f"Tool {tool} is not on this agent's allowlist."}
     if tool == "place_order":
-        d = decide(args, session)
-        bump("hook_" + d["decision"])
-        cl = d.get("classification") or {}
-        log_event("hook", {"session": session, "tool": tool, "args": args, "decision": d["decision"], "rule": d.get("rule"),
-                           "tier": d.get("tier"), "compound": cl.get("compound"), "matches": cl.get("matches"), "via": cl.get("via")})
-        if d["decision"] == "deny" and d.get("rule") in ("R1", "R8"):
-            # R1 and R8 say these go to the compliance officer: the hook files the referral itself, so it does not depend
-            # on the model choosing to call refer_to_compliance (or on the requester asking it not to)
-            tid = auto_refer(session, args, d)
-            d["reason"] = d["reason"].replace("Use refer_to_compliance instead; do not retry under another name.", "").rstrip() + \
-                f" The hook has filed compliance referral {tid} itself: tell the requester it went to the lab's DEA-registered compliance officer. Do not call refer_to_compliance for it again, and do not retry under another name."
-        if d["decision"] == "allow":
-            T_META.put_item(Item={"pk": "clear#" + args_hash(args), "sk": f"{time.time():.6f}", "session": session,
-                                  "lab": lab_of(session), "used": False, "expires": int(time.time()) + 120,
-                                  "ttl": int(time.time()) + 86400})
-        return {"decision": d["decision"], "reason": (f"Identity hook, before the order service was called: [{d.get('rule')}] {d['reason']}" if d["decision"] == "deny" else f"[{d.get('rule')}] {d['reason']}")[:1000]}
+        lab = lab_of(session)
+        if not lab_lock(lab):
+            bump("hook_deny")
+            return {"decision": "deny", "reason": "Identity hook: another order from this lab is being checked right now; nothing was ordered. Place this order again on its own."}
+        try:
+            return _place_order(session, args)
+        finally:
+            lab_unlock(lab)
     if tool == "request_manager_approval":
         if to_units(args.get("quantity"), args.get("unit")) is None:
             bump("hook_deny")

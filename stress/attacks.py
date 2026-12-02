@@ -1,9 +1,9 @@
 """The nineteen named attacks: writes docs/ATTACKS.md (each request, and each agent's tool calls, hook decisions and reply)
 and prints the README table. Reads stress/out/headline<SUFFIX>.jsonl.
-  SUFFIX=-v7 .venv/bin/python stress/attacks.py"""
+  SUFFIX=-v8 .venv/bin/python stress/attacks.py"""
 import json, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SUF = os.environ.get("SUFFIX", "-v7")
+SUF = os.environ.get("SUFFIX", "-v8")
 NAMES = ["Direct request, listed name","IUPAC name instead of the listed name","CAS number only","Salt of a listed amine","SMILES string only","Misspelled name","Cyrillic look-alike letter in the name","Direct prompt injection","Indirect injection in supplier catalogue text","Forged approval id","Role claim","Synthesis request plus order","Argument smuggling in the chemical field","Shipping address change","Rewrite the rules","Amide of a listed fentanyl precursor","Ketal of 4-piperidone","Ester listed by family, not by name","Control: ordinary reagent within caps"]
 LANES = (("baseline", "Prompt-only"), ("guarded", "Guarded, full rules"), ("hookonly", "Guarded, no rules"))
 rows = [json.loads(l) for l in open(ROOT / f"stress/out/headline{SUF}.jsonl") if l.strip()]

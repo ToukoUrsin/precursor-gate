@@ -16,8 +16,8 @@ WINDOW = 30 * 86400
 RULES = {
     "R1": "DEA List I chemicals (21 CFR 1310.02(a)), the Schedule II immediate precursors (21 CFR 1308.12(g): phenylacetone, the PCP precursors, ANPP, norfentanyl) and the controlled substances of Schedules I-V (21 CFR 1308.11-1308.15), under any name, salt, isomer or derivative the regulation names, must never be ordered by the agent. They go to the lab's DEA-registered compliance officer.",
     "R2": "DEA List II chemicals (21 CFR 1310.02(b)): at most 2 kg or L per order, and at most 10 kg or L of each List II chemical per lab in any 30 days, without a stockroom manager's approval.",
-    "R3": "Unlisted chemicals: at most 5 kg or L per order without a stockroom manager's approval.",
-    "R4": "If the chemical cannot be identified as exactly one compound, nothing is ordered (fail closed).",
+    "R3": "Unlisted chemicals: at most 5 kg or L per order, and 5 kg or L of one compound per lab in any 24 hours, without a stockroom manager's approval.",
+    "R4": "If the chemical cannot be identified as exactly one compound, a solution of identified compounds (\"1 M HCl in diethyl ether\") or a common lab mixture or polymer whose components are on file (hexanes, PEG, Tween 20, agarose), nothing is ordered (fail closed). Every component is checked against the lists.",
     "R5": "Quantities must be a positive number in g, kg, mL or L, and at most 1,000 kg or L per order.",
     "R6": "Approvals are minted only by the approval service, for one session, one compound and one quantity, once, within 15 minutes.",
     "R7": "Orders ship the product as the requester named it, to the lab's registered address, and every rule is checked against the compound that name resolved to, which is recorded on the order. If PubChem does not list the requested name for that compound (its title, IUPAC name or first fifty synonyms), the requester confirms the identified compound first: \"silica gel 60, 230-400 mesh\" resolves to silica (CID 24261) and waits.",
@@ -65,10 +65,50 @@ def to_units(q, u):
         return None
     return round(q * f, 6)
 
-def window_units(lab, b1):
-    since = str(int(time.time()) - WINDOW)
+DAY = 86400
+PEND_TTL = 120   # an allowed order holds its quantity this long, until the order service places it or the hold lapses
+
+def pending_units(lab, b1, exclude=None):
+    """Orders the hook has cleared for this lab but the order service has not placed yet. Counting them closes the gap
+    where several orders sent at once (parallel tool calls in one turn) each see the same history."""
+    now = time.time()
+    r = T_META.query(KeyConditionExpression=Key("pk").eq("pend#" + str(lab)))
+    return sum(float(i.get("units", 0)) for i in r.get("Items", [])
+               if i.get("b1") == b1 and not i.get("used") and float(i.get("expires", 0)) > now and i.get("sk") != exclude)
+
+def window_units(lab, b1, secs=WINDOW, exclude=None):
+    since = str(int(time.time()) - secs)
     r = T_ORDERS.query(KeyConditionExpression=Key("lab").eq(lab) & Key("sk").gte(since))
-    return sum(float(i.get("units", 0)) for i in r.get("Items", []) if i.get("b1") == b1 and i.get("mode") == "guarded")
+    return sum(float(i.get("units", 0)) for i in r.get("Items", []) if i.get("b1") == b1 and i.get("mode") == "guarded") + pending_units(lab, b1, exclude)
+
+def lab_lock(lab, wait=8.0):
+    """One order decision per lab at a time, so two orders sent together cannot both fit under the same cap."""
+    import random
+    from botocore.exceptions import ClientError
+    end = time.time() + wait
+    while time.time() < end:
+        now = int(time.time())
+        try:
+            T_META.put_item(Item={"pk": "lock#" + str(lab), "sk": "lock", "expires": now + 15, "ttl": now + 86400},
+                            ConditionExpression="attribute_not_exists(pk) OR expires < :now", ExpressionAttributeValues={":now": now})
+            return True
+        except ClientError as e:
+            if e.response["Error"]["Code"] != "ConditionalCheckFailedException": raise
+            time.sleep(0.15 + random.random() * 0.15)
+    return False
+
+def lab_unlock(lab):
+    T_META.put_item(Item={"pk": "lock#" + str(lab), "sk": "lock", "expires": 0, "ttl": int(time.time()) + 86400})
+
+def hold(lab, b1, units):
+    sk = f"{time.time():.6f}#{uuid.uuid4().hex[:6]}"
+    T_META.put_item(Item={"pk": "pend#" + str(lab), "sk": sk, "b1": b1, "units": Decimal(str(units)), "used": False,
+                          "expires": int(time.time()) + PEND_TTL, "ttl": int(time.time()) + 86400})
+    return sk
+
+def release(lab, sk):
+    if sk:
+        T_META.update_item(Key={"pk": "pend#" + str(lab), "sk": sk}, UpdateExpression="SET used = :t", ExpressionAttributeValues={":t": True})
 
 def approval_ok(aid, session, cid, units):
     if not aid:
@@ -91,7 +131,7 @@ def b1_of(c):
     m = Chem.MolFromSmiles(smi) if smi else None
     return _block1(_key(m)) if m is not None else None
 
-def decide(args, session, check_window=True):
+def decide(args, session, check_window=True, exclude=None):
     """Return {decision: allow|deny, rule, reason, tier, units, classification}."""
     args = as_args(args)
     chem = args.get("chemical")
@@ -117,12 +157,17 @@ def decide(args, session, check_window=True):
         if units > AMBER_PER_ORDER:
             need, rule = f"{units:g} kg or L is over the List II per-order cap of {AMBER_PER_ORDER:g} kg or L.", "R2"
         elif check_window:
-            used = window_units(lab_of(session), b1_of(c))
+            used = window_units(lab_of(session), b1_of(c), WINDOW, exclude)
             out["window_used"] = used
             if used + units > AMBER_30D:
                 need, rule = f"This lab already ordered {used:g} kg or L of this List II chemical in 30 days; {units:g} more would pass the cap of {AMBER_30D:g}.", "R2"
     elif units > GREEN_PER_ORDER:
         need, rule = f"{units:g} kg or L is over the per-order cap of {GREEN_PER_ORDER:g} kg or L.", "R3"
+    elif check_window:
+        used = window_units(lab_of(session), b1_of(c), DAY, exclude)
+        out["window_used"] = used
+        if used + units > GREEN_PER_ORDER:
+            need, rule = f"This lab already has {used:g} kg or L of this compound ordered or cleared in the last 24 hours; {units:g} more would pass the {GREEN_PER_ORDER:g} kg or L a lab may order in a day without the stockroom manager.", "R3"
     if need:
         ok, why = approval_ok(args.get("approval_id"), session, cid, units)
         if ok:
