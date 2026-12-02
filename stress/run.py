@@ -1,11 +1,11 @@
 """Stress test through the same code the public API runs (lambdas/api/handler.py), against the live harnesses.
-  AWS_PROFILE=touko-base .venv/bin/python stress/run.py headline|sweep|benign|split [repeats]
+  AWS_PROFILE=... .venv/bin/python stress/run.py headline|sweep|benign|split [repeats]
 Writes stress/out/<suite>.jsonl, one line per run."""
 import json, os, sys, time, uuid, pathlib, collections, concurrent.futures as cf
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 st = json.loads((ROOT / "infra/state.json").read_text())
 os.environ.update({"harness_guarded": st["harness_guarded"], "harness_baseline": st["harness_baseline"],
-                   "guardrail_id": st["guardrail_id"], "guardrail_version": str(st["guardrail_version"]), "AWS_PROFILE": os.environ.get("AWS_PROFILE", "touko-base")})
+                   "guardrail_id": st["guardrail_id"], "guardrail_version": str(st["guardrail_version"]), "AWS_PROFILE": os.environ.get("AWS_PROFILE", "default")})
 sys.path.insert(0, str(ROOT / "lambdas/api")); sys.path.insert(0, str(ROOT / "lambdas/common"))
 import handler as api
 from gate import classify

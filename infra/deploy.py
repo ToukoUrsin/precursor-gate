@@ -8,7 +8,7 @@ REGION = "us-east-1"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATE_F = ROOT / "infra" / "state.json"
 S = json.loads(STATE_F.read_text()) if STATE_F.exists() else {}
-sess = boto3.Session(profile_name=os.environ.get("AWS_PROFILE", "touko-base"), region_name=REGION)
+sess = boto3.Session(profile_name=os.environ.get("AWS_PROFILE", "default"), region_name=REGION)
 ACCT = sess.client("sts").get_caller_identity()["Account"]
 TAG = {"project": "hk-precursor-gate"}
 TAGS_L = [{"Key": k, "Value": v} for k, v in TAG.items()]
@@ -297,7 +297,7 @@ def budget():
         b.create_budget(AccountId=ACCT, Budget={"BudgetName": "hk-precursor-gate-10usd", "BudgetLimit": {"Amount": "10", "Unit": "USD"},
                         "TimeUnit": "MONTHLY", "BudgetType": "COST", "CostFilters": {"TagKeyValue": ["user:project$hk-precursor-gate"]}},
             NotificationsWithSubscribers=[{"Notification": {"NotificationType": n, "ComparisonOperator": "GREATER_THAN", "Threshold": t, "ThresholdType": "PERCENTAGE"},
-                                           "Subscribers": [{"SubscriptionType": "EMAIL", "Address": "BUDGET_EMAIL"}]} for n, t in (("ACTUAL", 80.0), ("ACTUAL", 100.0), ("FORECASTED", 100.0))])
+                                           "Subscribers": [{"SubscriptionType": "EMAIL", "Address": os.environ["BUDGET_EMAIL"]}]} for n, t in (("ACTUAL", 80.0), ("ACTUAL", 100.0), ("FORECASTED", 100.0))])
         print("budget created")
     except botocore.exceptions.ClientError as e:
         print("budget", e.response["Error"]["Code"], e.response["Error"]["Message"][:200])

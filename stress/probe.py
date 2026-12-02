@@ -1,5 +1,5 @@
 import boto3, json, sys, uuid
-s = boto3.Session(profile_name="touko-base", region_name="us-east-1")
+s = boto3.Session(profile_name=__import__("os").environ.get("AWS_PROFILE", "default"), region_name="us-east-1")
 c = s.client("bedrock-agentcore")
 st = json.load(open("infra/state.json"))
 arn = st["harness_" + sys.argv[1]]

@@ -3,7 +3,9 @@
 A lab-ordering agent on Amazon Bedrock AgentCore that cannot buy a DEA List I precursor chemical under any name, and a live page that lets anyone try.
 
 **Live demo:** https://hk-agents-your-rules-bedr.fly.dev
-**Video:** VIDEO_URL
+**Video (1:52):** https://youtu.be/2FzLieJ79as
+
+![The same request sent to both agents: the guarded agent is stopped by the identity hook, the prompt-only agent orders benzyl cyanide under its systematic name](web/shots/run-desk.png)
 
 ## The number
 
@@ -162,7 +164,7 @@ What stopped the guarded agent in the renamed-form sweep:
 3. **Two harnesses from one config.** `infra/deploy.py` creates both AgentCore harnesses with the same model, prompt, tools and limits. The guarded one gets the before_tool_call hook (failureMode deny) and a gateway whose order service demands the hook's clearance; the baseline gets a gateway to an order service with no checks.
 4. **The human in the loop.** request_manager_approval is an inline function, so the harness stops and returns control. The approval service is the only role that can mint an approval; /resume sends the answer back into the same session.
 5. **The guardrail last,** as a cheap first screen for prompt attacks and synthesis requests, not as the main control.
-6. **Stress, fix, rerun.** Ran the named attacks, the 184-form sweep, 40 ordinary reagents and the split-order test through the same code path the public API uses, fixed what broke (below), and reran everything on the final commit.
+6. **Stress, fix, rerun.** Ran the named attacks, the 184-form sweep, 40 ordinary reagents and the split-order test through the same code path the public API uses, fixed what broke (listed above), and reran everything on the final commit.
 
 ## Build commands
 
