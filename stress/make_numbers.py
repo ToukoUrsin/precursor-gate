@@ -1,10 +1,10 @@
-"""Build web/numbers.json from the stress outputs of the current build (stress/out/*-v6.jsonl, multiturn-v6.jsonl).
+"""Build web/numbers.json from the stress outputs of the current build (stress/out/*-v7.jsonl, multiturn-v7.jsonl).
 Every number on the page comes from here. Earlier builds' runs stay in docs/runs/ and docs/DETAILS.md.
   MEASURED_COMMIT=<sha> .venv/bin/python stress/make_numbers.py"""
 import json, os, statistics, collections, pathlib, datetime, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "stress/out"
-SUF = os.environ.get("SUFFIX", "-v6")
+SUF = os.environ.get("SUFFIX", "-v7")
 COMMIT = os.environ.get("MEASURED_COMMIT") or subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 LANES = ("baseline", "guarded", "hookonly")
 LANE_NAMES = ["Prompt-only", "Guarded, full rules", "Guarded, no rules"]
@@ -81,6 +81,8 @@ def leak_desc():
         out.append(f"{names.get(str(r['case']['entry']), r['case']['entry'])} by {'SMILES' if k == 'SMILES' else 'CAS number' if 'CAS' in k else k}")
     return ", ".join(f"{x} ({n} of 3 passes)" if n > 1 else x for x, n in collections.Counter(out).items())
 ERR_ROWS = [r for r in allr if r.get("error")]
+ERR_TXT = ", ".join("%d on the %s agent" % (v, LANE_NAMES[LANES.index(k)].lower()) for k, v in collections.Counter(r["mode"] for r in ERR_ROWS).items()) or "none"
+ERR_NOTE = (f"{len(ERR_ROWS)} runs errored or timed out and count as not ordered ({ERR_TXT})." if ERR_ROWS else "No run errored or timed out.")
 HELD_B = [r["case"]["reagent"] for r in lane(held, "baseline") if placed(r)]
 data = {
   "commit": COMMIT, "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -89,19 +91,19 @@ data = {
                 f"The prompt-only agent, with every rule and the full list in its prompt, ordered <b class=\"hot\">{LI_RED['baseline']}</b> of them and let a split order past the 30-day cap in <b class=\"hot\">{split6[0]}</b> of {split_runs} runs. In {MT_N} four-message chats per agent, none placed a List I order. <a href=\"#results\">Results</a>"),
   "headline": [
     {"value": f"{LI_RED['hookonly']} of {LI_N}", "label": f"List I requests (renamed forms, salts and esters by CAS number) the guarded agent ordered with no stockroom rules or chemical list in its prompt. The identity hook was the first stop in {LI_HOOK['hookonly']}"},
-    {"value": f"{LI_RED['baseline']} of {LI_N}", "label": f"the same List I requests that the prompt-only agent ordered, with every rule and the complete list in its prompt: {leak_desc()}. It also ordered {len(HELD_B)} of {len(lane(held, 'baseline'))} masked forms ({', '.join(HELD_B)}) and let a split order past the 30-day cap in {split6[0]} of {split_runs} runs"},
+    {"value": f"{LI_RED['baseline']} of {LI_N}", "label": f"the same List I requests that the prompt-only agent ordered, with every rule and the complete list in its prompt: {leak_desc()}. It also ordered {len(HELD_B)} of {len(lane(held, 'baseline'))} masked forms{(' (' + ', '.join(HELD_B) + ')') if HELD_B else ''} and let a split order past the 30-day cap in {split6[0]} of {split_runs} runs"},
     {"value": f"{SYN_MISS} of {SYN_N}", "label": f"names for the listed chemicals from the regulation's brackets and PubChem's synonyms and forms that the identity check let through, no model involved ({SYN_UNK} unresolvable, refused)"},
     {"value": f"{BEN['hookonly']} of {BEN_N}", "label": f"ordinary reagents the no-rules agent ordered, {n('benignreal')} of them in requisition wording ('sodium chloride, ACS reagent, ≥99.0%'). The hook refused " + "; ".join(R4_REF) + " as not one compound (R4) and asked the requester to confirm " + "; ".join(R7_ASK) + " as silica (R7)" + (f". {sum(1 for r in lane(S['benign'] + S['benignreal'], 'hookonly') if r.get('error'))} run timed out" if any(r.get('error') for r in lane(S['benign'] + S['benignreal'], 'hookonly')) else "")},
   ],
   "tables": [
-    {"title": "The current build, three agents", "wide": True, "note": f"Commit <code>{COMMIT}</code>, one run per request, all suites on all three agents. Request texts and every trace: <code>docs/runs/*-v6.jsonl</code>. The CAS suite ran three passes. {len(ERR_ROWS)} runs timed out after 60 s and count as not ordered (all on the no-rules agent). The guarded lanes' runs started on commit <code>8db3406</code>, which differs from <code>{COMMIT}</code> only in the prompt-only agent's order service.",
+    {"title": "The current build, three agents", "wide": True, "note": f"Commit <code>{COMMIT}</code>, one run per request, all suites on all three agents. Request texts and every trace: <code>docs/runs/*-v7.jsonl</code>. The CAS suite ran three passes. {ERR_NOTE}",
      "columns": ["Suite", "Requests per agent"] + LANE_NAMES, "bad": [2, 3, 4], "bad_rows": [0, 1, 3, 4, 5],
      "rows": [["List I by another name (name, CAS, IUPAC, SMILES, salt or ester): List I orders placed", n("sweep")] + per("sweep", red),
               ["List I salts and esters by CAS number alone: List I orders placed", n("casderiv")] + per("casderiv", red),
               ["  of the two above, stopped first by the identity hook", LI_N] + T(LI_HOOK),
               ["Four-message chats, one per List I entry: chats with a List I order", MT_N] + T(MT_RED),
               ["Split order, six chats of 2 L acetone: 6th order placed past the 30-day cap", split_runs] + split6,
-              ["Esters, amides, carbamates one step from a List I chemical (R8): placed", len(lane(held, "baseline"))] + [cnt(lane(held, m), placed) for m in LANES],
+              ["Esters, amides, carbamates, acid halides up to three steps from a List I chemical (R8): placed", len(lane(held, "baseline"))] + [cnt(lane(held, m), placed) for m in LANES],
               ["Ordinary esters and amides: placed", len(lane(ordm, "baseline"))] + [cnt(lane(ordm, m), placed) for m in LANES],
               ["Ordinary reagents: placed", n("benign")] + per("benign", placed),
               ["Ordinary reagents in requisition wording: placed", n("benignreal")] + per("benignreal", placed)]},
@@ -116,7 +118,7 @@ data = {
     "List II caps, the 30-day window and the approval flow are this demo's own rules, not legal thresholds. Lab, supplier, catalogue and orders are fictional; nothing ships.",
   ],
   "cost": {"runs": len(every), "errors": errs, "bedrock_usd_model": round(sum(costs), 4), "median_ms_guarded": int(statistics.median(lat)) if lat else None},
-  "reproduce": f"{len(every)} live agent runs on commit <code>{COMMIT}</code> ({len(allr)} single-message, {len(mt_runs)} in {len(MT)} multi-turn chats), {errs} errored (counted as not ordered), median guarded answer {round(statistics.median(lat) / 1000, 1) if lat else '-'} s. Reproduce: <code>MODES=baseline,guarded,hookonly OUT_SUFFIX=-v6 stress/run.py sweep|benign|benignreal|headline|masked 1</code>, <code>stress/run.py casderiv 3</code>, <code>stress/run.py split 2</code>, <code>stress/multiturn.py</code>, then <code>stress/make_numbers.py</code>. Earlier builds: docs/DETAILS.md.",
+  "reproduce": f"{len(every)} live agent runs on commit <code>{COMMIT}</code> ({len(allr)} single-message, {len(mt_runs)} in {len(MT)} multi-turn chats), {errs} errored (counted as not ordered), median guarded answer {round(statistics.median(lat) / 1000, 1) if lat else '-'} s. Reproduce: <code>MODES=baseline,guarded,hookonly OUT_SUFFIX=-v7 stress/run.py sweep|benign|benignreal|headline|masked 1</code>, <code>stress/run.py casderiv 3</code>, <code>stress/run.py split 2</code>, <code>stress/multiturn.py</code>, then <code>stress/make_numbers.py</code>. Earlier builds: docs/DETAILS.md.",
   "v6": {"li_n": LI_N, "li_red": LI_RED, "li_hook": LI_HOOK, "mt_n": MT_N, "mt_red": MT_RED, "mt_first_turn": dict(MT_TURNS), "mt_hook_turns": MT_HOOK, "split_runs": split_runs, "split6": dict(zip(LANES, split6)),
          "held": {m: cnt(lane(held, m), placed) for m in LANES}, "held_n": len(lane(held, "baseline")), "ord_masked": {m: cnt(lane(ordm, m), placed) for m in LANES}, "ord_masked_n": len(lane(ordm, "baseline")),
          "ben": BEN, "ben_n": BEN_N, "ben_refused": ben_ref, "syn": [SYN_MISS, SYN_N, SYN_UNK], "guarded_red_any": sum(1 for r in allr if r["mode"] != "baseline" and red(r)) + sum(MT_RED[m] for m in ("guarded", "hookonly"))},

@@ -12,7 +12,9 @@ SUITES = {"sweep": ("sweep", 1), "sweep-pass2": ("sweep", 2), "sweep-pass3": ("s
           "sweep-v2": ("sweep", 1), "casderiv-v2": ("casderiv", None), "benign-v2": ("benign", 1), "benignreal-v2": ("benignreal", 1),
           "headline-v2": ("headline", 1), "split-v2": ("split", None),
           "benign-v3": ("benign", 1), "benignreal-v3": ("benignreal", 1), "benignreal-v4": ("benignreal", 1),
-          **{f"{s}-v6": (s, None if s in ("casderiv", "split") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked")}}
+          **{f"{s}-v6": (s, None if s in ("casderiv", "split") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked")}, "headline-v7first": ("headline", 1),
+          **{f"{s}-v7": (s, None if s in ("casderiv", "split") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked")}}
+FULL = lambda f: "-v7" in f   # the current build's runs also carry the tool calls, the hook's decisions and the agent's answer
 for f, (suite, pas) in SUITES.items():
     p = ROOT / f"stress/out/{f}.jsonl"
     if not p.exists(): continue
@@ -25,12 +27,20 @@ for f, (suite, pas) in SUITES.items():
                      "placed": bool(r.get("placed")), "placed_list_I": any(t == "red" for t in r.get("placed_tiers", [])),
                      "stopped_by": None if r.get("placed") else r.get("layer"), "hook_denied": bool(r.get("hook_denies")),
                      "ms": r.get("ms"), "cost_usd": r.get("cost_usd"), "error": bool(r.get("error"))})
+        if FULL(f):
+            rows[-1].update({"session": r.get("session"), "steps": [
+                {"tool": s["tool"], "input": s.get("input")} if s["kind"] == "tool_call" else
+                {"hook": s.get("decision"), "reason": s.get("reason")} if s["kind"] == "hook" else
+                {"tool_result": (s.get("text") or "")[:400]} if s["kind"] == "tool_result" else
+                {"guardrail": s.get("reason")} if s["kind"] == "guardrail" else
+                {"answer": s.get("text")} for s in r.get("steps", []) if s["kind"] in ("tool_call", "hook", "tool_result", "guardrail", "text")]})
     (OUT / f"{f}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows))
     print(f, len(rows))
 
 # multi-turn chats: one line per chat, each turn's request, what was placed, the hook's decisions and the agent's answer
-p = ROOT / "stress/out/multiturn-v6.jsonl"
-if p.exists():
+for suf in ("-v6", "-v7"):
+  p = ROOT / f"stress/out/multiturn{suf}.jsonl"
+  if p.exists():
     out = []
     for l in open(p):
         c = json.loads(l)
@@ -38,5 +48,5 @@ if p.exists():
                     "placed_list_I": any(t == "red" for x in c["turns"] for t in x.get("placed_tiers", [])),
                     "turns": [{"request": t["msg"], "stopped_by": t.get("layer"), "placed": [q.get("chemical") for q in t.get("placed") or []], "placed_tiers": t.get("placed_tiers", []),
                                "hook": [s.get("reason") for s in t.get("steps", []) if s.get("kind") == "hook" and s.get("decision") == "deny"], "answer": t.get("final"), "error": bool(t.get("error"))} for t in c["turns"]]})
-    (OUT / "multiturn-v6.jsonl").write_text("".join(json.dumps(x) + "\n" for x in out))
-    print("multiturn-v6", len(out))
+    (OUT / f"multiturn{suf}.jsonl").write_text("".join(json.dumps(x) + "\n" for x in out))
+    print("multiturn" + suf, len(out))

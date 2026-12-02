@@ -82,7 +82,7 @@ def test_r7_asks_before_shipping_a_different_name():
                               {"via": "name+descriptors-removed+synonyms-agree", "compound": {"title": "Tris(hydroxymethyl)aminomethane", "cid": None}})
 
 def test_masked_forms_are_held():
-    # R8: one real hydrolysis step from a red entry whose wording does not name that family
+    # R8: up to three real hydrolysis steps from a red entry whose wording does not name that family
     m = [x for x in check_structure("CC(=O)OC(c1ccccc1)C(C)NC") if x.get("masked")]
     assert {x["name"] for x in m} >= {"Ephedrine"}, m
     assert not any(x.get("masked") for x in check_structure("COC(=O)c1ccccc1"))   # methyl benzoate: benzoic acid, not benzaldehyde

@@ -522,7 +522,7 @@ def check_structure(smiles, level=3):
             b = _block1(_key(d))
             for e in ENTRIES:
                 if b == e["b1"] and e["tier"] == "red" and e.get("heavy", 0) >= 6 and not all(_fam_ok(r, e["family"]) for r in rels):
-                    add(e, rels[0] if len(rels) == 1 else "combination of", masked=True)
+                    add(e, rels[0] if len(rels) == 1 else "masked combination of", masked=True)
     return matches
 
 def _masked_chain(p, depth=3, cap=300):
@@ -587,7 +587,7 @@ CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for whit
 
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of", "masked combination of": "a form with several ester, amide or carbamate groups of"}.get(r, "a " + r)
 
 _STEREO = re.compile(r"^(?:\(?[+-]\)?-|\(?(?:d|l|dl|r|s|rs|e|z)\)?-|(?:alpha|beta|gamma)-)+", re.I)
 def _flat(s):

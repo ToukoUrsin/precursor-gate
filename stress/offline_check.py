@@ -66,7 +66,7 @@ for suite, kind, text in benign:
     k = outcome(text, c)
     out["ordinary"][k] += 1
     rows.append({"suite": suite, "kind": kind, "text": text, "tier": c["tier"], "compound": (c.get("compound") or {}).get("title"), "outcome": k})
-# masked forms (R8): one hydrolysis step from a List I chemical, in a family the regulation does not name, plus ordinary
+# masked forms (R8): up to three hydrolysis steps from a List I chemical, in a family the regulation does not name, plus ordinary
 # esters and amides that must not be caught by it
 mf = json.loads((ROOT / "stress/masked_forms.json").read_text())
 out["masked"] = collections.Counter()
