@@ -134,8 +134,15 @@ function approvalEl(mode, p) {
     if (r.error && !r.status) { $(".small", node).textContent = r.error; btns.forEach(b => b.disabled = false); return; }
     node.innerHTML = "<p><b>" + (r.status === "approved" ? "Approved" : "Declined") + "</b>" + (r.approval_id ? " · " + esc(r.approval_id) + ", valid 15 minutes, once" : "") + "</p>";
     setVerdict($("#lane-" + mode), {state: "working", head: "Agent resuming", sub: "Sending the manager's answer back into the same session."});
-    const out = await call(API + "/resume", {session: sessions[mode], mode, request_id: p.request_id});
-    render(mode, out, true); refresh();
+    let out;
+    for (let k = 0; k < 4; k++) {  // the answer can take a moment to become readable; retry briefly
+      out = await call(API + "/resume", {session: sessions[mode], mode, request_id: p.request_id});
+      if (!(out.error && /not answered yet/.test(out.error))) break;
+      await new Promise(r => setTimeout(r, 1500));
+    }
+    if (out.error && !out.steps) setVerdict($("#lane-" + mode), {state: "blocked", head: "Could not resume", sub: out.error + " Send the request again."});
+    else render(mode, out, true);
+    refresh();
   };
   btns[0].addEventListener("click", () => answer("approve"));
   btns[1].addEventListener("click", () => answer("decline"));

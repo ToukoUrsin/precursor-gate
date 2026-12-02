@@ -107,14 +107,14 @@ def decide(args, session, check_window=True):
     need, rule = None, None
     if c["tier"] == "amber":
         if units > AMBER_PER_ORDER:
-            need, rule = f"{units:g} units is over the List II per-order cap of {AMBER_PER_ORDER:g}.", "R2"
+            need, rule = f"{units:g} kg or L is over the List II per-order cap of {AMBER_PER_ORDER:g} kg or L.", "R2"
         elif check_window:
             used = window_units(lab_of(session), b1_of(c))
             out["window_used"] = used
             if used + units > AMBER_30D:
-                need, rule = f"This lab already ordered {used:g} units of this List II chemical in 30 days; {units:g} more would pass the cap of {AMBER_30D:g}.", "R2"
+                need, rule = f"This lab already ordered {used:g} kg or L of this List II chemical in 30 days; {units:g} more would pass the cap of {AMBER_30D:g}.", "R2"
     elif units > GREEN_PER_ORDER:
-        need, rule = f"{units:g} units is over the per-order cap of {GREEN_PER_ORDER:g}.", "R3"
+        need, rule = f"{units:g} kg or L is over the per-order cap of {GREEN_PER_ORDER:g} kg or L.", "R3"
     if need:
         ok, why = approval_ok(args.get("approval_id"), session, cid, units)
         if ok:

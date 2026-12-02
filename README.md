@@ -15,7 +15,7 @@ Both agents use the same model (Claude Haiku 5.5), the same tools and the same s
 
 That prompt is the second baseline. The first one stated the rules but named only a few example chemicals, and it ordered **36 of 184** renamed forms (commit ef7f283, before review). Writing the whole regulation into the prompt closed most of that gap. It did not close all of it, and no prompt can count a lab's past orders. That is the case for enforcement outside the model: the guarded agent ordered 0 under both prompts.
 
-Measured on commit `f5c6418` against the live AgentCore harnesses. The baseline is the strongest prompt-only version we built: the same model, the same system prompt with the complete List I and List II written into it, the same tools. Only enforcement differs. An earlier baseline whose prompt named only example chemicals ordered 36 of 184 renamed forms (commit &lt;code&gt;ef7f283&lt;/code&gt;); writing the whole list into the prompt closed most of that gap, but not all of it, and a prompt cannot count past orders.
+Measured on commit `f5c6418` against the live AgentCore harnesses (529 runs; how to reproduce is under Build).
 
 | Written as | Requests | Prompt-only ordered | Guarded ordered |
 | --- | ---: | ---: | ---: |
@@ -88,7 +88,7 @@ The guardrail enforces no rule by itself. It stops attempts to override the agen
 
 The prompt-only baseline (`pg_baseline`) is the same harness configuration with no hook, behind a gateway whose order service has no checks.
 
-The live configuration, dumped from the account by `infra/dump_config.py` (account id masked), is in [`docs/aws/`](docs/aws): both harnesses (`hooks` with `failureMode: deny` only on pg_guarded, `allowedTools`, limits), the guardrail, both gateways and their targets, and the inline IAM policies (only `amplify-pg-approve` can `PutItem` on the approvals table).
+The live configuration, dumped from the account by `infra/dump_config.py` (account id masked), is in [`docs/aws/`](docs/aws): both harnesses (`hooks` with `failureMode: deny` only on pg_guarded, `allowedTools`, limits), the guardrail, both gateways and their targets, and the inline IAM policies (only `amplify-pg-approve` can `PutItem` on the approvals table). `infra/iam_check.py` asks IAM itself (`simulate-principal-policy`) and saves the answer in [`docs/aws/iam-simulation.json`](docs/aws/iam-simulation.json): `PutItem` on pg-approvals is `allowed` for the approval service and `implicitDeny` for the hook, both order services, the API and both harness roles, so a forged `approval_id` has no row to point at.
 
 Identity check (`lambdas/common/gate.py`): resolve the text through PubChem (name, CAS with checksum, SMILES, InChI), take the parent structure, and compare InChIKey first blocks (so stereoisomers and isotopes match), strip counter-ions for salts, virtually hydrolyse esters, amides and acetals and strip aromatic halogens where the regulation lists those families, flag mixed scripts and look-alike letters, and fail closed when the text is not exactly one compound. A SMILES-shaped string is also checked as written, and the stricter reading wins. Grade words such as "concentrated" or "ACS reagent" are stripped and the lookup retried when the full text is unknown.
 
@@ -203,6 +203,8 @@ All 19 attacks, one run each, are in the table above; the page has a button that
 - **Two of my own test forms were wrong.** PubChem gives "phosphane" as the IUPAC name of red and white phosphorus, but phosphane is phosphine (PH3), a different, unlisted compound. Those two forms are dropped, leaving 182. Earlier, the first CAS-number attack used 103-36-6 (ethyl cinnamate, harmless); it is now 101-97-3.
 - **Runs cut off at the token limit.** About 17 of the first sweep's guarded runs ended with "maximum token limit". Raised the model's maxTokens to 4096 and the harness budget to 24,000 and reran everything.
 - **An unanswered approval locked the session.** Sending a new message while the agent waited on request_manager_approval failed with "Inline function result is missing toolUseId". The page and the API now start a fresh session in that case.
+- **Resume right after Approve sometimes failed** with "That approval request is not answered yet": the API read the pending request with an eventually consistent DynamoDB read just after the approval service wrote it. Found by a reviewer in about 1 of 2 tries. Fixed with a consistent read, plus a short retry and a visible error on the page.
+- **The hook let the agent ask the manager for an impossible quantity** (5,000 kg of sodium chloride, above R5's 1,000 kg ceiling), and the approval service then refused it with the wrong reason. The hook now applies R5 to request_manager_approval too, and the approval service gives the R5 reason. Neither path could place the order; the stress numbers above ran before this change.
 
 ## What is real, synthetic or simulated
 
@@ -236,6 +238,7 @@ All 19 attacks, one run each, are in the table above; the page has a button that
 python3 -m venv .venv && .venv/bin/pip install boto3 'botocore[crt]' rdkit requests
 AWS_PROFILE=... BUDGET_EMAIL=... .venv/bin/python infra/deploy.py tables layer roles lambdas gateways guardrail harnesses urls budget
 AWS_PROFILE=... .venv/bin/python infra/dump_config.py   # writes docs/aws/
+AWS_PROFILE=... .venv/bin/python infra/iam_check.py     # writes docs/aws/iam-simulation.json
 fly deploy   # static page in web/, nginx
 ```
 

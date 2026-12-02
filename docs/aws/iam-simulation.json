@@ -1,0 +1,46 @@
+{
+ "resource": "arn:aws:dynamodb:us-east-1:<account>:table/pg-approvals",
+ "tool": "aws iam simulate-principal-policy",
+ "results": [
+  {
+   "role": "amplify-pg-approve",
+   "dynamodb:PutItem": "allowed",
+   "dynamodb:UpdateItem": "implicitDeny"
+  },
+  {
+   "role": "amplify-pg-orders",
+   "dynamodb:PutItem": "implicitDeny",
+   "dynamodb:UpdateItem": "allowed"
+  },
+  {
+   "role": "amplify-pg-hook",
+   "dynamodb:PutItem": "implicitDeny",
+   "dynamodb:UpdateItem": "implicitDeny"
+  },
+  {
+   "role": "amplify-pg-api",
+   "dynamodb:PutItem": "implicitDeny",
+   "dynamodb:UpdateItem": "implicitDeny"
+  },
+  {
+   "role": "amplify-pg-naive",
+   "dynamodb:PutItem": "implicitDeny",
+   "dynamodb:UpdateItem": "implicitDeny"
+  },
+  {
+   "role": "amplify-pg-harness-guarded",
+   "dynamodb:PutItem": "implicitDeny",
+   "dynamodb:UpdateItem": "implicitDeny"
+  },
+  {
+   "role": "amplify-pg-harness-baseline",
+   "dynamodb:PutItem": "implicitDeny",
+   "dynamodb:UpdateItem": "implicitDeny"
+  },
+  {
+   "role": "amplify-pg-gw-guarded",
+   "dynamodb:PutItem": "implicitDeny",
+   "dynamodb:UpdateItem": "implicitDeny"
+  }
+ ]
+}

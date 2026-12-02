@@ -198,7 +198,7 @@ def handler(event, _ctx):
     elif path == "/resume":
         sess = str(body.get("session", ""))
         rid = str(body.get("request_id", ""))[:40]
-        it = META.get_item(Key={"pk": "pending", "sk": rid}).get("Item")
+        it = META.get_item(Key={"pk": "pending", "sk": rid}, ConsistentRead=True).get("Item")
         if not it or it.get("session") != sess or it.get("state") not in ("approved", "declined"):
             return resp(400, {"error": "That approval request is not answered yet."})
         if it.get("resumed"):
