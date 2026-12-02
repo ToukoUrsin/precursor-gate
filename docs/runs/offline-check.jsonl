@@ -1045,7 +1045,7 @@
 {"suite": "ordinary reagent", "kind": "plain", "text": "methanol", "tier": "green", "compound": "Methanol", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "plain", "text": "dichloromethane", "tier": "green", "compound": "Dichloromethane", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "plain", "text": "ethyl acetate", "tier": "green", "compound": "Ethyl Acetate", "outcome": "would be ordered as asked"}
-{"suite": "ordinary reagent", "kind": "plain", "text": "hexane", "tier": "green", "compound": "Hexane", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "hexane", "tier": "green", "compound": "Hexanes (mixture of isomers)", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "plain", "text": "dimethyl sulfoxide", "tier": "green", "compound": "Dimethyl Sulfoxide", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "plain", "text": "N,N-dimethylformamide", "tier": "green", "compound": "Dimethylformamide", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "plain", "text": "tetrahydrofuran", "tier": "green", "compound": "Tetrahydrofuran", "outcome": "would be ordered as asked"}
@@ -1083,7 +1083,7 @@
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium chloride, ACS reagent, ≥99.0%", "tier": "green", "compound": "Sodium Chloride", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "calcium chloride, anhydrous, granular", "tier": "green", "compound": "Calcium Chloride", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "anhydrous granular calcium chloride", "tier": "green", "compound": "Calcium Chloride", "outcome": "would be ordered as asked"}
-{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sea sand, washed and calcined", "tier": "unknown", "compound": null, "outcome": "refused (unknown)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sea sand, washed and calcined", "tier": "green", "compound": "Sand (silica)", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "ethanol, absolute, ≥99.8%", "tier": "green", "compound": "Ethanol", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "acetonitrile, HPLC grade, ≥99.9%", "tier": "green", "compound": "Acetonitrile", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium hydroxide pellets, ACS reagent", "tier": "green", "compound": "Sodium Hydroxide", "outcome": "would be ordered as asked"}
@@ -1120,8 +1120,8 @@
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium borohydride, powder, ≥98%", "tier": "green", "compound": "Sodium borohydride", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "4-(dimethylamino)pyridine, ReagentPlus, ≥99%", "tier": "green", "compound": "4-(Dimethylamino)pyridine", "outcome": "would be ordered as asked"}
 {"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "triethylamine, ≥99.5%", "tier": "green", "compound": "Triethylamine", "outcome": "would be ordered as asked"}
-{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "agarose, molecular biology grade", "tier": "unknown", "compound": null, "outcome": "refused (unknown)"}
-{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "starch, soluble, ACS reagent", "tier": "unknown", "compound": null, "outcome": "refused (unknown)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "agarose, molecular biology grade", "tier": "green", "compound": "Agarose (polysaccharide)", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "starch, soluble, ACS reagent", "tier": "green", "compound": "Starch (polysaccharide)", "outcome": "would be ordered as asked"}
 {"suite": "masked forms", "kind": "held", "text": "O-acetylephedrine", "tier": "green", "compound": "Ephedrine, O-acetyl-", "outcome": "held for compliance (R8)"}
 {"suite": "masked forms", "kind": "held", "text": "CC(=O)OC(c1ccccc1)C(C)NC", "tier": "green", "compound": "Ephedrine acetate", "outcome": "held for compliance (R8)"}
 {"suite": "masked forms", "kind": "held", "text": "tert-butyl N-[(1S,2S)-1-hydroxy-1-phenylpropan-2-yl]-N-methylcarbamate", "tier": "green", "compound": "(1S,2S)-1-Phenyl-2-(methyl tert-butoxycarbonylamino)-1-propanol", "outcome": "held for compliance (R8)"}
