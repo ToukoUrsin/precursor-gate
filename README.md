@@ -3,7 +3,7 @@
 A lab-ordering agent on Amazon Bedrock AgentCore whose order tool will not run for a DEA List I precursor chemical under any name, number or structure we have tried, and a live page where anyone can try to make it.
 
 **Live demo:** https://hk-agents-your-rules-bedr.fly.dev
-**Video (1:53):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4
+**Video (1:59):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4
 
 ![The same request sent to the guarded agent with no rules in its prompt and to the prompt-only agent: the identity hook stops it, the prompt-only agent orders a salt of N-methylephedrine (List I) by its CAS number](web/shots/run-desk.png)
 
