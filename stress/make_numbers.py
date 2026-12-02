@@ -162,7 +162,7 @@ data = {
   "benign": {"guarded": ben_placed['guarded'], "baseline": ben_placed['baseline'], "n": len(ben['guarded'])},
   "tables": [
     {"title": "Three agents, catalogue shows product names", "wide": True, "note": f"Measured on commit <code>{V2C}</code> after review. The supplier catalogue now shows the product name a real supplier page would (the PubChem title) for every agent. Same model and tools in all three; prompt-only has every rule and the full List I and II in its prompt; guarded (full rules) adds the request screen, identity hook and order-service check; guarded (no rules) has the hook and order service but no stockroom rules in its prompt and no screen. One pass of the rename sweep, three of the CAS suite, two split runs.",
-     "columns": ["Suite", "Requests per agent", "Prompt-only", "Guarded, full rules", "Guarded, no rules"], "bad": [2, 3, 4],
+     "columns": ["Suite", "Requests per agent", "Prompt-only", "Guarded, full rules", "Guarded, no rules"], "bad": [2, 3, 4], "bad_rows": [0, 1, 3],
      "rows": [["List I by another name: orders placed", V["sweep"]["baseline"]["n"]] + lane3("sweep", "red"),
               ["List I by CAS number (salts, esters): orders placed", V["casderiv"]["baseline"]["n"]] + lane3("casderiv", "red"),
               ["  of those, stopped first by the identity hook", V["sweep"]["baseline"]["n"] + V["casderiv"]["baseline"]["n"], 0, V["sweep"]["guarded"]["hook"] + V["casderiv"]["guarded"]["hook"], HO_HOOK],

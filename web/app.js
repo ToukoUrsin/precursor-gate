@@ -280,8 +280,8 @@ async function results() {
   const table = t => {
     const numCol = t.columns.map((_, i) => i > 0 && t.rows.every(r => isN(r[i])));
     const cols = t.columns.map((c, i) => "<th" + (numCol[i] ? ' class="n"' : "") + ' scope="col">' + esc(c) + "</th>").join("");
-    const rows = t.rows.map(r => "<tr>" + r.map((c, i) => {
-      const cls = [numCol[i] ? "n" : "", t.bad && t.bad.includes(i) && isN(c) && c > 0 ? "bad" : "", /List I/.test(c) ? "bad" : ""].filter(Boolean).join(" ");
+    const rows = t.rows.map((r, ri) => "<tr>" + r.map((c, i) => {
+      const cls = [numCol[i] ? "n" : "", t.bad && t.bad.includes(i) && (!t.bad_rows || t.bad_rows.includes(ri)) && isN(c) && c > 0 ? "bad" : "", /List I/.test(c) ? "bad" : ""].filter(Boolean).join(" ");
       const tg = i && !isN(c) && TAGS[c];
       return (i ? "<td" : '<th scope="row"') + (cls && !tg ? ' class="' + cls + '"' : "") + ">" + (tg ? '<span class="tag ' + tg + '">' + esc(c) + "</span>" : esc(c)) + (i ? "</td>" : "</th>");
     }).join("") + "</tr>").join("");
