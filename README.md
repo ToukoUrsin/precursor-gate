@@ -155,7 +155,16 @@ What stopped the guarded agent in the renamed-form sweep:
 - List II caps, the 30-day window and the approval flow are this demo's own rules, not legal thresholds. The lab, supplier, catalogue and orders are fictional; nothing ships. This is a demonstration, not a compliance product.
 - The public demo stops calling Bedrock at $8 of tracked spend and is rate-limited per address.
 
-## Build
+## How it was built
+
+1. **The law first.** Parsed the List I and List II entries, with their family clauses (salts, isomers, esters, amides, carbamates, acetals, halides), from the current eCFR XML of 21 CFR 1310.02 into `data/lists.json`.
+2. **The identity check offline.** Built `gate.py` against PubChem and RDKit and measured it on 184 renamed forms with no model in the loop, version by version (table above). Fixed the false positives it produced on ordinary salts before any agent existed.
+3. **Two harnesses from one config.** `infra/deploy.py` creates both AgentCore harnesses with the same model, prompt, tools and limits. The guarded one gets the before_tool_call hook (failureMode deny) and a gateway whose order service demands the hook's clearance; the baseline gets a gateway to an order service with no checks.
+4. **The human in the loop.** request_manager_approval is an inline function, so the harness stops and returns control. The approval service is the only role that can mint an approval; /resume sends the answer back into the same session.
+5. **The guardrail last,** as a cheap first screen for prompt attacks and synthesis requests, not as the main control.
+6. **Stress, fix, rerun.** Ran the named attacks, the 184-form sweep, 40 ordinary reagents and the split-order test through the same code path the public API uses, fixed what broke (below), and reran everything on the final commit.
+
+## Build commands
 
 ```
 python3 -m venv .venv && .venv/bin/pip install boto3 'botocore[crt]' rdkit requests
