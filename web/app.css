@@ -190,3 +190,16 @@ a{color:var(--ink)}
 .gmode input{accent-color:var(--ink);margin:0}
 
 code{overflow-wrap:anywhere}
+
+/* phones: each results row becomes a small card, the column name beside each value, so no sideways scrolling */
+@media (max-width:640px){
+  .results .scrollhint{display:none!important}
+  .results .tablewrap{overflow:visible;background:none}
+  .results table,.results tbody,.results tr,.results tbody th,.results td{display:block;width:auto;min-width:0}
+  .results thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .results tr{border-bottom:1px solid var(--rule);padding:.55rem 0 .6rem}
+  .results tbody th{border:0;padding:0 0 .3rem;font-weight:600}
+  .results td{border:0;padding:.12rem 0;display:flex;justify-content:space-between;gap:1rem;text-align:right}
+  .results td::before{content:attr(data-l);color:var(--ink2);font-size:.8rem;text-align:left}
+  .results td.n{text-align:right}
+}

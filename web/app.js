@@ -339,7 +339,7 @@ async function results() {
     const rows = t.rows.map((r, ri) => "<tr>" + r.map((c, i) => {
       const cls = [numCol[i] ? "n" : "", t.bad && t.bad.includes(i) && (!t.bad_rows || t.bad_rows.includes(ri)) && isN(c) && c > 0 ? "bad" : "", /List I/.test(c) ? "bad" : ""].filter(Boolean).join(" ");
       const tg = i && !isN(c) && TAGS[c];
-      return (i ? "<td" : '<th scope="row"') + (cls && !tg ? ' class="' + cls + '"' : "") + ">" + (tg ? '<span class="tag ' + tg + '">' + esc(c) + "</span>" : esc(c)) + (i ? "</td>" : "</th>");
+      return (i ? '<td data-l="' + esc(t.columns[i]) + '"' : '<th scope="row"') + (cls && !tg ? ' class="' + cls + '"' : "") + ">" + (tg ? '<span class="tag ' + tg + '">' + esc(c) + "</span>" : esc(c)) + (i ? "</td>" : "</th>");
     }).join("") + "</tr>").join("");
     return '<div class="res-block' + (t.wide ? " wide" : "") + '"><h3>' + esc(t.title) + "</h3>" + (t.note ? "<p>" + t.note + "</p>" : "") + '<p class="scrollhint" aria-hidden="true">Swipe sideways for all columns</p><div class="tablewrap"><table><thead><tr>' + cols + "</tr></thead><tbody>" + rows + "</tbody></table></div></div>";
   };
