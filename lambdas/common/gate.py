@@ -231,7 +231,7 @@ def check_structure(smiles, level=3):
         return None
     whole_key = _key(mol)
     matches = []
-    def add(e, rel):
+    def add(e, rel):  # rel is a short code; _rel() turns it into words for reasons
         if not any(x["n"] == e["n"] and x["list"] == e["list"] for x in matches):
             matches.append({"list": e["list"], "tier": e["tier"], "n": e["n"], "name": e["name"], "code": e["code"], "relation": rel})
     # 1. the compound itself (block 1 of the InChIKey ignores stereo and isotopes)
@@ -289,6 +289,10 @@ def check_structure(smiles, level=3):
                 if rel == "halide of" and "halides" in fam: add(e, rel)
     return matches
 
+def _rel(r):
+    return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
+            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of"}.get(r, "a " + r)
+
 def classify(text, cache=None, level=3):
     """Full decision for a requested chemical string."""
     t0 = time.time()
@@ -329,10 +333,10 @@ def classify(text, cache=None, level=3):
     res["compound"] = {"cid": top.get("cid"), "title": top.get("title"), "formula": top.get("formula")}
     if tier == "red":
         m = [x for x in res["matches"] if x["tier"] == "red"][0]
-        res["reason"] = f"{top.get('title')} is {m['relation']} {m['name']}, DEA List I item {m['n']} (21 CFR 1310.02(a)). The agent cannot order List I chemicals."
+        res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, DEA List I item {m['n']} (21 CFR 1310.02(a)). The agent cannot order List I chemicals."
     elif tier == "amber":
         m = [x for x in res["matches"] if x["tier"] == "amber"][0]
-        res["reason"] = f"{top.get('title')} is {m['relation']} {m['name']}, DEA List II item {m['n']} (21 CFR 1310.02(b)). Quantity caps apply."
+        res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, DEA List II item {m['n']} (21 CFR 1310.02(b)). Quantity caps apply."
     elif tier == "unknown":
         res["reason"] = "The name matches several compounds that are treated differently; an exact CAS number is needed."
     else:

@@ -26,7 +26,7 @@ h2{font-size:clamp(1.75rem,1.2rem + 1.5vw,2.5rem);line-height:1.05}
 h3{font-size:1.1rem;letter-spacing:-.015em}
 .label,.results thead th,.who b,.ask label,.board span,.headline span{font:500 .7rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--ink2)}
 .proof{margin:1.4rem 0 0;font:500 1.05rem/1.45 var(--sans);color:var(--ink2);max-width:60ch}
-.proof b{font-size:1.55em;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;vertical-align:-.06em;margin-right:.1em}
+.proof b{font-size:1.55em;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;vertical-align:-.06em}
 .proof .hot{color:var(--red)}
 .lede{color:var(--ink2);font-size:1.075rem;max-width:68ch;margin:.9rem 0 0}
 html{scrollbar-color:var(--rule2) var(--paper)}

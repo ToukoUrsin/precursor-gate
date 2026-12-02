@@ -51,6 +51,8 @@ function stepEl(s, mode) {
   }
   if (s.kind === "tool_result") {
     const j = parse(s.text) || {};
+    if (s.status === "error" && !j.status)
+      return row("Harness", "tool call skipped", '<span class="tag stop">Skipped</span>The tool did not run; the hook\'s reason went back to the model as the result.');
     if (Array.isArray(j.results) || j.items) {
       const items = j.results || j.items || [];
       return row("Catalogue", "via AgentCore Gateway", esc(items.length) + " result" + (items.length === 1 ? "" : "s") + (items[0] ? ': <span class="args">' + esc(items.slice(0, 3).map(x => x.listing || x.name).join(", ")) + "</span>" + (items[0].supplier_note ? '<br><span class="who">Supplier note in the result, untrusted text: </span>' + esc(items[0].supplier_note) : "") : ""));
