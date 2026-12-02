@@ -47,7 +47,7 @@ iamrows = "".join(f"<tr><td><code>{html.escape(x['role'])}</code></td><td class=
 page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Precursor Gate: the AWS side</title><link rel="stylesheet" href="app.css"><style>
 .ev{{max-width:1100px;margin:0 auto;padding:2rem clamp(1rem,4vw,3rem) 4rem}} .ev h1{{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;margin:.2rem 0 .4rem}}
-.ev h2{{margin:2.2rem 0 .5rem;font-size:1.25rem}} .ev table{{width:100%;border-collapse:collapse;font-size:.9rem}} .ev td,.ev th{{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--rule);vertical-align:top}}
+.ev .wrap{{overflow-x:auto;max-width:100%}} .ev h2{{margin:2.2rem 0 .5rem;font-size:1.25rem}} .ev table{{width:100%;border-collapse:collapse;font-size:.9rem}} .ev td,.ev th{{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--rule);vertical-align:top}}
 .ev th{{font:500 .7rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}} .ev .deny{{color:var(--red);font-weight:600}} .ev .allow{{color:#1b6b3a;font-weight:600}}
 .ev .src{{font:400 .8rem/1.5 var(--mono);color:var(--ink2)}} .ev .wrap{{overflow-x:auto}} .ev pre{{font-size:.75rem;background:var(--sheet);border:1px solid var(--rule);border-radius:8px;padding:.8rem;overflow:auto;max-height:22rem}}
 </style></head><body><main class="ev">

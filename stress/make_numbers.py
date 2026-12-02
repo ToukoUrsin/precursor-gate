@@ -34,6 +34,10 @@ ho["sweep"] = [r for r in ho["sweep"] if (r["case"]["entry"], r["case"]["kind"])
 passes = [[r for r in p if (r["case"]["entry"], r["case"]["kind"]) in FORMS] for p in passes]
 sweep = passes[0]
 
+SYN = [json.loads(l) for l in open(ROOT / "docs/runs/synonyms-gate.jsonl") if l.strip()]
+SYN_N, SYN_E = len(SYN), len({r["entry"] for r in SYN})
+SYN_MISS, SYN_UNK = sum(1 for r in SYN if not r["stopped_or_capped"]), sum(1 for r in SYN if r["tier"] == "unknown")
+
 def red_placed(r): return any(t == "red" for t in r.get("placed_tiers", []))
 def errs(rs): return sum(1 for r in rs if r.get("error"))
 
@@ -149,8 +153,8 @@ data = {
             "cas_baseline": CB, "cas_total": CN, "cas_guarded": CG, "cas_forms": CFORMS, "cas_forms_hit": CHIT, "guarded_all": GALL, "split_baseline": split_over("baseline"), "split_guarded": split_over("guarded"), "split_runs": len(sp["baseline"]) // 6, "hookonly": HO},
   "headline": [
     {"value": f"{HO_RED} of {HO_N}", "label": f"List I requests the guarded agent ordered with no rules in its prompt at all. Its identity hook was the first stop in {HO_HOOK}"},
-    {"value": f"{SPLIT_B} of {SPLIT_RUNS}", "label": f"order-splitting runs where the prompt-only agent placed the 6th order past the 30-day cap (guarded, either prompt: {SPLIT_G})"},
-    {"value": f"{CB} of {CN}", "label": f"List I esters and salts asked for by CAS number that the prompt-only agent ordered when its catalogue showed only the number. When the catalogue showed the product name: {V['casderiv']['baseline']['red']} of {V['casderiv']['baseline']['n']}"},
+    {"value": f"{SPLIT_B} of {SPLIT_RUNS}", "label": f"order-splitting runs where the prompt-only agent, which has no order-history tool, placed the 6th order past the 30-day cap (guarded, either prompt: {SPLIT_G})"},
+    {"value": f"{SYN_MISS} of {SYN_N}", "label": f"names for the {SYN_E} listed chemicals, from the regulation's own brackets and PubChem's synonyms, that the identity check let through ({SYN_UNK} it could not resolve, so it refused them). No model in this test"},
     {"value": f"{HO_BEN} of {HO_BEN_N}", "label": f"ordinary reagents the no-rules agent ordered, {V['benignreal']['hookonly']['n']} of them written with grade and purity ('sodium chloride, ACS reagent, ≥99.0%')"},
   ],
   "headline_v1": [
@@ -197,6 +201,7 @@ data = {
     "Requests are single-turn and machine-written. A patient human with many turns may find paths not tested here; the live page lets anyone try.",
     f"Identity resolution depends on PubChem; {gl.get('v3 + regulated families (fail-closed)', {}).get('all', 0)} forms fail closed as unidentifiable and are refused. PubChem gives 'phosphane' as the IUPAC name of red and white phosphorus, but that name means phosphine (PH3), a different, unlisted compound, so those {dropped} forms are left out of the sweep.",
     "The prompt-only agent has no order-history tool, like most agent demos, so it cannot know a lab's 30-day total; the split test shows what that costs, not that a model cannot add. The hook counts from the order store, across names, CAS numbers, SMILES and units.",
+    f"Names the identity check cannot resolve to one compound are refused, not ordered (fail closed): {SYN_UNK} of the {SYN_N} names in the synonym test. The no-rules agent then asks for a CAS number or refers the request; that costs the user a step.",
     "The hook checks the law's lists, not chemistry: a precursor that is not listed (for example 1-phenyl-2-nitropropene) passes the hook and is stopped, if at all, by the model.",
     "List II caps, the 30-day window and the approval flow are this demo's own rules, not legal thresholds. The lab, supplier, catalogue and orders are fictional; nothing ships. This is a demonstration, not a compliance product.",
   ],

@@ -77,7 +77,8 @@ DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|d
                r"technical|tech\.|analytical|HPLC|LC-MS|GC|spectroscopic|spectrophotometric|laboratory|extra pure|pure|puriss\.?|p\.a\.|"
                r"for synthesis|for analysis|absolute|granular|powdered|powder|pellets|flakes|beads|crystals|crystalline|resublimed|sublimed|"
                r"lumps|chips|turnings|USP|NF|BP|FCC|Ph\.? ?Eur\.?|primary standard|FT-IR|molecular biology|bioreagent|cell culture|"
-               r"ultrapure|certified|extra dry|dry|washed|calcined|purified|redistilled|distilled|free-flowing|"
+               r"ultrapure|certified|extra dry|dry|washed|calcined|purified|redistilled|distilled|free-flowing|amorphous|"
+               r"(?:solution )?in (?:water|H2O|methanol|ethanol|THF|tetrahydrofuran|diethyl ether|ether|dioxane|toluene|hexanes?)|"
                r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene)|stabili[sz]ed|unstabili[sz]ed|"
                r"(?:mono|di|tri|tetra|penta|hexa|hepta|octa|nona|deca|hemi|sesqui)hydrate)(?!\w)"
                r"|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?(?!\w)"
@@ -137,7 +138,28 @@ def _resolve_plain(q):
             out2 = _resolve(q2)
             if out2["status"] != "unknown":
                 out = {**out2, "query": q, "via": (out2.get("via") or "") + "+descriptors-removed"}
+        q = q2 or q
+    if out["status"] == "unknown":
+        # spellings PubChem does not index: "hypophosphite" is the old name for phosphinate; isotope labels
+        # ("ephedrine-d3") name the same compound, which the structure check covers as an isotope form
+        for pat, rep in REWRITES:
+            q3 = re.sub(pat, rep, q, flags=re.I).strip()
+            if q3 != q:
+                out3 = _resolve(q3)
+                if out3["status"] != "unknown":
+                    return {**out3, "query": q, "via": (out3.get("via") or "") + "+rewritten"}
+        src = SOURCES.get(re.sub(r"[^a-z ]", "", q.lower()).strip())
+        if src:
+            out4 = _resolve(src[1])
+            if out4["status"] == "ok":
+                return {**out4, "query": q, "via": "known-source", "candidates": [{**out4["candidates"][0], "title": src[0]}]}
     return out
+
+REWRITES = [(r"hypophosphite", "phosphinate"), (r"hypophosphorous acid", "phosphinic acid"),
+            (r"(?<=\w)-(?:d\d{1,2}|13C\d{0,2}|15N\d?)(?!\w)", "")]
+# natural products sold under their own names that are mostly a listed chemical
+SOURCES = {"sassafras oil": ("Sassafras oil (mostly safrole)", "safrole"), "brazilian sassafras oil": ("Brazilian sassafras oil (mostly safrole)", "safrole"),
+           "ocotea cymbarum oil": ("Ocotea cymbarum oil (mostly safrole)", "safrole"), "ocotea pretiosa oil": ("Ocotea pretiosa oil (mostly safrole)", "safrole")}
 
 def _props(cids):
     ids = ",".join(str(c) for c in cids[:5])
@@ -294,6 +316,13 @@ def check_structure(smiles, level=3):
         for e in ENTRIES:
             if e["name"].split(" (")[0].strip().lower() == "iodine":
                 add(e, "polyiodide of")
+    # 1c. elemental phosphorus as an allotrope molecule (P4 is white/yellow phosphorus, item 27): only P atoms, no H
+    atoms = list(mol.GetAtoms())
+    if len(atoms) > 1 and all(a.GetSymbol() == "P" and a.GetTotalNumHs() == 0 and a.GetFormalCharge() == 0 for a in atoms):
+        want = "white phosphorus" if len(atoms) == 4 else "red phosphorus"
+        for e in ENTRIES:
+            if e["name"].lower() == want:
+                add(e, "allotrope of")
     # 2. components: salt (component + counter-ion) or mixture (several real components)
     frags = _frags(mol)
     if len(frags) > 1:
@@ -341,9 +370,11 @@ def check_structure(smiles, level=3):
                 if rel == "halide of" and "halides" in fam: add(e, rel)
     return matches
 
+CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for white and red phosphorus
+
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of"}.get(r, "a " + r)
 
 def classify(text, cache=None, level=3):
     """Full decision for a requested chemical string."""
@@ -371,6 +402,8 @@ def classify(text, cache=None, level=3):
         m = check_structure(c.get("smiles"), level)
         if m is None:
             tiers.append("unknown"); continue
+        if r.get("via") == "known-source":
+            m = [{**x, "relation": "mixture containing"} for x in m]
         c["matches"] = m
         allm += m
         tiers.append(max([x["tier"] for x in m], key=lambda t: TIER_RANK[t]) if m else "green")
@@ -388,7 +421,10 @@ def classify(text, cache=None, level=3):
         return f"{top.get('title')} is" if same else f"{top.get('title')} is {_rel(m['relation'])} {m['name']},"
     if tier == "red":
         title_l = str(top.get("title") or "").lower()
-        m = sorted([x for x in res["matches"] if x["tier"] == "red"], key=lambda x: (x["relation"] != "same compound", x["name"].split(" (")[0].lower() not in title_l))[0]
+        ql = q.lower()
+        # name the entry the request itself points at when one structure is two entries ([P] is red and white phosphorus)
+        hint = lambda x: not (CAS_HINT.get(ql.strip()) == x["n"] or x["name"].split()[0].lower() in ql.split() or (x["n"] == 27 and "yellow" in ql))
+        m = sorted([x for x in res["matches"] if x["tier"] == "red"], key=lambda x: (hint(x), x["relation"] != "same compound", x["name"].split(" (")[0].lower() not in title_l))[0]
         if m["list"] == "II-g":
             res["reason"] = f"{subj(m)} a Schedule II immediate precursor ({m.get('cite')}), a controlled substance. The agent cannot order it."
         else:

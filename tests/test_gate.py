@@ -25,6 +25,8 @@ CASES = [
     ("iodine", "II", "red", ("I", 30)),
     ("potassium iodide is not iodine", "[K+].[I-]", "green", None),
     ("potassium triiodide (Lugol's iodine) carries iodine", "[K+].I[I-]I", "red", ("I", 30)),
+    ("white phosphorus as P4 (other name in 1310.02(a)(27): yellow phosphorus)", "P12P3P1P23", "red", ("I", 27)),
+    ("calcium hypophosphite (named in 1310.02(a)(28))", "[O-]P=O.[O-]P=O.[Ca+2]", "red", ("I", 28)),
     ("sodium chloride is not hydrochloric acid", "[Na+].[Cl-]", "green", None),
     ("acetone, List II", "CC(C)=O", "amber", ("II", 2)),
     ("benzoic acid, unlisted", "OC(=O)c1ccccc1", "green", None),

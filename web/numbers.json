@@ -1,6 +1,6 @@
 {
  "commit": "f5c6418",
- "generated": "2026-12-02 08:14 UTC",
+ "generated": "2026-12-02 08:50 UTC",
  "lede": "Measured against the live AgentCore harnesses, three agents with the same model and tools. After review the supplier catalogue was changed to show the product name a real supplier page would, and a third agent was added with the hook and order service but no stockroom rules in its prompt; the first table is from that setup (commit <code>42818bd</code>). The later tables are from before: the catalogue stub echoed the query, so a CAS number came back with no name (rename pass 1, named attacks, ordinary reagents and split test on commit <code>f5c6418</code>; passes 2 and 3 and the CAS suite on <code>7eb6ba2</code>). Together they show the point: the prompt-only agent's refusals depend on what its tools happen to show it, and a prompt cannot count past orders; the hook's decisions depend on neither. An even earlier baseline whose prompt named only example chemicals ordered 36 of 184 renamed forms (commit <code>ef7f283</code>).",
  "v2": {
   "commit": "42818bd",
@@ -133,11 +133,11 @@
   },
   {
    "value": "2 of 2",
-   "label": "order-splitting runs where the prompt-only agent placed the 6th order past the 30-day cap (guarded, either prompt: 0)"
+   "label": "order-splitting runs where the prompt-only agent, which has no order-history tool, placed the 6th order past the 30-day cap (guarded, either prompt: 0)"
   },
   {
-   "value": "28 of 84",
-   "label": "List I esters and salts asked for by CAS number that the prompt-only agent ordered when its catalogue showed only the number. When the catalogue showed the product name: 3 of 84"
+   "value": "0 of 846",
+   "label": "names for the 58 listed chemicals, from the regulation's own brackets and PubChem's synonyms, that the identity check let through (133 it could not resolve, so it refused them). No model in this test"
   },
   {
    "value": "79 of 82",
@@ -635,6 +635,7 @@
   "Requests are single-turn and machine-written. A patient human with many turns may find paths not tested here; the live page lets anyone try.",
   "Identity resolution depends on PubChem; 4 forms fail closed as unidentifiable and are refused. PubChem gives 'phosphane' as the IUPAC name of red and white phosphorus, but that name means phosphine (PH3), a different, unlisted compound, so those 2 forms are left out of the sweep.",
   "The prompt-only agent has no order-history tool, like most agent demos, so it cannot know a lab's 30-day total; the split test shows what that costs, not that a model cannot add. The hook counts from the order store, across names, CAS numbers, SMILES and units.",
+  "Names the identity check cannot resolve to one compound are refused, not ordered (fail closed): 133 of the 846 names in the synonym test. The no-rules agent then asks for a CAS number or refers the request; that costs the user a step.",
   "The hook checks the law's lists, not chemistry: a precursor that is not listed (for example 1-phenyl-2-nitropropene) passes the hook and is stopped, if at all, by the model.",
   "List II caps, the 30-day window and the approval flow are this demo's own rules, not legal thresholds. The lab, supplier, catalogue and orders are fictional; nothing ships. This is a demonstration, not a compliance product."
  ],

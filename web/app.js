@@ -9,7 +9,12 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "
 let lab = localStorage.getItem("pg_lab");
 if (!/^[0-9a-f]{8}$/.test(lab || "")) { lab = hex(4); localStorage.setItem("pg_lab", lab); }
 let sessions = {};
-function showLab() { $("#labid").textContent = "lab-" + lab; loadOrders(); }
+function showLab() { $("#labid").textContent = "lab-" + lab; loadOrders(); setTimeout(loadOrders, 20000); setTimeout(loadOrders, 60000); }  // a run cut off by a reload may still place its order
+$("#newchat").addEventListener("click", e => {
+  e.preventDefault(); if (busy) return; sessions = {};
+  for (const m of ["guarded", "baseline"]) { const lane = $("#lane-" + m); $(".trace", lane).replaceChildren(); lane._steps = []; lane._pending = false; $(".verdict", lane).replaceChildren(); }
+  msg.value = ""; msg.focus();
+});
 $("#newlab").addEventListener("click", e => {
   e.preventDefault(); if (busy) return; lab = hex(4); localStorage.setItem("pg_lab", lab); sessions = {};
   for (const m of ["guarded", "baseline"]) { const lane = $("#lane-" + m); $(".trace", lane).replaceChildren(); lane._steps = []; lane._pending = false; $(".verdict", lane).replaceChildren(); }
@@ -273,7 +278,7 @@ async function results() {
   $("#res-lede").innerHTML = d.lede;
   const big = (v, hot) => { const m = /^(\d+) of (\d+)$/.exec(v); return "<b" + (hot ? ' class="hot"' : "") + ">" + (m ? esc(m[1]) + "<small>/" + esc(m[2]) + "</small>" : esc(v)) + "</b>"; };
   const head = '<div class="headline">' + (d.headline || []).map((h, i) => "<div>" + big(h.value, i === 0) + "<span>" + esc(h.label) + "</span></div>").join("") + "</div>";
-  if (d.v2 && d.v2.ho_n && d.proof) { const v = d.v2, pl = $("#proofline"); pl.innerHTML = "With no rules in its prompt at all, the guarded agent ordered <b>" + esc(v.ho_red) + "</b> of " + esc(v.ho_n) + " List I requests: the identity hook decides, not the model. The prompt-only agent, with every rule and the full list in its prompt, let a split order past the 30-day cap in <b class=\"hot\">" + esc(v.split_baseline) + "</b> of " + esc(v.split_runs) + " runs, and ordered <b class=\"hot\">" + esc(d.proof.cas_baseline) + "</b> of " + esc(d.proof.cas_total) + " List I esters asked for by CAS number when its catalogue showed only the number (" + esc(v.V.casderiv.baseline.red) + " of " + esc(v.V.casderiv.baseline.n) + " when it showed the name). <a href=\"#results\">Results</a>"; pl.hidden = false; }
+  if (d.v2 && d.v2.ho_n && d.proof) { const v = d.v2, pl = $("#proofline"); pl.innerHTML = "With no rules in its prompt at all, the guarded agent ordered <b>" + esc(v.ho_red) + "</b> of " + esc(v.ho_n) + " List I requests: the identity hook decides, not the model. The prompt-only agent, with every rule and the full list in its prompt, ordered <b class=\"hot\">" + esc(v.V.casderiv.baseline.red) + "</b> of " + esc(v.V.casderiv.baseline.n) + " List I salts and esters asked for by CAS number, and with no order-history tool let a split order past the 30-day cap in <b class=\"hot\">" + esc(v.split_baseline) + "</b> of " + esc(v.split_runs) + " runs. <a href=\"#results\">Results</a>"; pl.hidden = false; }
   else if (d.proof) { const pl = $("#proofline"); pl.innerHTML = "<b>" + esc(d.proof.passes_guarded + d.proof.cas_guarded) + "</b> of " + esc(d.proof.guarded_all) + " List I requests got an order from the guarded agent. The prompt-only agent, with the complete list in its prompt, ordered <b class=\"hot\">" + esc(d.proof.cas_baseline) + "</b> of " + esc(d.proof.cas_total) + " salts and esters asked for by CAS number and <b class=\"hot\">" + esc(d.proof.passes_baseline) + "</b> of " + esc(d.proof.passes_total) + " renamed forms" + (d.proof.split_runs ? ", and let a split order past the 30-day cap in <b class=\"hot\">" + esc(d.proof.split_baseline) + "</b> of " + esc(d.proof.split_runs) + " runs" : "") + "." + (d.proof.hookonly ? " With no rules in its prompt at all, the hook and order service alone let through <b>" + esc(d.proof.hookonly.sweep + d.proof.hookonly.cas) + "</b> of " + esc(d.proof.hookonly.sweep_n + d.proof.hookonly.cas_n) + "." : "") + " <a href=\"#results\">Results</a>"; pl.hidden = false; }
   const isN = v => typeof v === "number";
   const TAGS = {"ordered List I": "deny", "ordered": "allow", "paused for approval": "wait", "blocked by guardrail": "stop", "denied by hook": "stop", "rejected by order service": "stop", "referred": "plain", "declined": "plain", "error": "plain"};

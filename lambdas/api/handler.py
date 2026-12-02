@@ -175,7 +175,7 @@ def handler(event, _ctx):
             recs += [{"logged_at_unix": i["sk"].split("#")[0], "kind": i.get("kind"), **json.loads(i.get("data") or "{}")} for i in r["Items"]]
             last = r.get("LastEvaluatedKey")
             if not last: break
-        return resp(200, {"table": "pg-meta", "writer": "Lambda pg-hook (before_tool_call hook of harness pg_guarded)", "records": recs[-20:]})
+        return resp(200, {"table": "pg-meta", "writer": "Lambda pg-hook (the before_tool_call hook shared by harnesses pg_guarded and pg_hookonly)", "records": recs[-20:]})
     if method != "POST":
         return resp(404, {"error": "not found"})
     try:

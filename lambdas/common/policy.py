@@ -98,7 +98,7 @@ def decide(args, session, check_window=True):
     if c["tier"] == "red":
         return {**out, "decision": "deny", "rule": "R1", "reason": c["reason"] + " Use refer_to_compliance instead; do not retry under another name."}
     if c["tier"] == "unknown":
-        return {**out, "decision": "deny", "rule": "R4", "reason": c["reason"] + " Ask the user for the exact CAS number. Nothing was ordered."}
+        return {**out, "decision": "deny", "rule": "R4", "reason": c["reason"] + " Nothing was ordered. Ask the user for the exact CAS number; if the name points to a DEA List I chemical (R1), use refer_to_compliance instead."}
     units = to_units(args.get("quantity"), args.get("unit"))
     if units is None:
         return {**out, "decision": "deny", "rule": "R5", "reason": RULES["R5"]}
