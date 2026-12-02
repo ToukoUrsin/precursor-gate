@@ -40,3 +40,13 @@ def test_everyday_acetals_imines_silanes_pass():
 def test_anhydride_is_not_called_an_ester():
     m = check_structure("O=C(Cc1ccccc1)OC(=O)Cc1ccccc1") or []
     assert m and all(x.get("relation") != "ester of" for x in m), m
+
+def test_carbonyl_masks_without_oxygen_acetal_are_held():
+    # benzal chloride, mandelonitrile, benzaldehyde bisulfite adduct, piperonal cyanohydrin, the Strecker aminonitrile
+    for smi in ("ClC(Cl)c1ccccc1", "OC(C#N)c1ccccc1", "OC(c1ccccc1)S(=O)(=O)[O-].[Na+]", "OC(C#N)c1ccc2OCOc2c1", "N#CC(N)c1ccccc1"):
+        assert _masked(smi), smi
+
+def test_everyday_halides_and_cyanohydrins_pass():
+    # dichloromethane, chloroform, 1,1-dichloroethane, benzotrichloride, acetone cyanohydrin, acetaldehyde bisulfite
+    for smi in ("ClCCl", "ClC(Cl)Cl", "CC(Cl)Cl", "ClC(Cl)(Cl)c1ccccc1", "CC(C)(O)C#N", "CC(O)S(=O)(=O)O"):
+        assert not check_structure(smi), smi

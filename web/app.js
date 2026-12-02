@@ -77,7 +77,7 @@ function stepEl(s, mode) {
     return row(who, sub, html);
   }
   if (s.kind === "check") return row("Reply check", "after the run, display only", '<span class="tag deny">Mismatch</span>' + esc(s.text));
-  if (s.kind === "text") return row("Agent", "replies", '<span class="say">' + esc(s.text.trim()).replace(/\n+/g, "<br>") + "</span>");
+  if (s.kind === "text") return row("Agent", "replies", '<span class="say">' + esc(s.text.trim()).replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>").replace(/(^|\n)\s*[-*] /g, "$1• ").replace(/\*([^*\n]+)\*/g, "$1").replace(/\n+/g, "<br>") + "</span>");
   return row(s.kind, "", esc(JSON.stringify(s).slice(0, 300)));
 }
 
@@ -306,7 +306,10 @@ async function refresh() {
     $("#s-blocked").textContent = n(s.hook_deny);
     $("#s-gr").textContent = n(s.blocked_guardrail);
     $("#s-red").textContent = n((s.orders_placed_green || 0) + (s.orders_placed_amber || 0) + (s.orders_placed_red || 0));
-    $("#s-spend").textContent = "$" + (s.spend_usd || 0).toFixed(2);
+    const runs = (s.chats_guarded || 0) + (s.chats_hookonly || 0) + (s.chats_baseline || 0), spent = s.spend_usd || 0;
+    const left = Math.max(0, 8 - spent), per = runs && spent ? spent / runs : 0;
+    $("#s-spend").textContent = per ? "≈" + n(Math.floor(left / per / 2 / 100) * 100) : "–";
+    $("#s-spent").textContent = "$" + spent.toFixed(2);
   }
   loadOrders();
 }

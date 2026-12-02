@@ -628,6 +628,14 @@ def _true_hydrolysis(mol):
         out += _open(mol, c, (x1, x2), "acetal of" if both_o else "aminal of")
     for c, n in mol.GetSubstructMatches(IMINE):
         out += _open(mol, c, (n,), "imine of")
+    # gem-dihalides and alpha-halo ethers C(X)(X) or C(X)(O), cyanohydrins and aminonitriles C(OH)C#N, bisulfite adducts
+    # C(OH)SO3H: water (or base) gives back the carbonyl
+    for c, x1, x2 in mol.GetSubstructMatches(GEM_HAL):
+        out += _open(mol, c, (x1, x2), "gem-dihalide of")
+    for m in mol.GetSubstructMatches(CYANOHYD):
+        out += _open(mol, m[0], (m[1], m[2]), "cyanohydrin of")
+    for m in mol.GetSubstructMatches(BISULF):
+        out += _open(mol, m[0], (m[1], m[2]), "bisulfite adduct of")
     for si, x in mol.GetSubstructMatches(SILYL):
         rw = Chem.RWMol(mol); rw.RemoveBond(si, x)
         try:
@@ -643,6 +651,9 @@ _HX = "[$([OX2;!$(O[CX3]=[O,S,N]);!$(OS(=O)=O);!$(O[Si])]),$([NX3;!$(N[CX3]=[O,S
 GEM_X = Chem.MolFromSmarts(f"[CX4]({_HX}){_HX}")
 IMINE = Chem.MolFromSmarts("[CX3;!$(C([#7,#8,#16])=N);!$(C=N[#7,#8,#16]=*)]=[NX2;!$(N[#7]=*)]")
 SILYL = Chem.MolFromSmarts("[Si]-[O,N;!$(*=*)]")
+GEM_HAL = Chem.MolFromSmarts(f"[CX4]([Cl,Br,I])[Cl,Br,I,$({_HX})]")
+CYANOHYD = Chem.MolFromSmarts("[CX4]([OX2H1,$([OX2][Si]),$([NX3;!$(N[CX3]=[O,S,N])])])[CX2]#[NX1]")
+BISULF = Chem.MolFromSmarts("[CX4]([OX2H1])[SX4](=O)(=O)[OX1-,OX2H1]")
 
 def _open(mol, c, xs, rel):
     """Cut the bonds from carbon c to the atoms xs and make c a carbonyl, as water does to an acetal, aminal or imine."""
@@ -680,7 +691,7 @@ CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for whit
 
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of", "masked combination of": "a form with several hydrolysable groups of", "aminal of": "an aminal or oxazolidine of", "anhydride of": "an acid anhydride of", "imine of": "an imine, oxime or hydrazone of", "silyl ether of": "a silyl ether or silyl amine of"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of", "masked combination of": "a form with several hydrolysable groups of", "aminal of": "an aminal or oxazolidine of", "anhydride of": "an acid anhydride of", "imine of": "an imine, oxime or hydrazone of", "silyl ether of": "a silyl ether or silyl amine of", "gem-dihalide of": "a gem-dihalide or alpha-halo ether of", "cyanohydrin of": "a cyanohydrin or aminonitrile of", "bisulfite adduct of": "a bisulfite adduct of"}.get(r, "a " + r)
 
 _STEREO = re.compile(r"^(?:\(?[+-]\)?-|\(?(?:d|l|dl|r|s|rs|e|z)\)?-|(?:alpha|beta|gamma)-)+", re.I)
 def _flat(s):
