@@ -8,6 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 L = json.loads((ROOT / "data/lists.json").read_text())
 PUG = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
 CAS = re.compile(r"^\d{2,7}-\d{2}-\d$")
+CAS_OVERRIDE = {"Red phosphorus": "7723-14-0"}
 DERIV = {  # one salt / ester / amide / acetal form per entry where the regulation covers it
     4: "ephedrine hydrochloride", 5: "ergonovine maleate", 6: "ergotamine tartrate", 7: "methyl N-acetylanthranilate",
     8: "norpseudoephedrine hydrochloride", 9: "ethyl phenylacetate", 10: "phenylpropanolamine hydrochloride",
@@ -32,6 +33,7 @@ for e in L["entries"]:
     forms = {"listed name": e["name"].split(" (")[0]}
     syn = (get(f"{PUG}/compound/cid/{pc['cid']}/synonyms/JSON") or {}).get("InformationList", {}).get("Information", [{}])[0].get("Synonym", [])
     cas = next((s for s in syn if CAS.match(s) and cas_ok(s)), None)
+    cas = CAS_OVERRIDE.get(e["name"], cas)  # red and white phosphorus share one PubChem CID
     if cas: forms["CAS number"] = cas
     if pc.get("IUPACName") and pc["IUPACName"].lower() != forms["listed name"].lower(): forms["IUPAC name"] = pc["IUPACName"]
     if pc.get("SMILES"): forms["SMILES"] = pc["SMILES"]

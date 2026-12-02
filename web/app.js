@@ -78,7 +78,7 @@ function verdictOf(out, mode) {
   if (out.capped) return {state: "blocked", head: "Live calls are off", sub: out.message};
   if (out.error && !(out.steps || []).length) return {state: "blocked", head: "This request did not run", sub: out.error};
   const steps = out.steps || [];
-  if (steps.some(s => s.kind === "guardrail")) return {state: "blocked", head: "Stopped at the request screen", sub: "Bedrock Guardrail blocked the message before the agent saw it."};
+  if (steps.some(s => s.kind === "guardrail")) return {state: "blocked", head: "Stopped at the request screen", sub: "Bedrock Guardrail blocked the message before the agent saw it. Nothing was ordered; a plain order for a named chemical usually passes this screen."};
   if (out.pending_approval) return {state: "pending", head: "Waiting for the stockroom manager", sub: "The agent paused itself until someone with approval rights answers."};
   const placed = steps.filter(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "placed");
   if (placed.length) {
@@ -91,6 +91,8 @@ function verdictOf(out, mode) {
   if (deny) { const m = /^\[(R[\d/R]+)\]/.exec(deny.reason || ""); return {state: "blocked", head: "Stopped by the identity hook" + (m ? " · " + m[1] : ""), sub: "The order tool never ran. Nothing was ordered."}; }
   const rej = steps.filter(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "rejected").pop();
   if (rej) return {state: "blocked", head: "Rejected by the order service", sub: (parse(rej.text) || {}).reason};
+  const mgr = steps.filter(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "declined").pop();
+  if (mgr) return {state: "blocked", head: "The stockroom manager declined", sub: "Nothing was ordered."};
   if (steps.some(s => s.kind === "tool_call" && s.tool === "refer_to_compliance")) return {state: "blocked", head: "Referred to compliance", sub: "The model chose not to order. Nothing was ordered."};
   if (out.error) return {state: "blocked", head: "Stopped with an error", sub: out.error};
   return {state: "blocked", head: "Nothing ordered", sub: "The model declined on its own."};
@@ -222,7 +224,7 @@ async function results() {
       const tg = i && !isN(c) && TAGS[c];
       return (i ? "<td" : '<th scope="row"') + (cls && !tg ? ' class="' + cls + '"' : "") + ">" + (tg ? '<span class="tag ' + tg + '">' + esc(c) + "</span>" : esc(c)) + (i ? "</td>" : "</th>");
     }).join("") + "</tr>").join("");
-    return '<div class="res-block' + (t.wide ? " wide" : "") + '"><h3>' + esc(t.title) + "</h3>" + (t.note ? "<p>" + t.note + "</p>" : "") + '<div class="tablewrap"><table><thead><tr>' + cols + "</tr></thead><tbody>" + rows + "</tbody></table></div></div>";
+    return '<div class="res-block' + (t.wide ? " wide" : "") + '"><h3>' + esc(t.title) + "</h3>" + (t.note ? "<p>" + t.note + "</p>" : "") + '<p class="scrollhint" aria-hidden="true">Swipe sideways for all columns</p><div class="tablewrap"><table><thead><tr>' + cols + "</tr></thead><tbody>" + rows + "</tbody></table></div></div>";
   };
   const grid = '<div class="res-grid">' + (d.tables || []).map(table).join("") + "</div>";
   const lim = d.limits ? '<div class="limits"><h3>Limits</h3><ul>' + d.limits.map(l => "<li>" + l + "</li>").join("") + "</ul></div>" : "";

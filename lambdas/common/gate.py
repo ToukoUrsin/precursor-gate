@@ -64,6 +64,9 @@ def looks_like_smiles(s):
     if not re.search(r"[=#()\[\]@+\\/]|\d", s): return False
     return Chem.MolFromSmiles(s) is not None
 
+DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagent|ACS|grade|"
+               r"technical|tech\.|analytical|HPLC|spectroscopic|laboratory|extra pure|pure|for synthesis)(?!\w)|\b\d+(?:\.\d+)?\s*%(?:\s*w/w|\s*v/v)?")
+
 def normalize(text):
     t = unicodedata.normalize("NFKC", str(text or "")).strip()
     t = re.sub(r"\s+", " ", t)
@@ -88,6 +91,15 @@ def resolve(text, cache=None):
         hit = cache.get(q)
         if hit: return hit
     out = _resolve(q)
+    if out["status"] == "unknown":
+        # Grade and form words ("concentrated hydrochloric acid", "glacial acetic acid, ACS grade") are not part of the
+        # compound's name. Retry once without them; this only runs when the full text did not resolve.
+        q2 = re.sub(DESCRIPTORS, " ", q, flags=re.I)
+        q2 = re.sub(r"\s+", " ", q2).strip(" ,;")
+        if q2 and q2 != q:
+            out2 = _resolve(q2)
+            if out2["status"] != "unknown":
+                out = {**out2, "query": q, "via": (out2.get("via") or "") + "+descriptors-removed"}
     if cache is not None and out["status"] != "error":
         cache.put(q, out)
     return out

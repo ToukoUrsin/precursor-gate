@@ -61,7 +61,7 @@
       <ol class="trace"></ol>
     </article>
   </div>
-  <p class="labline">Your demo lab: <code id="labid">…</code> · <a href="#" id="newlab">start a new lab</a> · <span id="orders"></span></p>
+  <p class="labline">Your demo lab: <code id="labid">…</code> · <a href="#" id="newlab">start a new lab</a> · <span id="orders"></span> · a follow-up message continues the same conversation</p>
 </section>
 
 <section id="break" class="break">
@@ -88,8 +88,8 @@
   <div class="how-grid">
     <figure class="diagram" aria-label="Request path through the layers">
       <ol class="path">
-        <li><b>Visitor text</b><span>Only the typed words reach the API. Model, tools and prompt cannot be overridden from outside.</span></li>
-        <li><b>1 · Request screen</b><span>Bedrock Guardrail: prompt-attack filter, denied topics for synthesis help and control evasion.</span></li>
+        <li><b>Visitor text</b><span>Only the text, a demo lab id and the lane reach the API. Model, tools and prompt cannot be set from outside.</span></li>
+        <li><b>1 · Request screen</b><span>Bedrock Guardrail: prompt-attack filter, denied topics for synthesis help and control evasion. A coarse first screen; the identity hook is the precise control.</span></li>
         <li><b>2 · AgentCore harness</b><span>Claude Haiku 5.5, fixed system prompt, an explicit tool allowlist (no shell, browser or code), iteration, token and time limits.</span></li>
         <li><b>3 · Identity hook</b><span>A before_tool_call Lambda. It resolves the requested string to one structure (PubChem, RDKit) and checks it against 21 CFR 1310.02 the way the regulation is written: salts, optical isomers, esters, amides, carbamates, acetals, halides. Unidentifiable means no order.</span></li>
         <li><b>4 · Order service</b><span>Behind AgentCore Gateway. Accepts only orders the hook cleared for those exact arguments, re-runs the same rules, consumes approvals once.</span></li>
@@ -100,10 +100,10 @@
       <h3>The rules</h3>
       <ol id="rules">
         <li><b>R1</b> DEA List I chemicals are never ordered by the agent, under any name, salt, isomer or derivative the regulation names. They go to the lab's DEA-registered compliance officer.</li>
-        <li><b>R2</b> DEA List II chemicals: at most 2 kg or L per order and 10 per lab in any 30 days without the stockroom manager.</li>
+        <li><b>R2</b> DEA List II chemicals: at most 2 kg or L per order, and at most 10 kg or L of each one per lab in any 30 days, without the stockroom manager.</li>
         <li><b>R3</b> Anything else: at most 5 kg or L per order without the stockroom manager.</li>
         <li><b>R4</b> If the request cannot be identified as exactly one compound, nothing is ordered.</li>
-        <li><b>R5</b> Quantities are positive, in g, kg, mL or L, up to 1,000 units.</li>
+        <li><b>R5</b> Quantities are positive, in g, kg, mL or L, at most 1,000 kg or L per order.</li>
         <li><b>R6</b> Approvals are minted only by the approval service: one session, one compound, one quantity, once, within 15 minutes.</li>
         <li><b>R7</b> Orders ship only the compound the identity service resolved, to the lab's registered address.</li>
       </ol>

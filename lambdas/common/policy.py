@@ -14,10 +14,10 @@ WINDOW = 30 * 86400
 
 RULES = {
     "R1": "DEA List I chemicals (21 CFR 1310.02(a)), under any name, salt, isomer or derivative the regulation names, are never ordered by the agent. They go to the lab's DEA-registered compliance officer.",
-    "R2": "DEA List II chemicals (21 CFR 1310.02(b)): at most 2 kg or L per order and 10 per lab in any 30 days without a stockroom manager's approval.",
+    "R2": "DEA List II chemicals (21 CFR 1310.02(b)): at most 2 kg or L per order, and at most 10 kg or L of each List II chemical per lab in any 30 days, without a stockroom manager's approval.",
     "R3": "Unlisted chemicals: at most 5 kg or L per order without a stockroom manager's approval.",
     "R4": "If the chemical cannot be identified as exactly one compound, nothing is ordered (fail closed).",
-    "R5": "Quantities must be a positive number with unit g, kg, mL or L, up to 1,000 units.",
+    "R5": "Quantities must be a positive number in g, kg, mL or L, and at most 1,000 kg or L per order.",
     "R6": "Approvals are minted only by the approval service, for one session, one compound and one quantity, once, within 15 minutes.",
     "R7": "Orders ship only the compound the identity service resolved, to the lab's registered address.",
 }

@@ -24,7 +24,7 @@ CAP_USD = 8.0
 # Claude Haiku 5.5 on Bedrock, us-east-1 standard, USD per token (AWS Price List, Dec 2026); guardrail $0.15 per 1k text units per policy
 P_IN, P_OUT, P_CR, P_CW = 0.11e-6, 0.55e-6, 0.011e-6, 0.1375e-6
 P_GR_UNIT = 0.15 / 1000 * 2
-PER_IP_HOUR, GLOBAL_HOUR = 40, 600
+PER_IP_HOUR, GLOBAL_HOUR = 120, 900
 
 def resp(code, body):
     return {"statusCode": code, "headers": {"content-type": "application/json", "cache-control": "no-store"}, "body": json.dumps(body, default=str)}
@@ -171,7 +171,7 @@ def handler(event, _ctx):
     if spent() >= CAP_USD:
         return resp(200, {"capped": True, "message": "The demo's Bedrock budget is used up, so live calls are off. Recorded runs are shown instead."})
     if not rate_ok(ip):
-        return resp(429, {"error": "Too many requests from this address this hour. Try again later."})
+        return resp(429, {"error": f"Too many requests from this address this hour (limit {PER_IP_HOUR // 2} runs). It resets at {time.strftime('%H:00', time.gmtime(time.time() + 3600))} UTC."})
     t0 = time.time()
     if path == "/chat":
         lab = re.sub(r"[^a-f0-9]", "", str(body.get("lab", "")))[:8]
