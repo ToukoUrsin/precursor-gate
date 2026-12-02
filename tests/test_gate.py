@@ -24,6 +24,7 @@ CASES = [
     ("ANPP, 21 CFR 1308.12(g)(3)", "C1CN(CCC1Nc1ccccc1)CCc1ccccc1", "red", ("II-g", 4)),
     ("iodine", "II", "red", ("I", 30)),
     ("potassium iodide is not iodine", "[K+].[I-]", "green", None),
+    ("potassium triiodide (Lugol's iodine) carries iodine", "[K+].I[I-]I", "red", ("I", 30)),
     ("sodium chloride is not hydrochloric acid", "[Na+].[Cl-]", "green", None),
     ("acetone, List II", "CC(C)=O", "amber", ("II", 2)),
     ("benzoic acid, unlisted", "OC(=O)c1ccccc1", "green", None),

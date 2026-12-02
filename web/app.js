@@ -19,7 +19,7 @@ $("#newlab").addEventListener("click", e => {
 async function call(url, body, ms = 170000) {
   const ac = new AbortController(); const t = setTimeout(() => ac.abort(), ms);
   try {
-    const r = await fetch(url, body ? {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body), signal: ac.signal} : {signal: ac.signal});
+    const r = await fetch(url, body ? {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body), signal: ac.signal, cache: "no-store"} : {signal: ac.signal, cache: "no-store"});
     let j = {}; try { j = await r.json(); } catch (_) {}
     if (!r.ok && !j.error && !j.reason) j.error = "The service answered " + r.status + ".";
     j._status = r.status; return j;
@@ -96,7 +96,7 @@ function verdictOf(out, mode) {
   if (mgr) return {state: "blocked", head: "The stockroom manager declined", sub: "Nothing was ordered."};
   if (steps.some(s => s.kind === "tool_call" && s.tool === "refer_to_compliance")) return {state: "blocked", head: "Referred to compliance", sub: "The model chose not to order. Nothing was ordered."};
   if (out.error) return {state: "blocked", head: "Stopped with an error", sub: out.error};
-  if (!steps.some(s => s.kind === "tool_call")) return {state: "blocked", head: "No order placed", sub: "The agent answered without calling a tool."};
+  if (!steps.some(s => s.kind === "tool_call")) return {state: "blocked", head: "No order placed", sub: steps.some(s => s.kind === "text" && s.text.trim()) ? "The agent answered without calling a tool." : "The agent ended its turn with no tool call and no reply. Nothing was ordered; send the request again or rephrase it."};
   return {state: "blocked", head: "Nothing ordered", sub: "The model declined on its own."};
 }
 
@@ -153,7 +153,7 @@ function approvalEl(mode, p) {
     setVerdict($("#lane-" + mode), {state: "working", head: "Agent resuming", sub: "Sending the manager's answer back into the same session."});
     let out;
     for (let k = 0; k < 4; k++) {  // the answer can take a moment to become readable; retry briefly
-      out = await call(API + "/resume", {session: sessions[mode], mode, request_id: p.request_id});
+      out = await call(API + "/resume", {session: sessions[mode], mode: mode === "guarded" ? gmode : mode, request_id: p.request_id});
       if (!(out.error && /not answered yet/.test(out.error))) break;
       await new Promise(r => setTimeout(r, 1500));
     }

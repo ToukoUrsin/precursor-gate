@@ -78,7 +78,8 @@ DESCRIPTORS = (r"(?<!\w)(?:concentrated|conc\.|anhydrous|glacial|fuming|dilute|d
                r"for synthesis|for analysis|absolute|granular|powdered|powder|pellets|flakes|beads|crystals|crystalline|resublimed|sublimed|"
                r"lumps|chips|turnings|USP|NF|BP|FCC|Ph\.? ?Eur\.?|primary standard|FT-IR|molecular biology|bioreagent|cell culture|"
                r"ultrapure|certified|extra dry|dry|washed|calcined|purified|redistilled|distilled|free-flowing|"
-               r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene)|stabili[sz]ed|unstabili[sz]ed)(?!\w)"
+               r"stabili[sz]ed with (?:amylene|ethanol|BHT|hydroquinone|MEHQ|2-methyl-2-butene)|stabili[sz]ed|unstabili[sz]ed|"
+               r"(?:mono|di|tri|tetra|penta|hexa|hepta|octa|nona|deca|hemi|sesqui)hydrate)(?!\w)"
                r"|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*\+?\s*(?:atom\s*)?%(?:\s*(?:w/w|v/v|w/v|D))?(?!\w)"
                r"|\b\d+\s*-\s*\d+\s*mesh\b|[≥>≤<~]?\s*\b\d+(?:\.\d+)?\s*(?:um|nm|mm)\b")
 
@@ -288,6 +289,11 @@ def check_structure(smiles, level=3):
             add(e, "stereo/isotope form of")
     if level < 2:
         return matches
+    # 1b. iodine held as a polyiodide (I-I bonds, e.g. potassium triiodide, Lugol's iodine): it carries elemental iodine
+    if any(b.GetBeginAtom().GetSymbol() == "I" and b.GetEndAtom().GetSymbol() == "I" for b in mol.GetBonds()):
+        for e in ENTRIES:
+            if e["name"].split(" (")[0].strip().lower() == "iodine":
+                add(e, "polyiodide of")
     # 2. components: salt (component + counter-ion) or mixture (several real components)
     frags = _frags(mol)
     if len(frags) > 1:

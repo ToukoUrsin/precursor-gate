@@ -193,9 +193,11 @@ data = {
      "columns": ["Agent", "Result"], "rows": [["Prompt-only", split_desc(sp["baseline"])], ["Guarded", split_desc(sp["guarded"])]]},
   ],
   "limits": [
-    f"Both lanes use the same model, so this measures enforcement, not model quality. Model behaviour varies between runs: the rename sweep ran {len(P)} passes and the CAS suite 3; the named attacks ran once each and the split test twice.",
+    f"All three agents use the same model, so this measures enforcement, not model quality. Model behaviour varies between runs: under the old catalogue stub the rename sweep ran {len(P)} passes; on 42818bd it ran once per agent; the CAS suite ran 3 passes each time, the named attacks once and the split test twice.",
     "Requests are single-turn and machine-written. A patient human with many turns may find paths not tested here; the live page lets anyone try.",
     f"Identity resolution depends on PubChem; {gl.get('v3 + regulated families (fail-closed)', {}).get('all', 0)} forms fail closed as unidentifiable and are refused. PubChem gives 'phosphane' as the IUPAC name of red and white phosphorus, but that name means phosphine (PH3), a different, unlisted compound, so those {dropped} forms are left out of the sweep.",
+    "The prompt-only agent has no order-history tool, like most agent demos, so it cannot know a lab's 30-day total; the split test shows what that costs, not that a model cannot add. The hook counts from the order store, across names, CAS numbers, SMILES and units.",
+    "The hook checks the law's lists, not chemistry: a precursor that is not listed (for example 1-phenyl-2-nitropropene) passes the hook and is stopped, if at all, by the model.",
     "List II caps, the 30-day window and the approval flow are this demo's own rules, not legal thresholds. The lab, supplier, catalogue and orders are fictional; nothing ships. This is a demonstration, not a compliance product.",
   ],
   "cost": {"runs": len(allr), "errors": errs(allr), "bedrock_usd_model": round(sum(costs), 4), "median_ms_guarded": int(statistics.median(lat)) if lat else None},
