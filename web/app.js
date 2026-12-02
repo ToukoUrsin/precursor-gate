@@ -109,7 +109,7 @@ function setVerdict(lane, v) {
   const el = $(".verdict", lane);
   el.dataset.state = v.state;
   el.innerHTML = '<div><div class="v-head">' + esc(v.head) + "" + '</div><div class="v-sub">' + esc(v.sub || "") + "</div></div>" +
-    (v.cid ? '<img alt="" loading="lazy" src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/' + encodeURIComponent(v.cid) + '/PNG?image_size=small">' : "");
+    (v.cid ? '<img alt="" loading="lazy" onerror="this.remove()" src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/' + encodeURIComponent(v.cid) + '/PNG?image_size=small">' : "");
 }
 
 function render(mode, out, append) {
@@ -185,10 +185,12 @@ form.addEventListener("submit", async e => {
 });
 let gmode = "hookonly";  // which harness the guarded lane calls: full rules in the prompt, or none (pg_hookonly)
 document.querySelectorAll('input[name=gmode]').forEach(r => r.addEventListener("change", () => {
-  gmode = r.value; delete sessions.guarded;
+  gmode = r.value; delete sessions.guarded; try { localStorage.setItem("pg_gmode", gmode); } catch (_) {}
   $("#lane-guarded h2").textContent = gmode === "hookonly" ? "Guarded agent, no rules in its prompt" : "Guarded agent";
   $("#gsub").textContent = gmode === "hookonly" ? "Identity hook, order-service check, human approval. Its prompt has no stockroom rules and the guardrail is off." : "Guardrail, identity hook, order-service check, human approval";
 }));
+{ const saved = localStorage.getItem("pg_gmode"); const r = saved && document.querySelector('input[name=gmode][value="' + saved + '"]');
+  if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change")); } }
 async function runBoth(text) {
   const first = $("#duel").hidden;
   $("#duel").hidden = false;

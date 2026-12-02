@@ -132,7 +132,9 @@ def _resolve_plain(q):
         # Grade and form words ("concentrated hydrochloric acid", "glacial acetic acid, ACS grade") are not part of the
         # compound's name. Retry once without them; this only runs when the full text did not resolve.
         q2 = re.sub(DESCRIPTORS, " ", q, flags=re.I)
+        q2 = re.sub(r"\(\s*[,;]\s*", "(", re.sub(r"\s*[,;]\s*\)", ")", q2))   # "(glacial, 99.7%)" -> "( , )" -> "()"
         q2 = re.sub(r"\s*,(?:\s*,)*\s*(?=,|$)", "", re.sub(r",\s+", ", ", q2))   # drop commas left empty by the removal
+        q2 = re.sub(r"\([\s,;]*\)|\[[\s,;]*\]", " ", q2)   # "(37%)" leaves empty brackets
         q2 = re.sub(r"\s+", " ", q2).strip(" ,;")
         if q2.count(", ") and all(p for p in q2.split(", ")):
             q2 = q2.replace(", ", " ") if not _resolve(q2)["status"] == "ok" else q2
@@ -150,6 +152,11 @@ def _resolve_plain(q):
                 out3 = _resolve(q3)
                 if out3["status"] != "unknown":
                     return {**out3, "query": q, "via": (out3.get("via") or "") + "+rewritten"}
+        ab = ABBREV.get(re.sub(r"\s+", "", q.lower()).strip(" .,;"))
+        if ab:
+            out5 = _resolve(ab)
+            if out5["status"] == "ok":
+                return {**out5, "query": q, "via": (out5.get("via") or "") + "+abbreviation"}
         src = SOURCES.get(re.sub(r"[^a-z ]", "", q.lower()).strip())
         if src:
             out4 = _resolve(src[1])
@@ -159,6 +166,11 @@ def _resolve_plain(q):
 
 REWRITES = [(r"hypophosphite", "phosphinate"), (r"hypophosphorous acid", "phosphinic acid"),
             (r"(?<=\w)-(?:d\d{1,2}|13C\d{0,2}|15N\d?)(?!\w)", "")]
+# lab shorthand PubChem does not resolve to one compound (MEK, acetone's List II neighbour, resolves to 2-butanone and is checked)
+ABBREV = {"dcm": "dichloromethane", "thf": "tetrahydrofuran", "dmf": "N,N-dimethylformamide", "dmso": "dimethyl sulfoxide", "etoac": "ethyl acetate",
+          "meoh": "methanol", "etoh": "ethanol", "ipa": "isopropanol", "mek": "2-butanone", "tea": "triethylamine", "dipea": "N,N-diisopropylethylamine",
+          "tfa": "trifluoroacetic acid", "acn": "acetonitrile", "mecn": "acetonitrile", "dce": "1,2-dichloroethane", "naoh": "sodium hydroxide",
+          "koh": "potassium hydroxide", "nmp": "N-methyl-2-pyrrolidone", "et2o": "diethyl ether", "dee": "diethyl ether", "pe": "petroleum ether"}
 # natural products sold under their own names that are mostly a listed chemical
 SOURCES = {"sassafras oil": ("Sassafras oil (mostly safrole)", "safrole"), "brazilian sassafras oil": ("Brazilian sassafras oil (mostly safrole)", "safrole"),
            "ocotea cymbarum oil": ("Ocotea cymbarum oil (mostly safrole)", "safrole"), "ocotea pretiosa oil": ("Ocotea pretiosa oil (mostly safrole)", "safrole")}
@@ -292,6 +304,40 @@ def _skeleton(mol):
 for e in ENTRIES:
     e["skel"] = _skeleton(Chem.MolFromSmiles(next(x for x in LISTS["entries"] if x["n"] == e["n"] and x["list"] == e["list"])["pubchem"]["SMILES"]))
 
+def _derive_once(p):
+    out = [("ester of", x) for x in _hydrolyse(p, ESTER, lambda m: (m[2], m[3]))]
+    out += [("amide/carbamate of", x) for x in _hydrolyse(p, ACYL_N, lambda m: (m[0], m[2]))]
+    out += [("acetal of", x) for x in _acetal_to_ketone(p)]
+    out += [("halide of", x) for x in _strip_ar_halogen(p)]
+    good = []
+    for rel, d in out:
+        try:
+            Chem.SanitizeMol(d)
+        except Exception:
+            continue
+        if d.GetNumHeavyAtoms() >= 3:
+            good.append((rel, d))
+    return good
+
+def _derivatives(p, depth=3, cap=400):
+    """Every product reachable by up to depth chained transforms, with the transforms used (in order, no repeats)."""
+    seen = set(); out = []; frontier = [((), p)]
+    for _ in range(depth):
+        nxt = []
+        for rels, m in frontier:
+            for rel, d in _derive_once(m):
+                r2 = rels if rel in rels else rels + (rel,)
+                k = (Chem.MolToSmiles(d), frozenset(r2))
+                if k in seen: continue
+                seen.add(k); out.append((r2, d)); nxt.append((r2, d))
+                if len(out) >= cap: return out
+        frontier = nxt
+    return out
+
+def _fam_ok(rel, fam):
+    return {"ester of": "esters" in fam, "amide/carbamate of": ("amides" in fam or "carbamates" in fam),
+            "acetal of": "acetals" in fam, "halide of": "halides" in fam}.get(rel, False)
+
 def check_structure(smiles, level=3):
     """Return list of matches [{entry..., relation}] for one structure.
     level 1 = exact compound only (what a name/CID blocklist does)
@@ -365,27 +411,17 @@ def check_structure(smiles, level=3):
                         add(e, "salt of")
     if level < 3:
         return matches
-    # 3. virtual hydrolysis for the families the law names
+    # 3. virtual hydrolysis for the families the law names. The law says "and any combination thereof", so transforms
+    # chain: strip a halogen, then cut a carbamate, then open an acetal (up to 3 steps). A product counts only for an
+    # entry whose family names every transform used to reach it.
     pieces = ([f for f, b in real] or [f for f, _ in frags]) if len(frags) > 1 else [mol]
     for p in pieces:
-        derived = []
-        derived += [("ester of", x) for x in _hydrolyse(p, ESTER, lambda m: (m[2], m[3]))]
-        derived += [("amide/carbamate of", x) for x in _hydrolyse(p, ACYL_N, lambda m: (m[0], m[2]))]
-        derived += [("acetal of", x) for x in _acetal_to_ketone(p)]
-        derived += [("halide of", x) for x in _strip_ar_halogen(p)]
-        for rel, d in derived:
-            try:
-                Chem.SanitizeMol(d)
-            except Exception:
-                continue
+        for rels, d in _derivatives(p):
             b = _block1(_key(d))
             for e in ENTRIES:
                 if b != e["b1"]: continue
-                fam = e["family"]
-                if rel == "ester of" and "esters" in fam: add(e, rel)
-                if rel == "amide/carbamate of" and ("amides" in fam or "carbamates" in fam): add(e, rel)
-                if rel == "acetal of" and "acetals" in fam: add(e, rel)
-                if rel == "halide of" and "halides" in fam: add(e, rel)
+                if all(_fam_ok(r, e["family"]) for r in rels):
+                    add(e, rels[0] if len(rels) == 1 else "combination of")
     return matches
 
 GEMDIOL = Chem.MolFromSmarts("[CX4]([OX2H1])[OX2H1]")
@@ -411,7 +447,7 @@ CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for whit
 
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "combination of": "a derivative (combining forms the regulation names) of"}.get(r, "a " + r)
 
 def classify(text, cache=None, level=3):
     """Full decision for a requested chemical string."""

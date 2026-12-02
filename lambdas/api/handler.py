@@ -105,7 +105,9 @@ def run(mode, session, messages):
                 h = ev["hookEvent"]
                 steps.append({"kind": "hook", "name": h.get("name"), "event": h.get("type"), "decision": h.get("decision"), "reason": h.get("reason")})
     except Exception as e:
-        err = str(e)[:300]
+        s = str(e)
+        err = ("The agent did not finish within the page's wait (about 60 s), so the page stopped listening. If it placed an order, it is on the orders board; check there before asking again."
+               if "timed out" in s.lower() or "timeout" in s.lower() else "The agent call failed: " + s[:200])
     cost = usage["in"] * P_IN + usage["out"] * P_OUT + usage["cr"] * P_CR + usage["cw"] * P_CW
     counter("spend_usd", cost)
     # a denied tool call is reported as a hook event before (or instead of) its result; mark results of denied calls
