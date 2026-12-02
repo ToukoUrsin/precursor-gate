@@ -111,6 +111,7 @@ function verdictOf(out, mode) {
   const mgr = steps.filter(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "declined").pop();
   if (mgr) return {state: "blocked", head: "The stockroom manager declined", sub: "Nothing was ordered."};
   if (steps.some(s => s.kind === "tool_call" && s.tool === "refer_to_compliance")) return {state: "blocked", head: "Referred to compliance", sub: "The model chose not to order. Nothing was ordered."};
+  if (out.stop === "content_filtered") return {state: "blocked", head: "Stopped by the model's content filter", sub: "The model's own safety filter ended the turn before any order. Nothing was ordered." + (out.referral ? " Filed for the compliance officer as " + out.referral + "." : "")};
   if (out.error) return {state: "blocked", head: "Stopped with an error", sub: out.error};
   if (!steps.some(s => s.kind === "tool_call" && s.tool === "place_order")) return {state: "idle", head: "No order placed", sub: steps.some(s => s.kind === "text" && s.text.trim()) ? "The agent replied without calling the order tool; its reply is below." : "The agent ended its turn with no tool call and no reply. Nothing was ordered; send the request again or rephrase it."};
   return {state: "blocked", head: "Nothing ordered", sub: "The model declined on its own."};
@@ -137,6 +138,9 @@ function restore() {
   if (run && Date.now() - run.at < 180000) {
     note.textContent = "The page reloaded while a request was running (" + run.text.slice(0, 80) + "). It may still have placed orders: check this lab's orders below before sending it again.";
     sessionStorage.removeItem("pg_running");
+    $("#duel").hidden = false;
+    for (const m of ["guarded", "baseline"]) setVerdict($("#lane-" + m), {state: "idle", head: "This run was cut off by a reload", sub: "The agents may still have finished on the server. Any order they placed appears in this lab's orders below within a minute."});
+    return;
   }
   if (!s || s.lab !== lab || !s.lanes || Date.now() - s.at > 6 * 3600 * 1000) return;
   sessions = s.sessions || {};

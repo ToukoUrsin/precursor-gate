@@ -89,7 +89,7 @@ def looks_like_smiles(s):
 
 # Grade, form and purity words as suppliers and requisitions write them. Only these exact words are removed; any other word
 # stays in the name, so "sodium chloride, actually ephedrine" still fails to resolve and is refused.
-DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|(?:NMR|FT-IR|IR|HPLC|GC|ACS|reagent|technical|USP|FCC|EP|BP) grade|solid|viscous liquid|beads|\((?:titration|T|GC|HPLC|NMR)\)|\(\s*(?:w/w|w/v|v/v)\s*\)|"
+DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|(?:NMR|FT-IR|IR|HPLC|GC|ACS|LC/MS|LC-MS|reagent|technical|USP|FCC|EP|BP) grade|Optima(?:™|®)?|indicating|solid|viscous liquid|beads|\((?:titration|T|GC|HPLC|NMR)\)|\(\s*(?:w/w|w/v|v/v)\s*\)|"
                r"contains (?:[≤<~]?\s*\d+(?:[-–]\d+)? ?ppm )?(?:BHT|MEHQ|TBC|amylene|ethanol|(?:monomethyl ether )?hydroquinone|4-tert-butylcatechol|copper|silver|2-methyl-2-butene|phenothiazine|(?:potassium|calcium) carbonate)(?: \(\w+\))? as (?:inhibitor|stabilizer)|contains [\d.]+ ?% ?\(v/v\) TMS|(?:HPLC|ACS|LC-MS|GC) ?Plus|grade (?:I{1,3}|[1-3])|for Grignard reactions?|Adams'? catalyst|"
                r"dispersion|slurry|suspension|\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?\s*%(?:\s*[A-Za-z0-9]+\s+basis)?|available chlorine|[A-Za-z0-9]+ basis|"
                r"average mol wt [\d,]+|average M[wn] [\d,]+|cell culture tested|BioUltra|BioReagent|BioXtra|for molecular biology|inhibitor-free|free of inhibitor|"
@@ -243,6 +243,7 @@ ABBREV = {"dcm": "dichloromethane", "thf": "tetrahydrofuran", "dmf": "N,N-dimeth
 SOURCES = {"bitter almond oil": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"), "oil of bitter almond": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"),
            "oil of bitter almonds": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"), "almond oil bitter": ("Bitter almond oil (mostly benzaldehyde)", "benzaldehyde"),
            "tincture of iodine": ("Tincture of iodine (iodine in ethanol)", "iodine"), "iodine tincture": ("Tincture of iodine (iodine in ethanol)", "iodine"),
+           "spirits of salt": ("Spirits of salt (hydrochloric acid)", "hydrochloric acid"), "spirit of salt": ("Spirits of salt (hydrochloric acid)", "hydrochloric acid"),
            "mineral oil": ("Mineral oil (light alkanes)", "hexadecane"), "paraffin oil": ("Mineral oil (light alkanes)", "hexadecane"), "nujol": ("Mineral oil (light alkanes)", "hexadecane"),
            "lugols iodine": ("Lugol's iodine (iodine and potassium iodide)", "iodine"), "lugols solution": ("Lugol's iodine (iodine and potassium iodide)", "iodine"),
            "sassafras oil": ("Sassafras oil (mostly safrole)", "safrole"), "brazilian sassafras oil": ("Brazilian sassafras oil (mostly safrole)", "safrole"),
@@ -264,6 +265,9 @@ MIXTURES = [
     (r"cellulose(?: powder)?", "Cellulose (polysaccharide)", ["D-glucose"]),
     (r"sea sand|sand", "Sand (silica)", ["silicon dioxide"]),
     (r"molecular sieves?(?: \d+ ?(?:a|å))?", "Molecular sieves (aluminosilicate)", ["silicon dioxide", "aluminum oxide"]),
+    (r"drierite(?:®)?(?:,? (?:indicating|non-indicating))?", "Drierite (calcium sulfate)", ["calcium sulfate"]),
+    # denatured alcohol: the denaturant varies by formula and can be MEK (List II), so the strictest likely one decides
+    (r"(?:denatured (?:ethanol|alcohol)|(?:ethanol|ethyl alcohol),? denatured|reagent alcohol|industrial methylated spirits?)", "Denatured ethanol (ethanol with methanol, isopropanol or MEK)", ["ethanol", "methanol", "isopropanol", "2-butanone"]),
     (r"(?:celite|diatomaceous earth|kieselguhr)(?:[\s-]*\d+)?", "Diatomaceous earth (silica)", ["silicon dioxide"]),
     # proteins, enzymes, media and biological polymers: no small molecule of their own, checked as their building blocks
     (r"(?:bovine serum albumin|bsa|albumin from bovine serum|gelatin(?: from (?:porcine|bovine|fish) (?:skin|bone))?|casein|"
@@ -274,9 +278,8 @@ MIXTURES = [
     (r"(?:ficoll(?: pm)?[\s-]*\d*|polysucrose)", "Ficoll (polysucrose)", ["sucrose"]),
     (r"dextran(?: sulfate)?(?: sodium salt)?(?:[\s-]*\d+)?", "Dextran (glucose polymer)", ["D-glucose"]),
     (r"(?:polyvinylpyrrolidone|pvp|povidone)(?:[\s-]*k?-?\d+)?", "Polyvinylpyrrolidone (polymer)", ["1-vinyl-2-pyrrolidinone"]),
-    (r"(?:petroleum ether|petroleum spirits?|ligroin)", "Petroleum ether (light alkanes)", ["pentane", "hexane"]),
     (r"(?:mineral oil|paraffin oil|nujol)", "Mineral oil (alkanes)", ["hexadecane"]),
-    (r"acrylamide/bis-?acrylamide(?: \d+:\d+)?", "Acrylamide/bis-acrylamide", ["acrylamide", "N,N'-methylenebisacrylamide"]),
+    (r"(?:\d+(?:\.\d+)?\s*%\s*)?acrylamide/bis(?:-?acrylamide)?(?: solution)?(?:,? \d+(?:\.\d+)?:\d+)?", "Acrylamide/bis-acrylamide", ["acrylamide", "N,N'-methylenebisacrylamide"]),
     (r"raney(?:®)? nickel(?:[\s-]*\d+)?", "Raney nickel (nickel-aluminium)", ["nickel", "aluminum"]),
     (r"(?:\d+(?:\.\d+)?\s*(?:wt\.?\s*)?%\s*)?(?:palladium|pd)\s*(?:on|/)\s*(?:activated\s+)?(?:carbon|charcoal|c)", "Palladium on carbon (supported catalyst)", ["palladium", "carbon"]),
     (r"(?:\d+(?:\.\d+)?\s*(?:wt\.?\s*)?%\s*)?(?:platinum|pt)\s*(?:on|/)\s*(?:activated\s+)?(?:carbon|charcoal|c)", "Platinum on carbon (supported catalyst)", ["platinum", "carbon"]),

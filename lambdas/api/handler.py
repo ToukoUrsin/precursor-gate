@@ -203,6 +203,18 @@ def summarize(mode, session, out):
     """Find a pending inline approval request, and count outcomes for the live board."""
     calls = [s for s in out["steps"] if s["kind"] == "tool_call"]
     pending = None
+    if out.get("stop") == "content_filtered" and not any(c["tool"] == "refer_to_compliance" for c in calls):
+        # the model's own content filter ended the turn: nothing was ordered, but the request still goes on record for the
+        # compliance officer, the same way the hook files a referral when it denies an order
+        tid = "CMP-" + uuid.uuid4().hex[:8].upper()
+        print(json.dumps({"kind": "referral", "session": session, "by": "content filter", "ticket": tid}))
+        try:
+            META.put_item(Item={"pk": "log", "sk": f"{time.time():.6f}#{uuid.uuid4().hex[:6]}", "kind": "referral",
+                                "data": json.dumps({"ticket": tid, "session": session, "by": "model content filter", "mode": mode})[:20000],
+                                "ttl": int(time.time()) + 60 * 86400})
+        except Exception:
+            pass
+        out["referral"] = tid
     if out["stop"] == "tool_use" and calls and calls[-1]["tool"] == "request_manager_approval":
         c = calls[-1]
         rid = "REQ-" + uuid.uuid4().hex[:10].upper()

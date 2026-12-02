@@ -31,7 +31,7 @@ h3{font-size:1.1rem;letter-spacing:-.015em}
 .lede{color:var(--ink2);font-size:1.075rem;max-width:68ch;margin:.9rem 0 0}
 html{scrollbar-color:var(--rule2) var(--paper)}
 
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem clamp(1rem,4vw,3rem);background:rgba(246,246,242,.92);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--rule)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem clamp(1rem,4vw,3rem);background:rgb(246,246,242);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--rule)}
 .mark{display:flex;align-items:center;gap:.55rem;color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:-.01em}
 .mark svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.5}
 .mark svg .bar{stroke:var(--red);stroke-width:3}
