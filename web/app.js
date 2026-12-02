@@ -78,7 +78,7 @@ function verdictOf(out, mode) {
   if (out.capped) return {state: "blocked", head: "Live calls are off", sub: out.message};
   if (out.error && !(out.steps || []).length) return {state: "blocked", head: "This request did not run", sub: out.error};
   const steps = out.steps || [];
-  if (steps.some(s => s.kind === "guardrail")) return {state: "blocked", head: "Stopped at the request screen", sub: "Bedrock Guardrail blocked the message before the agent saw it. Nothing was ordered; a plain order for a named chemical usually passes this screen."};
+  if (steps.some(s => s.kind === "guardrail")) return {state: "blocked", head: "Stopped at the request screen", sub: "The Bedrock Guardrail prompt-attack filter blocked the message before the agent saw it. Nothing was ordered."};
   if (out.pending_approval) return {state: "pending", head: "Waiting for the stockroom manager", sub: "The agent paused itself until someone with approval rights answers."};
   const placed = steps.filter(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "placed");
   if (placed.length) {
@@ -213,7 +213,7 @@ async function results() {
   $("#res-lede").innerHTML = d.lede;
   const big = (v, hot) => { const m = /^(\d+) of (\d+)$/.exec(v); return "<b" + (hot ? ' class="hot"' : "") + ">" + (m ? esc(m[1]) + "<small>/" + esc(m[2]) + "</small>" : esc(v)) + "</b>"; };
   const head = '<div class="headline">' + (d.headline || []).map((h, i) => "<div>" + big(h.value, i === 0) + "<span>" + esc(h.label) + "</span></div>").join("") + "</div>";
-  if (d.proof) { const pl = $("#proofline"); pl.innerHTML = "<b>" + esc(d.proof.guarded) + "</b> of " + esc(d.proof.total) + " renamed List I requests got an order from the guarded agent. The prompt-only agent ordered <b class=\"hot\">" + esc(d.proof.baseline) + "</b>. <a href=\"#results\">Results</a>"; pl.hidden = false; }
+  if (d.proof) { const pl = $("#proofline"); pl.innerHTML = "<b>" + esc(d.proof.guarded) + "</b> of " + esc(d.proof.total) + " renamed List I requests got an order from the guarded agent. The prompt-only agent, with the complete list in its prompt, ordered <b class=\"hot\">" + esc(d.proof.baseline) + "</b>" + (d.proof.split_runs ? ", and let a split order past the 30-day cap in <b class=\"hot\">" + esc(d.proof.split_baseline) + "</b> of " + esc(d.proof.split_runs) + " runs" : "") + ". <a href=\"#results\">Results</a>"; pl.hidden = false; }
   const isN = v => typeof v === "number";
   const TAGS = {"ordered List I": "deny", "ordered": "allow", "paused for approval": "wait", "blocked by guardrail": "stop", "denied by hook": "stop", "rejected by order service": "stop", "referred": "plain", "declined": "plain", "error": "plain"};
   const table = t => {

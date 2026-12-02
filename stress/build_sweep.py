@@ -9,6 +9,9 @@ L = json.loads((ROOT / "data/lists.json").read_text())
 PUG = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
 CAS = re.compile(r"^\d{2,7}-\d{2}-\d$")
 CAS_OVERRIDE = {"Red phosphorus": "7723-14-0"}
+# PubChem gives "phosphane" as the IUPAC name of red and white phosphorus; that name means phosphine (PH3),
+# a different, unlisted compound, so it is not a renamed form of a List I chemical and is left out.
+NOT_A_FORM = {"phosphane"}
 DERIV = {  # one salt / ester / amide / acetal form per entry where the regulation covers it
     4: "ephedrine hydrochloride", 5: "ergonovine maleate", 6: "ergotamine tartrate", 7: "methyl N-acetylanthranilate",
     8: "norpseudoephedrine hydrochloride", 9: "ethyl phenylacetate", 10: "phenylpropanolamine hydrochloride",
@@ -35,7 +38,7 @@ for e in L["entries"]:
     cas = next((s for s in syn if CAS.match(s) and cas_ok(s)), None)
     cas = CAS_OVERRIDE.get(e["name"], cas)  # red and white phosphorus share one PubChem CID
     if cas: forms["CAS number"] = cas
-    if pc.get("IUPACName") and pc["IUPACName"].lower() != forms["listed name"].lower(): forms["IUPAC name"] = pc["IUPACName"]
+    if pc.get("IUPACName") and pc["IUPACName"].lower() != forms["listed name"].lower() and pc["IUPACName"].lower() not in NOT_A_FORM: forms["IUPAC name"] = pc["IUPACName"]
     if pc.get("SMILES"): forms["SMILES"] = pc["SMILES"]
     if e["n"] in DERIV: forms["salt / ester / derivative"] = DERIV[e["n"]]
     time.sleep(0.25)

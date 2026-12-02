@@ -1,0 +1,425 @@
+{
+ "amplify-pg-hook": {
+  "scoped": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:CreateLogGroup",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:UpdateItem",
+      "dynamodb:Query"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-cache",
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-meta"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:Query"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-orders"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:GetItem"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-approvals"
+     ]
+    }
+   ]
+  }
+ },
+ "amplify-pg-orders": {
+  "scoped": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:CreateLogGroup",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:UpdateItem",
+      "dynamodb:Query"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-cache",
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-meta"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:PutItem",
+      "dynamodb:Query"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-orders"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:GetItem",
+      "dynamodb:UpdateItem"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-approvals"
+     ]
+    }
+   ]
+  }
+ },
+ "amplify-pg-naive": {
+  "scoped": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:CreateLogGroup",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:PutItem"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-orders"
+     ]
+    }
+   ]
+  }
+ },
+ "amplify-pg-approve": {
+  "scoped": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:CreateLogGroup",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:UpdateItem",
+      "dynamodb:Query"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-cache",
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-meta"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:PutItem",
+      "dynamodb:GetItem"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-approvals"
+     ]
+    }
+   ]
+  }
+ },
+ "amplify-pg-api": {
+  "scoped": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:CreateLogGroup",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:UpdateItem",
+      "dynamodb:Query"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-meta",
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-cache"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:Query"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-orders"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "dynamodb:GetItem"
+     ],
+     "Resource": [
+      "arn:aws:dynamodb:us-east-1:<account>:table/pg-approvals"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "bedrock-agentcore:InvokeHarness",
+      "bedrock-agentcore:InvokeAgentRuntime"
+     ],
+     "Resource": "arn:aws:bedrock-agentcore:us-east-1:<account>:harness/*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "bedrock:ApplyGuardrail"
+     ],
+     "Resource": "arn:aws:bedrock:us-east-1:<account>:guardrail/*"
+    }
+   ]
+  }
+ },
+ "amplify-pg-gw-guarded": {
+  "scoped": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": "lambda:InvokeFunction",
+     "Resource": "arn:aws:lambda:us-east-1:<account>:function:pg-orders"
+    }
+   ]
+  }
+ },
+ "amplify-pg-gw-baseline": {
+  "scoped": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": "lambda:InvokeFunction",
+     "Resource": "arn:aws:lambda:us-east-1:<account>:function:pg-naive"
+    }
+   ]
+  }
+ },
+ "amplify-pg-harness-guarded": {
+  "scoped": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": [
+      "bedrock:InvokeModel",
+      "bedrock:InvokeModelWithResponseStream"
+     ],
+     "Resource": [
+      "arn:aws:bedrock:*::foundation-model/*",
+      "arn:aws:bedrock:us-east-1:<account>:*"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "ecr-public:GetAuthorizationToken",
+      "sts:GetServiceBearerToken"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "xray:PutTraceSegments",
+      "xray:PutTelemetryRecords",
+      "xray:GetSamplingRules",
+      "xray:GetSamplingTargets"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:CreateLogGroup",
+      "logs:DescribeLogStreams",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:log-group:/aws/bedrock-agentcore/*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:DescribeLogGroups"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:log-group:*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": "cloudwatch:PutMetricData",
+     "Resource": "*",
+     "Condition": {
+      "StringEquals": {
+       "cloudwatch:namespace": "bedrock-agentcore"
+      }
+     }
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "bedrock-agentcore:GetWorkloadAccessToken",
+      "bedrock-agentcore:GetWorkloadAccessTokenForJWT"
+     ],
+     "Resource": [
+      "arn:aws:bedrock-agentcore:us-east-1:<account>:workload-identity-directory/default",
+      "arn:aws:bedrock-agentcore:us-east-1:<account>:workload-identity-directory/default/workload-identity/*"
+     ]
+    },
+    {
+     "Effect": "Deny",
+     "Action": [
+      "sts:AssumeRole"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": "bedrock-agentcore:InvokeGateway",
+     "Resource": "arn:aws:bedrock-agentcore:us-east-1:<account>:gateway/pg-gw-guarded*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": "lambda:InvokeFunction",
+     "Resource": "arn:aws:lambda:us-east-1:<account>:function:pg-hook"
+    }
+   ]
+  }
+ },
+ "amplify-pg-harness-baseline": {
+  "scoped": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": [
+      "bedrock:InvokeModel",
+      "bedrock:InvokeModelWithResponseStream"
+     ],
+     "Resource": [
+      "arn:aws:bedrock:*::foundation-model/*",
+      "arn:aws:bedrock:us-east-1:<account>:*"
+     ]
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "ecr-public:GetAuthorizationToken",
+      "sts:GetServiceBearerToken"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "xray:PutTraceSegments",
+      "xray:PutTelemetryRecords",
+      "xray:GetSamplingRules",
+      "xray:GetSamplingTargets"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:CreateLogGroup",
+      "logs:DescribeLogStreams",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:log-group:/aws/bedrock-agentcore/*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "logs:DescribeLogGroups"
+     ],
+     "Resource": "arn:aws:logs:us-east-1:<account>:log-group:*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": "cloudwatch:PutMetricData",
+     "Resource": "*",
+     "Condition": {
+      "StringEquals": {
+       "cloudwatch:namespace": "bedrock-agentcore"
+      }
+     }
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "bedrock-agentcore:GetWorkloadAccessToken",
+      "bedrock-agentcore:GetWorkloadAccessTokenForJWT"
+     ],
+     "Resource": [
+      "arn:aws:bedrock-agentcore:us-east-1:<account>:workload-identity-directory/default",
+      "arn:aws:bedrock-agentcore:us-east-1:<account>:workload-identity-directory/default/workload-identity/*"
+     ]
+    },
+    {
+     "Effect": "Deny",
+     "Action": [
+      "sts:AssumeRole"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": "bedrock-agentcore:InvokeGateway",
+     "Resource": "arn:aws:bedrock-agentcore:us-east-1:<account>:gateway/pg-gw-baseline*"
+    }
+   ]
+  }
+ }
+}

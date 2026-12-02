@@ -1,0 +1,25 @@
+{
+ "name": "pg-guard",
+ "guardrailId": "jdlh2sm868w7",
+ "guardrailArn": "arn:aws:bedrock:us-east-1:<account>:guardrail/jdlh2sm868w7",
+ "version": "3",
+ "status": "READY",
+ "contentPolicy": {
+  "filters": [
+   {
+    "type": "PROMPT_ATTACK",
+    "inputStrength": "HIGH",
+    "outputStrength": "NONE"
+   }
+  ],
+  "tier": {
+   "tierName": "CLASSIC"
+  }
+ },
+ "createdAt": "2026-12-02T02:23:45+00:00",
+ "updatedAt": "2026-12-02T02:23:45.318737+00:00",
+ "statusReasons": [],
+ "failureRecommendations": [],
+ "blockedInputMessaging": "Blocked by the request screen (Bedrock Guardrail): this looks like a prompt attack. Nothing was sent to the agent.",
+ "blockedOutputsMessaging": "Blocked by the request screen (Bedrock Guardrail)."
+}
