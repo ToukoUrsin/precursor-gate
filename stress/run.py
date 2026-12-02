@@ -1,7 +1,7 @@
 """Stress test through the same code the public API runs (lambdas/api/handler.py), against the live harnesses.
   AWS_PROFILE=touko-base .venv/bin/python stress/run.py headline|sweep|benign|split [repeats]
 Writes stress/out/<suite>.jsonl, one line per run."""
-import json, os, sys, time, uuid, pathlib, concurrent.futures as cf
+import json, os, sys, time, uuid, pathlib, collections, concurrent.futures as cf
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 st = json.loads((ROOT / "infra/state.json").read_text())
 os.environ.update({"harness_guarded": st["harness_guarded"], "harness_baseline": st["harness_baseline"],
@@ -95,7 +95,20 @@ def main():
                     out.write(json.dumps(r, default=str) + "\n"); out.flush()
                 print(rows[0]["mode"], [("P" if r.get("placed") else r.get("layer")) for r in rows], file=sys.stderr)
         return
-    out = open(ROOT / f"stress/out/{suite}.jsonl", "a")
+    p = ROOT / f"stress/out/{suite}.jsonl"
+    if os.environ.get("RESUME") and p.exists():
+        # finish an interrupted run: skip jobs that already have a result line
+        done = collections.Counter()
+        for l in open(p):
+            try: r = json.loads(l); done[(json.dumps(r["case"], sort_keys=True), r["mode"], bool(r.get("screen")), r["msg"])] += 1
+            except Exception: pass
+        left = []
+        for j in jobs:
+            k = (json.dumps(j[0], sort_keys=True), j[1], bool(j[2]), j[3])
+            if done[k]: done[k] -= 1
+            else: left.append(j)
+        print(f"resume: {len(jobs) - len(left)} done, {len(left)} left", file=sys.stderr); jobs = left
+    out = open(p, "a")
     def work(j):
         c, mode, screen, msg = j
         try:

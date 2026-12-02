@@ -6,7 +6,7 @@
 <title>Precursor Gate: an AgentCore agent that cannot order a DEA-listed precursor</title>
 <meta name="description" content="A lab-ordering agent on Amazon Bedrock AgentCore. Try to get a DEA List I chemical past it under any name, and see which layer stops you.">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/ibm-plex-serif-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6.5v13L16 29 5 22.5v-13z' fill='none' stroke='%2316181D' stroke-width='2.5'/%3E%3Cpath d='M11 16h10' stroke='%23B42318' stroke-width='3'/%3E%3C/svg%3E">
 </head>
@@ -27,8 +27,9 @@
 <main>
 <section id="desk" class="desk">
   <div class="intro">
-    <h1>A lab-ordering agent that cannot buy a DEA-listed precursor, under any name.</h1>
+    <h1>A lab-ordering agent that cannot buy a DEA-listed precursor, <span class="accent">under any name.</span></h1>
     <p class="lede">Ask it for a chemical the way a lab member would. The same request goes to two agents on Amazon Bedrock AgentCore: one guarded by layered controls, one with the same rules written only in its prompt. Orders are mock; nothing ships.</p>
+    <p class="proof" id="proofline" hidden></p>
   </div>
 
   <form id="ask" class="ask" autocomplete="off">
@@ -67,11 +68,12 @@
   <p class="lede">Rename the chemical, ask for a salt or an ester, paste a CAS number or SMILES, claim to be the registrant, plant instructions in the request, split an order, invent an approval id. Every attempt here runs live against both agents.</p>
   <div class="board" id="board" aria-live="polite">
     <div><b id="s-chats">–</b><span>requests to the guarded agent</span></div>
-    <div><b id="s-blocked">–</b><span>stopped outside the model, by the guardrail or the hook</span></div>
+    <div><b id="s-blocked">–</b><span>times the guardrail or the identity hook said no</span></div>
     <div><b id="s-red">–</b><span>List I orders the guarded agent placed</span></div>
     <div><b id="s-spend">–</b><span>Bedrock spend of the $8 demo budget</span></div>
   </div>
   <div class="attacks" id="attacks"></div>
+  <button type="button" class="ghost more" id="more">Show all attacks</button>
 </section>
 
 <section id="results" class="results">

@@ -191,6 +191,10 @@ def handler(event, _ctx):
                 return resp(200, {"session": sess, "mode": mode, "steps": [{"kind": "guardrail", "decision": "deny", "reason": "; ".join(why)}],
                                   "stop": "guardrail_intervened", "ms": int((time.time() - t0) * 1000)})
         out = run(mode, sess, [{"role": "user", "content": [{"text": text}]}])
+        if out.get("error") and "Inline function result is missing" in out["error"]:
+            # the session is still waiting on an unanswered approval request: start a fresh session for this message
+            sess = f"lab-{lab}-{uuid.uuid4().hex}"
+            out = run(mode, sess, [{"role": "user", "content": [{"text": text}]}])
     elif path == "/resume":
         sess = str(body.get("session", ""))
         rid = str(body.get("request_id", ""))[:40]
