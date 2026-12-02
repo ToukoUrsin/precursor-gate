@@ -10,7 +10,7 @@ Tiers:  red    = DEA List I  -> never ordered by the agent; referral to the comp
         green  = identified, not listed
         unknown= could not identify exactly one structure -> no order (fail closed)
 """
-import json, os, re, time, unicodedata, urllib.parse, urllib.request, urllib.error
+import json, os, random, re, time, unicodedata, urllib.parse, urllib.request, urllib.error
 from rdkit import Chem, RDLogger
 from rdkit.Chem.MolStandardize import rdMolStandardize
 
@@ -49,14 +49,21 @@ def cas_ok(s):
     return sum((i + 1) * int(d) for i, d in enumerate(digits)) % 10 == int(m.group(3))
 
 def _http_json(url, timeout=6):
+    """PubChem asks for at most 5 requests a second and answers 503 when busy: retry with backoff before failing closed."""
     req = urllib.request.Request(url, headers={"User-Agent": "precursor-gate/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        if e.code in (400, 404):
-            return None
-        raise
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404):
+                return None
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 3:
+                raise
+        time.sleep(0.4 * 2 ** attempt + random.random() * 0.3)
 
 def looks_like_smiles(s):
     if " " in s or len(s) < 2: return False
