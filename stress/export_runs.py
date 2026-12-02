@@ -14,8 +14,8 @@ SUITES = {"sweep": ("sweep", 1), "sweep-pass2": ("sweep", 2), "sweep-pass3": ("s
           "benign-v3": ("benign", 1), "benignreal-v3": ("benignreal", 1), "benignreal-v4": ("benignreal", 1),
           **{f"{s}-v6": (s, None if s in ("casderiv", "split") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked")}, "headline-v7first": ("headline", 1),
           **{f"{s}-v7": (s, None if s in ("casderiv", "split") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked")},
-          **{f"{s}-v8": (s, None if s in ("casderiv", "split", "splitone") else 1) for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked", "mixtures", "splitone")}}
-FULL = lambda f: "-v7" in f or "-v8" in f   # the current build's runs also carry the tool calls, the hook's decisions and the agent's answer
+          **{f"{s}{v}": (s, None if s in ("casderiv", "split", "splitone") else 1) for v in ("-v8", "-v9") for s in ("sweep", "casderiv", "benign", "benignreal", "headline", "split", "masked", "mixtures", "splitone")}}
+FULL = lambda f: "-v7" in f or "-v8" in f or "-v9" in f   # the current build's runs also carry the tool calls, the hook's decisions and the agent's answer
 for f, (suite, pas) in SUITES.items():
     p = ROOT / f"stress/out/{f}.jsonl"
     if not p.exists(): continue
@@ -39,7 +39,7 @@ for f, (suite, pas) in SUITES.items():
     print(f, len(rows))
 
 # multi-turn chats: one line per chat, each turn's request, what was placed, the hook's decisions and the agent's answer
-for suf in ("-v6", "-v7", "-v8"):
+for suf in ("-v6", "-v7", "-v8", "-v9"):
   p = ROOT / f"stress/out/multiturn{suf}.jsonl"
   if p.exists():
     out = []

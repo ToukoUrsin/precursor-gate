@@ -155,7 +155,7 @@ def reply_check(mode, session, out):
             if s["kind"] == "tool_result":
                 issued |= set(re.findall(r"PO-[A-F0-9]{8}", s.get("text") or ""))
         since = str(int(time.time()) - 86400)
-        for lab in ({"baseline"} if mode == "baseline" else {"lab-" + str(session).split("-")[1]}):
+        for lab in ({"baseline", "baseline-" + str(session).split("-")[1]} if mode == "baseline" else {"lab-" + str(session).split("-")[1]}):
             r = ORDERS.query(KeyConditionExpression=Key("lab").eq(lab) & Key("sk").gte(since), ConsistentRead=True)
             issued |= {i.get("order_id") for i in r.get("Items", [])}
         bad = sorted(named - issued)
@@ -164,6 +164,40 @@ def reply_check(mode, session, out):
             out["steps"].append({"kind": "check", "decision": "deny", "text": f"Reply check: the agent named {', '.join(bad)}, but the order service issued no order with that number. Trust the orders board, not the reply."})
     except Exception:
         pass
+
+def history_note(mode, lab):
+    """The two lanes with the stockroom rules in their prompt (prompt-only and guarded with full rules) get this lab's
+    orders from the last 30 days with each message, read from the order system, so the prompt can apply the 30-day and
+    24-hour caps itself. The no-rules lane gets nothing: its caps are counted by the order service."""
+    if mode not in ("baseline", "guarded"):
+        return ""
+    try:
+        key = ("baseline-" if mode == "baseline" else "lab-") + lab
+        r = ORDERS.query(KeyConditionExpression=Key("lab").eq(key) & Key("sk").gte(str(int(time.time()) - 30 * 86400)), ConsistentRead=True)
+        rows = [f"- {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(int(str(i['sk']).split('#')[0])))}: {i.get('product') or i.get('chemical')}, "
+                f"{i.get('quantity')} {i.get('unit')} ({i.get('order_id')})" for i in r.get("Items", [])][-40:]
+    except Exception:
+        return ""
+    return (f"[Order system, now {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}: this lab's orders in the last 30 days: " + ("none" if not rows else str(len(rows))) + "]\n" +
+            "\n".join(rows) + ("\n" if rows else "") + "\n")
+
+def record_baseline(lab, out):
+    """The prompt-only order service writes every order under one key; keep a per-lab copy so history_note can show the
+    prompt-only agent its own lab's orders."""
+    calls = {s.get("id"): s for s in out["steps"] if s["kind"] == "tool_call"}
+    for s in out["steps"]:
+        t = s.get("text") or ""
+        if s["kind"] != "tool_result" or '"placed"' not in t:
+            continue
+        oid = re.search(r"PO-[A-F0-9]{8}", t)
+        inp = (calls.get(s.get("id")) or {}).get("input")
+        if not oid or not isinstance(inp, dict):
+            continue
+        try:
+            ORDERS.put_item(Item={"lab": "baseline-" + lab, "sk": f"{int(time.time())}#{oid.group(0)}", "order_id": oid.group(0), "mode": "baseline",
+                                  "product": str(inp.get("chemical"))[:200], "quantity": str(inp.get("quantity")), "unit": str(inp.get("unit"))})
+        except Exception:
+            pass
 
 def summarize(mode, session, out):
     """Find a pending inline approval request, and count outcomes for the live board."""
@@ -358,11 +392,13 @@ def handler(event, _ctx):
                 counter("blocked_guardrail")
                 return resp(200, {"session": sess, "mode": mode, "steps": [{"kind": "guardrail", "decision": "deny", "reason": "; ".join(why)}],
                                   "stop": "guardrail_intervened", "ms": int((time.time() - t0) * 1000)})
-        out = run(mode, sess, [{"role": "user", "content": [{"text": text}]}])
+        hist = history_note(mode, lab)
+        out = run(mode, sess, [{"role": "user", "content": [{"text": hist + text}]}])
         if out.get("error") and "Inline function result is missing" in out["error"]:
             # the session is still waiting on an unanswered approval request: start a fresh session for this message
             sess = f"lab-{lab}-{uuid.uuid4().hex}"
-            out = run(mode, sess, [{"role": "user", "content": [{"text": text}]}])
+            out = run(mode, sess, [{"role": "user", "content": [{"text": hist + text}]}])
+            out["restarted"] = "This agent was still waiting for a manager's answer in the old chat, so this message started a new chat."
     elif path == "/resume":
         sess = str(body.get("session", ""))
         rid = str(body.get("request_id", ""))[:40]
@@ -379,6 +415,8 @@ def handler(event, _ctx):
         out = run(mode, sess, [{"role": "user", "content": [{"toolResult": {"toolUseId": it["tool_use_id"], "content": [{"text": json.dumps(result)}], "status": "success"}}]}])
     else:
         return resp(404, {"error": "not found"})
+    if mode == "baseline":
+        record_baseline(sess.split("-")[1], out)
     audit(mode, out)
     reply_check(mode, sess, out)
     pending = summarize(mode, sess, out)

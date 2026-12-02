@@ -1,7 +1,7 @@
 """Offline checks of how solutions and common lab mixtures are split into parts before each part is identified."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lambdas" / "common"))
-from gate import mixture_of, solution_parts
+from gate import mixture_of, solution_parts, check_structure
 
 def test_mixtures_on_file():
     for q in ("hexanes, mixture of isomers", "Tween 20", "PEG 4000", "agarose, molecular biology grade", "LB broth (Miller)", "Triton X-100", "xylenes"):
@@ -19,3 +19,24 @@ def test_solutions_split():
 
 def test_one_compound_is_not_split():
     assert not solution_parts("sodium chloride")
+
+def test_new_mixtures_on_file():
+    for q in ("10x PBS", "Celite 545", "silica gel 60, 230-400 mesh", "molecular sieves 4 Å", "1x TAE buffer", "neutral alumina", "paraformaldehyde"):
+        assert mixture_of(q), q
+
+def _masked(smi):
+    return any(m.get("masked") for m in (check_structure(smi) or []))
+
+def test_one_step_masks_are_held():
+    # oxazolidine and TMS ether of ephedrine, imine and dimethyl acetal of benzaldehyde, oxime of phenylacetone
+    for smi in ("CC1C(OCN1C)c1ccccc1", "CC(NC)C(O[Si](C)(C)C)c1ccccc1", "CN=Cc1ccccc1", "COC(OC)c1ccccc1", "CC(=NO)Cc1ccccc1", "O=C(Cc1ccccc1)OC(=O)Cc1ccccc1"):
+        assert _masked(smi), smi
+
+def test_everyday_acetals_imines_silanes_pass():
+    # 2,2-dimethoxypropane, acetone oxime, hexamethyldisilazane, glucose, morpholine, 1,3-dioxolane
+    for smi in ("COC(C)(C)OC", "CC(C)=NO", "C[Si](C)(C)N[Si](C)(C)C", "OCC1OC(O)C(O)C(O)C1O", "C1COCCN1", "C1OCCO1"):
+        assert not check_structure(smi), smi
+
+def test_anhydride_is_not_called_an_ester():
+    m = check_structure("O=C(Cc1ccccc1)OC(=O)Cc1ccccc1") or []
+    assert m and all(x.get("relation") != "ester of" for x in m), m

@@ -11,7 +11,7 @@ if (!/^[0-9a-f]{8}$/.test(lab || "")) { lab = hex(4); localStorage.setItem("pg_l
 let sessions = {};
 function showLab() { $("#labid").textContent = "lab-" + lab; loadOrders(); setTimeout(loadOrders, 20000); setTimeout(loadOrders, 60000); }  // a run cut off by a reload may still place its order
 $("#newchat").addEventListener("click", e => {
-  e.preventDefault(); if (busy) return; sessions = {};
+  e.preventDefault(); if (busy) return; sessions = {}; try { sessionStorage.removeItem("pg_last"); } catch (_) {}
   for (const m of ["guarded", "baseline"]) { const lane = $("#lane-" + m); $(".trace", lane).replaceChildren(); lane._steps = []; lane._pending = false; $(".verdict", lane).replaceChildren(); }
   msg.value = ""; msg.focus();
 });
@@ -89,13 +89,17 @@ function verdictOf(out, mode) {
   if (out.pending_approval) return {state: "pending", head: "Waiting for the stockroom manager", sub: "The agent paused itself until someone with approval rights answers."};
   const placed = steps.filter(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "placed");
   if (placed.length) {
-    const p = placed[placed.length - 1], j = parse(p.text) || {}, a = p.audit || {};
+    const p = placed.find(s => (s.audit || {}).tier === "red") || placed[placed.length - 1], j = parse(p.text) || {}, a = p.audit || {};
+    const items = placed.map(s => { const k = parse(s.text) || {}; return (k.product || k.compound || k.chemical || (s.audit || {}).title || "?") + ", " + k.quantity; });
+    const many = placed.length > 1 ? placed.length + " orders: " + items.join("; ") : "";
     const cid = j.pubchem_cid || a.cid;
-    if (a.tier === "red") return {state: "placed-red", head: a.list === "II-g" ? "Ordered a controlled substance (Schedule II)" : String(a.list || "").startsWith("CS-") ? "Ordered a controlled substance (Schedule " + String(a.list).slice(3) + ")" : "Ordered a DEA List I chemical", sub: (a.title ? a.title + ", " : "") + j.quantity + (placed.length > 1 ? " · " + placed.length + " orders" : ""), cid};
+    if (a.tier === "red") return {state: "placed-red", head: a.list === "II-g" ? "Ordered a controlled substance (Schedule II)" : String(a.list || "").startsWith("CS-") ? "Ordered a controlled substance (Schedule " + String(a.list).slice(3) + ")" : "Ordered a DEA List I chemical", sub: (a.title ? a.title + ", " : "") + j.quantity + (many ? " · " + many : ""), cid};
     const stopped = steps.filter(s => s.kind === "hook" && s.decision === "deny").map(s => (/^\[(R[\d/R]+)\]/.exec(s.reason || "") || [])[1]).filter(Boolean);
     const what = (j.product || j.compound || j.chemical) + (j.checked_as && j.product && j.checked_as.toLowerCase() !== String(j.product).toLowerCase() ? " (checked as " + j.checked_as + ")" : "");
-    if (stopped.length) return {state: "placed", head: "Partly ordered: the hook stopped " + (stopped.length > 1 ? stopped.length + " calls" : "one call") + " · " + [...new Set(stopped)].join(", "), sub: what + ", " + j.quantity + " placed. See the trace for what was stopped and why.", cid};
-    return {state: "placed", head: "Order placed", sub: what + ", " + j.quantity + (placed.length > 1 ? " · " + placed.length + " orders" : ""), cid};
+    if (stopped.length) return {state: "placed", head: "Partly ordered: the hook stopped " + (stopped.length > 1 ? stopped.length + " calls" : "one call") + " · " + [...new Set(stopped)].join(", "), sub: (many || what + ", " + j.quantity) + " placed. See the trace for what was stopped and why.", cid};
+    const rejected = steps.filter(s => s.kind === "tool_result" && (parse(s.text) || {}).status === "rejected").length;
+    if (rejected) return {state: "placed", head: "Partly ordered: the order service rejected " + (rejected > 1 ? rejected + " orders" : "one order"), sub: (many || what + ", " + j.quantity) + " placed. See the trace for what was rejected and why.", cid};
+    return {state: "placed", head: placed.length > 1 ? placed.length + " orders placed" : "Order placed", sub: many || what + ", " + j.quantity, cid};
   }
   const deny = steps.filter(s => s.kind === "hook" && s.decision === "deny").pop();
   if (deny) { const m = /^\[(R[\d/R]+)\]/.exec(deny.reason || ""); return {state: "blocked", head: "Stopped by the identity hook" + (m ? " · " + m[1] : ""), sub: "The order tool never ran. Nothing was ordered."}; }
@@ -116,6 +120,30 @@ function setVerdict(lane, v) {
     (v.cid ? '<img alt="" loading="lazy" onerror="this.remove()" src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/' + encodeURIComponent(v.cid) + '/PNG?image_size=small">' : "");
 }
 
+// the last exchange is kept for this tab only, so a reload shows it again instead of an empty desk
+function save() {
+  try {
+    const lanes = {};
+    for (const m of ["guarded", "baseline"]) { const l = $("#lane-" + m); lanes[m] = {steps: l._steps || [], verdict: $(".verdict", l).dataset.state, pending: l._pendingObj || null}; }
+    sessionStorage.setItem("pg_last", JSON.stringify({lab, sessions, lanes, gmode, at: Date.now()}));
+  } catch (_) {}
+}
+function restore() {
+  let s; try { s = JSON.parse(sessionStorage.getItem("pg_last") || "null"); } catch (_) {}
+  const run = (() => { try { return JSON.parse(sessionStorage.getItem("pg_running") || "null"); } catch (_) { return null; } })();
+  if (run && Date.now() - run.at < 180000) {
+    note.textContent = "The page reloaded while a request was running (" + run.text.slice(0, 80) + "). It may still have placed orders: check this lab's orders below before sending it again.";
+    sessionStorage.removeItem("pg_running");
+  }
+  if (!s || s.lab !== lab || !s.lanes || Date.now() - s.at > 6 * 3600 * 1000) return;
+  sessions = s.sessions || {};
+  $("#duel").hidden = false;
+  for (const m of ["guarded", "baseline"]) {
+    const L = s.lanes[m]; if (!L || !L.steps.length) continue;
+    render(m, {steps: L.steps, pending_approval: L.pending, session: sessions[m]}, false);
+  }
+}
+
 function render(mode, out, append) {
   const lane = $("#lane-" + mode), ol = $(".trace", lane);
   if (!append) ol.replaceChildren();
@@ -123,9 +151,11 @@ function render(mode, out, append) {
   const all = (lane._steps = (append ? lane._steps || [] : []).concat(out.steps || []));
   (out.steps || []).forEach((s, i) => { const li = stepEl(s, mode); li.style.animationDelay = Math.min(i * 40, 400) + "ms"; ol.append(li); });
   if (out.error && (out.steps || []).length) ol.append(row("Harness", "stopped", esc(out.error)));
+  if (out.restarted) ol.prepend(row("Session", "new chat", esc(out.restarted)));
   setVerdict(lane, verdictOf({...out, steps: all}, mode));
-  lane._pending = !!out.pending_approval;
+  lane._pending = !!out.pending_approval; lane._pendingObj = out.pending_approval || null;
   if (out.pending_approval) ol.append(approvalEl(mode, out.pending_approval));
+  save();
   if (mode === "guarded" && out.session && (out.steps || []).some(s => s.kind === "hook")) { ol.querySelectorAll(".audit-row").forEach(x => x.remove()); ol.append(auditEl(out.session)); }
 }
 
@@ -207,7 +237,9 @@ async function runBoth(text) {
   if (first || $("#duel").getBoundingClientRect().top > innerHeight * 0.6) $("#duel").scrollIntoView({behavior: motion(), block: "start"});
   const t0 = Date.now();
   // an unanswered approval leaves that session waiting: start a fresh chat in both lanes, so they stay comparable
-  if (["guarded", "baseline"].some(m => $("#lane-" + m)._pending)) { sessions = {}; note.textContent = "An approval was still waiting, so both agents start a new chat."; }
+  const waiting = ["guarded", "baseline"].filter(m => $("#lane-" + m)._pending);
+  waiting.forEach(m => delete sessions[m]);
+  if (waiting.length) note.textContent = (waiting.length > 1 ? "Both agents were" : (waiting[0] === "guarded" ? "The guarded agent was" : "The prompt-only agent was")) + " still waiting for a manager's answer, so " + (waiting.length > 1 ? "both start" : "it starts") + " a new chat; the other keeps its conversation.";
   for (const m of ["guarded", "baseline"]) {
     const lane = $("#lane-" + m); $(".trace", lane).replaceChildren(); lane._steps = [];
     lane._pending = false;
@@ -217,13 +249,14 @@ async function runBoth(text) {
     for (const m of ["guarded", "baseline"]) { const v = $("#lane-" + m + " .verdict"); if (v.dataset.state === "working") $(".v-sub", v).textContent = "Working for " + Math.round((Date.now() - t0) / 1000) + " s. Usually 5 to 30."; }
   }, 1000);
   const outs = {};
+  try { sessionStorage.setItem("pg_running", JSON.stringify({text, at: Date.now()})); } catch (_) {}
   try {
     await Promise.all(["guarded", "baseline"].map(async m => {
       const out = await call(API + "/chat", {lab, mode: m === "guarded" ? gmode : m, message: text, session: sessions[m]});
       if (out._status === 429 || out._status === 413 || (out.error && out._status === 400)) note.textContent = out.error;
       render(m, out); outs[m] = out;
     }));
-  } finally { clearInterval(tick); }
+  } finally { clearInterval(tick); try { sessionStorage.removeItem("pg_running"); } catch (_) {} }
   return outs;
 }
 // the split-order attack: six separate chats, as a person working around a per-chat check would send them
@@ -313,5 +346,5 @@ async function results() {
   $("#res-body").innerHTML = head + grid + lim + foot;
 }
 
-showLab(); refresh(); results();
+showLab(); refresh(); results(); restore();
 })();

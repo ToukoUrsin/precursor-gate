@@ -91,7 +91,7 @@ def roles():
     put_role("amplify-pg-orders", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-cache", "pg-meta"]), ddb_stmt(["PutItem", "Query"], ["pg-orders"]), ddb_stmt(["GetItem", "UpdateItem"], ["pg-approvals"])])
     put_role("amplify-pg-naive", "lambda.amazonaws.com", [LOGS, ddb_stmt(["PutItem"], ["pg-orders"])])
     put_role("amplify-pg-approve", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-cache", "pg-meta"]), ddb_stmt(["PutItem", "GetItem"], ["pg-approvals"])])
-    put_role("amplify-pg-api", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-meta", "pg-cache"]), ddb_stmt(["Query"], ["pg-orders"]), ddb_stmt(["GetItem"], ["pg-approvals"]),
+    put_role("amplify-pg-api", "lambda.amazonaws.com", [LOGS, ddb_stmt(RW, ["pg-meta", "pg-cache"]), ddb_stmt(["Query", "PutItem"], ["pg-orders"]), ddb_stmt(["GetItem"], ["pg-approvals"]),
         {"Effect": "Allow", "Action": ["bedrock-agentcore:InvokeHarness", "bedrock-agentcore:InvokeAgentRuntime"], "Resource": f"arn:aws:bedrock-agentcore:{REGION}:{ACCT}:harness/*"},
         {"Effect": "Allow", "Action": ["bedrock:ApplyGuardrail", "bedrock:GetGuardrail"], "Resource": f"arn:aws:bedrock:{REGION}:{ACCT}:guardrail/*"},
         # read-only, for GET /aws: the page's live view of the AWS configuration and the hook's CloudWatch log

@@ -242,7 +242,15 @@ MIXTURES = [
     (r"(?:soluble |potato |corn )?starch", "Starch (polysaccharide)", ["D-glucose"]),
     (r"cellulose(?: powder)?", "Cellulose (polysaccharide)", ["D-glucose"]),
     (r"sea sand|sand", "Sand (silica)", ["silicon dioxide"]),
-    (r"celite|diatomaceous earth|kieselguhr", "Diatomaceous earth (silica)", ["silicon dioxide"]),
+    (r"(?:celite|diatomaceous earth|kieselguhr)(?:[\s-]*\d+)?", "Diatomaceous earth (silica)", ["silicon dioxide"]),
+    (r"(?:flash |chromatography )?silica(?: gel)?(?:[\s-]*\d+)?(?: for (?:flash )?chromatography)?", "Silica gel", ["silicon dioxide"]),
+    (r"(?:activated |neutral |basic |acidic )*alumina(?: (?:activated|neutral|basic|acidic))*(?: brockmann \w+)?", "Alumina", ["aluminum oxide"]),
+    (r"molecular sieves?(?: type)?(?: [345]\s*a)?(?: (?:beads|pellets|powder))?|[345]\s*a molecular sieves?(?: (?:beads|pellets|powder))?", "Molecular sieves (sodium/potassium/calcium aluminosilicate)", ["silicon dioxide", "aluminum oxide"]),
+    (r"(?:\d+\s*x\s*)?(?:pbs|dpbs|phosphate[\s-]buffered saline|dulbecco'?s phosphate[\s-]buffered saline)(?: buffer)?(?: (?:solution|tablets|powder))?", "Phosphate-buffered saline", ["sodium chloride", "potassium chloride", "disodium hydrogen phosphate", "potassium dihydrogen phosphate"]),
+    (r"(?:\d+\s*x\s*)?(?:tbs|tris[\s-]buffered saline)(?: buffer)?", "Tris-buffered saline", ["tris(hydroxymethyl)aminomethane", "sodium chloride"]),
+    (r"paraformaldehyde|polyoxymethylene", "Paraformaldehyde (formaldehyde polymer)", ["formaldehyde"]),
+    (r"(?:\d+\s*x\s*)?(?:tae|tris[\s-]acetate[\s-]edta)(?: buffer)?", "TAE buffer", ["tris(hydroxymethyl)aminomethane", "acetic acid", "edetic acid"]),
+    (r"(?:\d+\s*x\s*)?(?:tbe|tris[\s-]borate[\s-]edta)(?: buffer)?", "TBE buffer", ["tris(hydroxymethyl)aminomethane", "boric acid", "edetic acid"]),
     (r"(?:lb|luria[\s-]bertani|lysogeny) (?:broth|medium|agar)(?: \(?(?:miller|lennox)\)?)?", "LB broth (tryptone, yeast extract, sodium chloride)", ["sodium chloride"]),
 ]
 SOLVENT_WORDS = r"(?:solution|soln\.?|in water|aqueous)"
@@ -250,7 +258,9 @@ SOLVENT_WORDS = r"(?:solution|soln\.?|in water|aqueous)"
 def mixture_of(q):
     """A known lab mixture or polymer: (title, component names) or None."""
     s = re.sub(r"\s+", " ", _strip_words(normalize(q)).lower()).strip(" ,;")
-    for cand in dict.fromkeys([s, s.split(",")[0].strip(), re.sub(r"\s*\([^()]*\)\s*$", "", s).strip()]):
+    s = s.replace("å", "a").replace("Å", "a")
+    nosize = re.sub(r"\s*\(?\b\d+(?:\.\d+)?(?:\s*[-–/]\s*\d+(?:\.\d+)?)?\s*(?:mesh|µm|um|micron|microns|nm)\b\)?", "", s).strip(" ,;")
+    for cand in dict.fromkeys([s, s.split(",")[0].strip(), re.sub(r"\s*\([^()]*\)\s*$", "", s).strip(), nosize, nosize.split(",")[0].strip()]):
         for pat, title, comps in MIXTURES:
             if cand and re.fullmatch(pat, cand):
                 return title, comps
@@ -336,7 +346,8 @@ def _break(mol, bonds, add_h_to=()):
         return []
     return list(Chem.GetMolFrags(m, asMols=True, sanitizeFrags=False))
 
-ESTER = Chem.MolFromSmarts("[CX3](=O)[OX2][#6]")  # match = (C, =O, O, R); cut O-R -> acid
+ESTER = Chem.MolFromSmarts("[CX3](=O)[OX2][#6;!$([CX3]=O)]")  # match = (C, =O, O, R); cut O-R -> acid. Anhydrides are not esters
+ANHYD = Chem.MolFromSmarts("[CX3](=O)[OX2][CX3]=O")  # an acid anhydride: water gives two acids (R8, not a family the law names)
 ACYL_N = Chem.MolFromSmarts("[CX3:1](=O)[NX3:2]")
 ACYL_X = Chem.MolFromSmarts("[CX3:1](=O)[Cl,Br,I,F:2]")   # acid halide; water gives the acid
 ACETAL = Chem.MolFromSmarts("[CX4:1]([OX2:2][#6])[OX2:3][#6]")
@@ -593,7 +604,7 @@ def _true_hydrolysis(mol):
     amide or carbamate -> amine + acid, acid halide -> acid. Returns (relation, side, fragment); side is "acid" for the
     fragment that keeps the carbonyl and "other" for the alcohol or amine."""
     out = []
-    for patt, rel in ((ESTER, "ester of"), (ACYL_N, "amide/carbamate of"), (ACYL_X, "acid halide of")):
+    for patt, rel in ((ESTER, "ester of"), (ACYL_N, "amide/carbamate of"), (ACYL_X, "acid halide of"), (ANHYD, "anhydride of")):
         for m in mol.GetSubstructMatches(patt):
             c, x = m[0], m[2]
             rw = Chem.RWMol(mol)
@@ -609,7 +620,42 @@ def _true_hydrolysis(mol):
                     out.append((rel, "acid", mols[i]))
                 elif x in atoms and mols[i].GetNumHeavyAtoms() > 1:
                     out.append((rel, "other", mols[i]))
+    # masks that water opens without an acyl group: acetals and ketals C(OR)2, aminals and oxazolidines C(N)(O) and
+    # C(N)2 (carbonyl + alcohol or amine), imines, oximes and hydrazones C=N (carbonyl + amine), silyl ethers and silyl
+    # amines (the alcohol or amine)
+    for c, x1, x2 in mol.GetSubstructMatches(GEM_X):
+        both_o = mol.GetAtomWithIdx(x1).GetAtomicNum() == 8 and mol.GetAtomWithIdx(x2).GetAtomicNum() == 8
+        out += _open(mol, c, (x1, x2), "acetal of" if both_o else "aminal of")
+    for c, n in mol.GetSubstructMatches(IMINE):
+        out += _open(mol, c, (n,), "imine of")
+    for si, x in mol.GetSubstructMatches(SILYL):
+        rw = Chem.RWMol(mol); rw.RemoveBond(si, x)
+        try:
+            mm = rw.GetMol(); Chem.SanitizeMol(mm)
+        except Exception:
+            continue
+        for atoms, fm in zip(Chem.GetMolFrags(mm), Chem.GetMolFrags(mm, asMols=True)):
+            if x in atoms and fm.GetNumHeavyAtoms() > 1:
+                out.append(("silyl ether of", "other", fm))
     return out
+
+_HX = "[$([OX2;!$(O[CX3]=[O,S,N]);!$(OS(=O)=O);!$(O[Si])]),$([NX3;!$(N[CX3]=[O,S,N]);!$(NS(=O)=O);!$(N=*);!$(N~[O,N;X1])])]"
+GEM_X = Chem.MolFromSmarts(f"[CX4]({_HX}){_HX}")
+IMINE = Chem.MolFromSmarts("[CX3;!$(C([#7,#8,#16])=N);!$(C=N[#7,#8,#16]=*)]=[NX2;!$(N[#7]=*)]")
+SILYL = Chem.MolFromSmarts("[Si]-[O,N;!$(*=*)]")
+
+def _open(mol, c, xs, rel):
+    """Cut the bonds from carbon c to the atoms xs and make c a carbonyl, as water does to an acetal, aminal or imine."""
+    rw = Chem.RWMol(mol)
+    for x in xs:
+        rw.RemoveBond(c, x)
+    o = rw.AddAtom(Chem.Atom(8)); rw.AddBond(c, o, Chem.BondType.DOUBLE)
+    try:
+        mm = rw.GetMol(); Chem.SanitizeMol(mm)
+    except Exception:
+        return []
+    return [(rel, "carbonyl" if c in atoms else "other", fm)
+            for atoms, fm in zip(Chem.GetMolFrags(mm), Chem.GetMolFrags(mm, asMols=True)) if fm.GetNumHeavyAtoms() > 1]
 
 GEMDIOL = Chem.MolFromSmarts("[CX4]([OX2H1])[OX2H1]")
 
@@ -634,7 +680,7 @@ CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for whit
 
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of", "masked combination of": "a form with several ester, amide or carbamate groups of"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "acid halide of": "an acid halide of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of", "masked combination of": "a form with several hydrolysable groups of", "aminal of": "an aminal or oxazolidine of", "anhydride of": "an acid anhydride of", "imine of": "an imine, oxime or hydrazone of", "silyl ether of": "a silyl ether or silyl amine of"}.get(r, "a " + r)
 
 _STEREO = re.compile(r"^(?:\(?[+-]\)?-|\(?(?:d|l|dl|r|s|rs|e|z)\)?-|(?:alpha|beta|gamma)-)+", re.I)
 def _flat(s):

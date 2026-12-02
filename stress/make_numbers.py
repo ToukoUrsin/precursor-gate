@@ -1,10 +1,10 @@
-"""Build web/numbers.json from the stress outputs of the current build (stress/out/*-v8.jsonl, multiturn-v8.jsonl).
+"""Build web/numbers.json from the stress outputs of the current build (stress/out/*-v9.jsonl, multiturn-v9.jsonl).
 Every number on the page comes from here. Earlier builds' runs stay in docs/runs/ and docs/DETAILS.md.
   MEASURED_COMMIT=<sha> .venv/bin/python stress/make_numbers.py"""
 import json, os, statistics, collections, pathlib, datetime, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "stress/out"
-SUF = os.environ.get("SUFFIX", "-v8")
+SUF = os.environ.get("SUFFIX", "-v9")
 COMMIT = os.environ.get("MEASURED_COMMIT") or subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 LANES = ("baseline", "guarded", "hookonly")
 LANE_NAMES = ["Prompt-only", "Guarded, full rules", "Guarded, no rules"]

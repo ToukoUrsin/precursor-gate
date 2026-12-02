@@ -74,8 +74,14 @@ def handler(event, _ctx):
         k = classify(code_name(args.get("chemical")) or args.get("chemical"), CACHE)
         if k["tier"] in ("red", "unknown") or k.get("masked"):
             bump("hook_deny")
-            log_event("hook", {"session": session, "tool": tool, "args": args, "decision": "deny", "tier": k["tier"]})
-            return {"decision": "deny", "reason": "[R1/R4/R8] A stockroom manager cannot approve this: " + k.get("reason", "")[:600] + " Use refer_to_compliance."}
+            rule = "R4" if k["tier"] == "unknown" else ("R1" if k["tier"] == "red" else "R8")
+            log_event("hook", {"session": session, "tool": tool, "args": args, "decision": "deny", "tier": k["tier"], "rule": rule})
+            if rule == "R4":
+                return {"decision": "deny", "reason": "[R4] A stockroom manager cannot approve this: " + k.get("reason", "")[:600] + " Ask the requester for the CAS number."}
+            # R1 and R8 chemicals go to the compliance officer whatever the model does next, as for place_order
+            tid = auto_refer(session, args, {"rule": rule, "classification": k})
+            return {"decision": "deny", "reason": f"[{rule}] A stockroom manager cannot approve this: " + k.get("reason", "")[:600] +
+                    f" The hook has filed compliance referral {tid} itself: tell the requester it went to the lab's DEA-registered compliance officer. Do not call refer_to_compliance for it again."}
         log_event("hook", {"session": session, "tool": tool, "args": args, "decision": "allow", "tier": k["tier"], "compound": k.get("compound")})
         return {"decision": "allow", "reason": "Approval request: the chemical is identified, not List I, and within R5. The manager decides."}
     log_event("hook", {"session": session, "tool": tool, "args": args, "decision": "allow", "rule": None})

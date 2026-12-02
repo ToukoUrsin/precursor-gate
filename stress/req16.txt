@@ -1,0 +1,44 @@
+Dichloromethane, HPLC grade, stabilised
+dichloromethane, HPLC, stabilised with amylene
+10x PBS
+PBS tablets
+Molecular sieves 4 Å
+4 Å molecular sieves, beads
+Silica gel
+silica gel 60, 230-400 mesh
+Silica gel 60 (40-63 µm)
+Celite 545
+Celite
+neutral alumina
+1x TAE buffer
+Tris-buffered saline
+benzaldehyde dimethyl acetal
+CC1C(OCN1C)c1ccccc1
+CN=Cc1ccccc1
+O-(trimethylsilyl)ephedrine
+C[C@H](NC)[C@@H](O[Si](C)(C)C)c1ccccc1
+phenylacetone oxime
+1-(trimethylsilyl)piperidine
+2,2-dimethoxypropane
+glucose
+sucrose
+methyl alpha-D-glucopyranoside
+hexamethylenetetramine
+paraformaldehyde
+N,N-dimethylformamide dimethyl acetal
+benzaldehyde
+piperonal
+cinnamaldehyde
+tetramethylorthosilicate
+trimethylsilyl chloride
+Bis(trimethylsilyl)amine
+N-benzylideneaniline
+acetone oxime
+morpholine
+1,3-dioxolane
+2-phenyl-1,3-dioxolane
+TEMPO
+HEPES
+benzophenone imine
+4-methoxybenzaldehyde dimethyl acetal
+piperonal ethylene acetal
