@@ -6,3 +6,4 @@ stress/out/
 /tmp/
 node_modules/
 infra/state.json
+web/film.mp4
