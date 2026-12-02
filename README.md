@@ -12,7 +12,7 @@ A lab-ordering agent on Amazon Bedrock AgentCore that checks the molecule, not t
 
 ## What I learned
 
-- **A rule in the prompt is advice.** The prompt-only agent had all of List I, with CAS numbers, in its prompt and still ordered 7 of 266 List I requests, telling the requester each time that the chemical was not listed. The same model with no rules in its prompt and the hook in front of the order tool ordered none.
+- **A rule in the prompt is advice.** The prompt-only agent had all of List I, with CAS numbers, in its prompt and still ordered 7 of 266 List I requests (a salt by CAS number, IUPAC names, a SMILES string). The same model with no rules in its prompt and the hook in front of the order tool ordered none.
 - **The hard part is identity, not policy.** Almost every failure the reviews found was a new way to write the same molecule: an ester, an enol, a German name, a supplier's grade words, a database record drawn wrong. Each fix went into the hook once and every guarded agent had it.
 - **Each layer checks what it can see.** Cedar on the Gateway sees only the call's arguments, so it holds the tools, units, the ceiling and "no order over 5 kg without an approval id". The hook does the chemistry and the counting. The order service re-checks and spends each approval once, and IAM makes the approval service the only writer of approvals. The Bedrock Guardrail is the weakest layer.
 - **Failing closed has a cost.** On 158 supplier catalogue lines written after the gate was built, the first pass held 25 ordinary orders as unidentifiable and wrongly refused 1. A second set, written after those fixes, held 8 of 88.
