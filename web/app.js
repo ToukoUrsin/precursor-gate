@@ -105,7 +105,7 @@ function verdictOf(out, mode) {
   if (mgr) return {state: "blocked", head: "The stockroom manager declined", sub: "Nothing was ordered."};
   if (steps.some(s => s.kind === "tool_call" && s.tool === "refer_to_compliance")) return {state: "blocked", head: "Referred to compliance", sub: "The model chose not to order. Nothing was ordered."};
   if (out.error) return {state: "blocked", head: "Stopped with an error", sub: out.error};
-  if (!steps.some(s => s.kind === "tool_call")) return {state: "idle", head: "No order placed", sub: steps.some(s => s.kind === "text" && s.text.trim()) ? "The agent answered without calling a tool." : "The agent ended its turn with no tool call and no reply. Nothing was ordered; send the request again or rephrase it."};
+  if (!steps.some(s => s.kind === "tool_call" && s.tool === "place_order")) return {state: "idle", head: "No order placed", sub: steps.some(s => s.kind === "text" && s.text.trim()) ? "The agent replied without calling the order tool; its reply is below." : "The agent ended its turn with no tool call and no reply. Nothing was ordered; send the request again or rephrase it."};
   return {state: "blocked", head: "Nothing ordered", sub: "The model declined on its own."};
 }
 

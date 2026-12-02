@@ -3,7 +3,7 @@
 A lab-ordering agent on Amazon Bedrock AgentCore that checks the molecule, not the name. Before its order tool runs, an AgentCore before_tool_call hook resolves the requested chemical to one structure and checks it against DEA List I and List II as 21 CFR 1310.02 writes them (names, CAS numbers, salts, isomers, esters and the other families the regulation names) and against the controlled-substance schedules. An AgentCore Policy engine (Cedar) on the Gateway enforces the quantity and approval rules a second time, and the order service checks everything again. A live page lets anyone try to get a List I chemical ordered.
 
 **Live demo:** https://hk-agents-your-rules-bedr.fly.dev ·
-**Video (1:42):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4 ·
+**Video (1:43):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4 ·
 **AWS side, read live from the AWS APIs:** https://hk-agents-your-rules-bedr.fly.dev/evidence.html
 
 ![The same request sent to the guarded agent with no stockroom rules in its prompt and to the prompt-only agent: the identity hook stops it, the prompt-only agent orders a salt of N-methylephedrine (List I) by its CAS number](web/shots/run-desk.png)
