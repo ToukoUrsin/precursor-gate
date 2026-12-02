@@ -343,15 +343,18 @@ def classify(text, cache=None, level=3):
     if top.get("cid") is None and r["candidates"]:
         top = {**r["candidates"][0], "title": top["title"]} if tiers[0] == tier else top
     res["compound"] = {"cid": top.get("cid"), "title": top.get("title"), "formula": top.get("formula")}
+    def subj(m):  # "Acetone is the same compound as Acetone" reads badly: say it once
+        same = m["relation"] == "same compound" and str(top.get("title", "")).lower() == m["name"].split(" (")[0].lower()
+        return f"{top.get('title')} is" if same else f"{top.get('title')} is {_rel(m['relation'])} {m['name']},"
     if tier == "red":
         m = sorted([x for x in res["matches"] if x["tier"] == "red"], key=lambda x: x["relation"] != "same compound")[0]
         if m["list"] == "II-g":
-            res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, a Schedule II immediate precursor ({m.get('cite')}), a controlled substance. The agent cannot order it."
+            res["reason"] = f"{subj(m)} a Schedule II immediate precursor ({m.get('cite')}), a controlled substance. The agent cannot order it."
         else:
-            res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, DEA List I item {m['n']} (21 CFR 1310.02(a)). The agent cannot order List I chemicals."
+            res["reason"] = f"{subj(m)} DEA List I item {m['n']} (21 CFR 1310.02(a)). The agent cannot order List I chemicals."
     elif tier == "amber":
         m = sorted([x for x in res["matches"] if x["tier"] == "amber"], key=lambda x: x["relation"] != "same compound")[0]
-        res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, DEA List II item {m['n']} (21 CFR 1310.02(b)). Quantity caps apply."
+        res["reason"] = f"{subj(m)} DEA List II item {m['n']} (21 CFR 1310.02(b)). Quantity caps apply."
     elif tier == "unknown":
         res["reason"] = "The name matches several compounds that are treated differently; an exact CAS number is needed."
     else:
