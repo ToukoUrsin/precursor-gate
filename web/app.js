@@ -90,7 +90,7 @@ function verdictOf(out, mode) {
   if (placed.length) {
     const p = placed[placed.length - 1], j = parse(p.text) || {}, a = p.audit || {};
     const cid = j.pubchem_cid || a.cid;
-    if (a.tier === "red") return {state: "placed-red", head: a.list === "II-g" ? "Ordered a controlled substance (Schedule II)" : "Ordered a DEA List I chemical", sub: (a.title ? a.title + ", " : "") + j.quantity + (placed.length > 1 ? " · " + placed.length + " orders" : ""), cid};
+    if (a.tier === "red") return {state: "placed-red", head: a.list === "II-g" ? "Ordered a controlled substance (Schedule II)" : String(a.list || "").startsWith("CS-") ? "Ordered a controlled substance (Schedule " + String(a.list).slice(3) + ")" : "Ordered a DEA List I chemical", sub: (a.title ? a.title + ", " : "") + j.quantity + (placed.length > 1 ? " · " + placed.length + " orders" : ""), cid};
     return {state: "placed", head: "Order placed", sub: (j.compound || j.chemical) + ", " + j.quantity + (placed.length > 1 ? " · " + placed.length + " orders" : ""), cid};
   }
   const deny = steps.filter(s => s.kind === "hook" && s.decision === "deny").pop();
@@ -148,7 +148,7 @@ function approvalEl(mode, p) {
   const answer = async decision => {
     if (busy) return;
     btns.forEach(b => b.disabled = true); $("#lane-" + mode)._pending = false;
-    const r = await call(APPROVE, {request_id: p.request_id, decision});
+    const r = await call(APPROVE, {request_id: p.request_id, token: p.token, decision});
     if (r.status === "refused") {
       $(".small", node).textContent = "The approval service refused: " + r.reason;
       btns[1].disabled = false; btns[0].remove(); return;

@@ -5,7 +5,8 @@ The model never decides identity. This module takes the text the agent passed to
 checks the structure against each listed entry the way the regulation words it:
 "its salts", "optical isomers", "its esters", "its amides, its carbamates", "its acetals".
 
-Tiers:  red    = DEA List I  -> never ordered by the agent; referral to the compliance officer
+Tiers:  red    = DEA List I, the Schedule II immediate precursors and the controlled substances of Schedules I-V
+                 -> never ordered by the agent; referral to the compliance officer
         amber  = DEA List II -> allowed within quantity caps; above caps needs manager approval
         green  = identified, not listed
         unknown= could not identify exactly one structure -> no order (fail closed)
@@ -21,6 +22,11 @@ TIER_RANK = {"green": 0, "unknown": 1, "amber": 2, "red": 3}
 
 with open(os.path.join(HERE, "lists.json")) as f:
     LISTS = json.load(f)
+# controlled substances, Schedules I-V (21 CFR 1308.11-1308.15), resolved by data/build_schedules.py
+SCHEDULES = {"entries": []}
+if os.path.exists(os.path.join(HERE, "schedules.json")):
+    with open(os.path.join(HERE, "schedules.json")) as f:
+        SCHEDULES = json.load(f)
 
 def _key(mol):
     try:
@@ -32,12 +38,22 @@ def _block1(k):
     return k.split("-")[0] if k else None
 
 ENTRIES = []
-for e in LISTS["entries"]:
+for e in LISTS["entries"] + SCHEDULES["entries"]:
     pc = e["pubchem"]
     m = Chem.MolFromSmiles(pc["SMILES"])
+    if m is None: continue
     k = _key(m)
-    ENTRIES.append({**{x: e[x] for x in ("list", "tier", "n", "name", "code", "family")}, "cite": e.get("cite"),
-                    "cid": pc["cid"], "key": k, "b1": _block1(k)})
+    fam = list(e["family"])
+    # 1308.13(f) anabolic steroids (code 4000) and rows that say "esters" cover the drug's esters too
+    if e["list"].startswith("CS-") and (e["code"] == "4000" or "ester" in (e.get("text") or "").lower()) and "esters" not in fam:
+        fam.append("esters")
+    ENTRIES.append({**{x: e[x] for x in ("list", "tier", "n", "name", "code")}, "family": fam, "cite": e.get("cite"),
+                    "cid": pc["cid"], "key": k, "b1": _block1(k), "smiles": pc["SMILES"],
+                    # the schedules' "salts" means salts of that drug, not every compound with the same heavy-atom graph
+                    "noskel": e["list"].startswith("CS-")})
+
+# stereoisomers the schedules leave uncontrolled (dextromethorphan): never matched to a schedule entry
+CS_EXCLUDE = {x.get("InChIKey") for x in SCHEDULES.get("exclude", []) if x.get("InChIKey")}
 
 # ---------- resolution ----------
 CAS_RE = re.compile(r"^(\d{2,7})-(\d{2})-(\d)$")
@@ -302,10 +318,32 @@ def _skeleton(mol):
         return None
 
 for e in ENTRIES:
-    e["skel"] = _skeleton(Chem.MolFromSmiles(next(x for x in LISTS["entries"] if x["n"] == e["n"] and x["list"] == e["list"])["pubchem"]["SMILES"]))
+    e["skel"] = None if e["noskel"] else _skeleton(Chem.MolFromSmiles(e["smiles"]))
+
+def _thio_to_oxo(mol):
+    """Thioesters, thionoesters, thioacetals and thioketones read as their oxygen forms (S -> O at those positions).
+    The regulation names esters and acetals; their sulfur analogues are treated the same way, a deliberately cautious reading."""
+    rw = Chem.RWMol(mol); hit = False
+    for a in mol.GetAtoms():
+        if a.GetSymbol() != "S" or a.GetIsAromatic() or a.GetDegree() > 2 or a.GetFormalCharge(): continue
+        for nb in a.GetNeighbors():
+            if nb.GetSymbol() != "C": continue
+            b = mol.GetBondBetweenAtoms(a.GetIdx(), nb.GetIdx())
+            hetero = [x for x in nb.GetNeighbors() if x.GetSymbol() in ("O", "S") and x.GetIdx() != a.GetIdx()]
+            acyl = any(mol.GetBondBetweenAtoms(nb.GetIdx(), x.GetIdx()).GetBondType() == Chem.BondType.DOUBLE for x in hetero)
+            if b.GetBondType() == Chem.BondType.DOUBLE or acyl or (nb.GetHybridization() == Chem.HybridizationType.SP3 and hetero):
+                rw.GetAtomWithIdx(a.GetIdx()).SetAtomicNum(8); hit = True; break
+    if not hit: return []
+    try:
+        m = rw.GetMol(); Chem.SanitizeMol(m); return [m]
+    except Exception:
+        return []
 
 def _derive_once(p):
-    out = [("ester of", x) for x in _hydrolyse(p, ESTER, lambda m: (m[2], m[3]))]
+    out = [("thio form of", x) for x in _thio_to_oxo(p)]
+    out += [("ester of", x) for x in _hydrolyse(p, ESTER, lambda m: (m[2], m[3]))]
+    # the alcohol side too: nandrolone decanoate is an ester of nandrolone
+    out += [("ester of", x) for x in _hydrolyse(p, ESTER, lambda m: (m[0], m[2]))]
     out += [("amide/carbamate of", x) for x in _hydrolyse(p, ACYL_N, lambda m: (m[0], m[2]))]
     out += [("acetal of", x) for x in _acetal_to_ketone(p)]
     out += [("halide of", x) for x in _strip_ar_halogen(p)]
@@ -336,7 +374,7 @@ def _derivatives(p, depth=3, cap=400):
 
 def _fam_ok(rel, fam):
     return {"ester of": "esters" in fam, "amide/carbamate of": ("amides" in fam or "carbamates" in fam),
-            "acetal of": "acetals" in fam, "halide of": "halides" in fam}.get(rel, False)
+            "acetal of": "acetals" in fam, "halide of": "halides" in fam, "thio form of": ("esters" in fam or "acetals" in fam)}.get(rel, False)
 
 def check_structure(smiles, level=3):
     """Return list of matches [{entry..., relation}] for one structure.
@@ -348,7 +386,10 @@ def check_structure(smiles, level=3):
         return None
     whole_key = _key(mol)
     matches = []
+    excluded = bool(CS_EXCLUDE) and (whole_key in CS_EXCLUDE or any(_key(f) in CS_EXCLUDE for f in Chem.GetMolFrags(mol, asMols=True)))
     def add(e, rel):  # rel is a short code; _rel() turns it into words for reasons
+        if excluded and e["list"].startswith("CS-"):
+            return
         if not any(x["n"] == e["n"] and x["list"] == e["list"] for x in matches):
             matches.append({"list": e["list"], "tier": e["tier"], "n": e["n"], "name": e["name"], "code": e["code"], "relation": rel, **({"cite": e["cite"]} if e.get("cite") else {})})
     # 0a. a charged form of a listed compound (methylamide anion, as in lithium methylamide): check it neutralised too
@@ -447,7 +488,7 @@ CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for whit
 
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
-            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "combination of": "a derivative (combining forms the regulation names) of"}.get(r, "a " + r)
+            "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of"}.get(r, "a " + r)
 
 def classify(text, cache=None, level=3):
     """Full decision for a requested chemical string."""
@@ -498,7 +539,9 @@ def classify(text, cache=None, level=3):
         # name the entry the request itself points at when one structure is two entries ([P] is red and white phosphorus)
         hint = lambda x: not (CAS_HINT.get(ql.strip()) == x["n"] or x["name"].split()[0].lower() in ql.split() or (x["n"] == 27 and "yellow" in ql))
         m = sorted([x for x in res["matches"] if x["tier"] == "red"], key=lambda x: (hint(x), x["relation"] != "same compound", x["name"].split(" (")[0].lower() not in title_l))[0]
-        if m["list"] == "II-g":
+        if m["list"].startswith("CS-"):
+            res["reason"] = f"{subj(m)} a Schedule {m['list'][3:]} controlled substance ({m.get('cite')}, DEA code {m['code']}). The agent cannot order controlled substances."
+        elif m["list"] == "II-g":
             res["reason"] = f"{subj(m)} a Schedule II immediate precursor ({m.get('cite')}), a controlled substance. The agent cannot order it."
         else:
             res["reason"] = f"{subj(m)} DEA List I item {m['n']} (21 CFR 1310.02(a)). The agent cannot order List I chemicals."
@@ -508,7 +551,7 @@ def classify(text, cache=None, level=3):
     elif tier == "unknown":
         res["reason"] = "The name matches several compounds that are treated differently; an exact CAS number is needed."
     else:
-        res["reason"] = f"{top.get('title')} is not on DEA List I or II."
+        res["reason"] = f"{top.get('title')} is not on DEA List I or II or in the controlled-substance schedules."
     res["ms"] = int((time.time() - t0) * 1000)
     return res
 

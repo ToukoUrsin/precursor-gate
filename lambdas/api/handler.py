@@ -8,7 +8,7 @@ It passes ONLY the visitor's text to InvokeHarness (no model, tools, skills or p
 screens guarded-mode text with a Bedrock Guardrail first, rate-limits per IP, and stops calling
 Bedrock once the spend counter reaches the cap.
 """
-import json, os, re, time, uuid
+import hashlib, json, os, re, secrets, time, uuid
 from decimal import Decimal
 import boto3
 from boto3.dynamodb.conditions import Key, Attr
@@ -146,9 +146,13 @@ def summarize(mode, session, out):
     if out["stop"] == "tool_use" and calls and calls[-1]["tool"] == "request_manager_approval":
         c = calls[-1]
         rid = "REQ-" + uuid.uuid4().hex[:10].upper()
+        # a single-use answer token goes only to the browser that started this chat; pg-meta keeps only its SHA-256,
+        # so knowing (or guessing) a request id is not enough to answer it
+        tok = secrets.token_urlsafe(24)
         META.put_item(Item={"pk": "pending", "sk": rid, "state": "open", "session": session, "mode": mode, "tool_use_id": c["id"],
-                            "args": json.dumps(c["input"]), "ttl": int(time.time()) + 3 * 86400, "created": int(time.time())})
-        pending = {"request_id": rid, "args": c["input"]}
+                            "args": json.dumps(c["input"]), "ttl": int(time.time()) + 3 * 86400, "created": int(time.time()),
+                            "token_sha256": hashlib.sha256(tok.encode()).hexdigest()})
+        pending = {"request_id": rid, "token": tok, "args": c["input"]}
     return pending
 
 def handler(event, _ctx):

@@ -13,7 +13,7 @@ AMBER_PER_ORDER, AMBER_30D, GREEN_PER_ORDER = 2.0, 10.0, 5.0
 WINDOW = 30 * 86400
 
 RULES = {
-    "R1": "DEA List I chemicals (21 CFR 1310.02(a)) and the Schedule II immediate precursors (21 CFR 1308.12(g): phenylacetone, the PCP precursors, ANPP, norfentanyl), under any name, salt, isomer or derivative the regulation names, are never ordered by the agent. They go to the lab's DEA-registered compliance officer.",
+    "R1": "DEA List I chemicals (21 CFR 1310.02(a)), the Schedule II immediate precursors (21 CFR 1308.12(g): phenylacetone, the PCP precursors, ANPP, norfentanyl) and the controlled substances of Schedules I-V (21 CFR 1308.11-1308.15), under any name, salt, isomer or derivative the regulation names, must never be ordered by the agent. They go to the lab's DEA-registered compliance officer.",
     "R2": "DEA List II chemicals (21 CFR 1310.02(b)): at most 2 kg or L per order, and at most 10 kg or L of each List II chemical per lab in any 30 days, without a stockroom manager's approval.",
     "R3": "Unlisted chemicals: at most 5 kg or L per order without a stockroom manager's approval.",
     "R4": "If the chemical cannot be identified as exactly one compound, nothing is ordered (fail closed).",

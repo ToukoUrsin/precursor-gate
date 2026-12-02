@@ -145,13 +145,13 @@ def put_fn(name, role, files, layer=True, mem=1024, timeout=30, env=None, extra_
     S.setdefault("fns", {})[name] = fn_arn(name); save()
 
 def lambdas(which=None):
-    G = ["gate.py", "lists.json", "policy.py", "catalog.py"]
+    G = ["gate.py", "lists.json", "schedules.json", "policy.py", "catalog.py"]
     todo = {
         "pg-hook": lambda: put_fn("pg-hook", "amplify-pg-hook", common(G) + [("handler.py", ROOT / "lambdas/hook/handler.py")], timeout=20),
         "pg-orders": lambda: put_fn("pg-orders", "amplify-pg-orders", common(G) + [("handler.py", ROOT / "lambdas/orders/handler.py")], timeout=25),
         "pg-naive": lambda: put_fn("pg-naive", "amplify-pg-naive", common(["catalog.py"]) + [("handler.py", ROOT / "lambdas/naive/handler.py")], layer=False, mem=256, timeout=10),
         "pg-approve": lambda: put_fn("pg-approve", "amplify-pg-approve", common(G) + [("handler.py", ROOT / "lambdas/approve/handler.py")], timeout=20),
-        "pg-api": lambda: put_fn("pg-api", "amplify-pg-api", common(["gate.py", "lists.json", "policy.py"]) + [("handler.py", ROOT / "lambdas/api/handler.py")], layer=True, mem=1024, timeout=150,
+        "pg-api": lambda: put_fn("pg-api", "amplify-pg-api", common(["gate.py", "lists.json", "schedules.json", "policy.py"]) + [("handler.py", ROOT / "lambdas/api/handler.py")], layer=True, mem=1024, timeout=150,
                                  env={k: S.get(k, "") for k in ("harness_guarded", "harness_baseline", "harness_hookonly", "guardrail_id", "guardrail_version")}, extra_dir="/tmp/pg-api-deps"),
     }
     for n, f in todo.items():

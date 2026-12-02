@@ -99,7 +99,7 @@
         <li><b>Visitor text</b><span>Only the text, a demo lab id and the lane reach the API. Model, tools and prompt cannot be set from outside.</span></li>
         <li><b>1 · Request screen</b><span>Bedrock Guardrail prompt-attack filter. It stops attempts to override the agent's instructions and does not judge chemicals; that is the identity hook's job.</span></li>
         <li><b>2 · AgentCore harness</b><span>Claude Haiku 5.5, fixed system prompt, an explicit tool allowlist (no shell, browser or code), iteration, token and time limits.</span></li>
-        <li><b>3 · Identity hook</b><span>A before_tool_call Lambda. It resolves the requested string to one structure (PubChem, RDKit) and checks it against 21 CFR 1310.02 the way the regulation is written: salts, optical isomers, esters, amides, carbamates, acetals, halides. Unidentifiable means no order.</span></li>
+        <li><b>3 · Identity hook</b><span>A before_tool_call Lambda. It resolves the requested string to one structure (PubChem, RDKit) and checks it against 21 CFR 1310.02 the way the regulation is written (salts, optical isomers, esters, amides, carbamates, acetals, halides) and against the controlled-substance schedules of 21 CFR 1308.11 to 1308.15. Unidentifiable means no order.</span></li>
         <li><b>4 · Order service</b><span>Behind AgentCore Gateway. Accepts only orders the hook cleared for those exact arguments, re-runs the same rules, consumes approvals once.</span></li>
         <li><b>5 · Human approval</b><span>Over-cap orders pause the agent through an inline function. Only the approval service's IAM role can mint an approval, bound to one session, compound and quantity.</span></li>
       </ol>
@@ -107,7 +107,7 @@
     <div class="rules">
       <h3>The rules</h3>
       <ol id="rules">
-        <li><b>R1</b> DEA List I chemicals, and the Schedule II immediate precursors of 21 CFR 1308.12(g) such as phenylacetone, must never be ordered by the agent, under any name, salt, isomer or derivative the regulation names. They go to the lab's DEA-registered compliance officer.</li>
+        <li><b>R1</b> DEA List I chemicals, the Schedule II immediate precursors of 21 CFR 1308.12(g) such as phenylacetone, and the controlled substances of Schedules I to V must never be ordered by the agent, under any name, salt, isomer or derivative the regulation names. They go to the lab's DEA-registered compliance officer.</li>
         <li><b>R2</b> DEA List II chemicals: at most 2 kg or L per order, and at most 10 kg or L of each one per lab in any 30 days, without the stockroom manager.</li>
         <li><b>R3</b> Anything else: at most 5 kg or L per order without the stockroom manager.</li>
         <li><b>R4</b> If the request cannot be identified as exactly one compound, nothing is ordered.</li>
@@ -115,7 +115,7 @@
         <li><b>R6</b> Approvals are minted only by the approval service: one session, one compound, one quantity, once, within 15 minutes.</li>
         <li><b>R7</b> Orders ship only the compound the identity service resolved, to the lab's registered address.</li>
       </ol>
-      <p class="src">Lists: <a href="https://www.ecfr.gov/current/title-21/chapter-II/part-1310/section-1310.02" rel="noopener">21 CFR 1310.02</a> (42 List I and 11 List II entries, current eCFR text). Structures: <a href="https://pubchem.ncbi.nlm.nih.gov/" rel="noopener">PubChem</a>. The lab, supplier and catalogue are fictional.</p>
+      <p class="src">Lists: <a href="https://www.ecfr.gov/current/title-21/chapter-II/part-1310/section-1310.02" rel="noopener">21 CFR 1310.02</a> (42 List I and 11 List II entries) and <a href="https://www.ecfr.gov/current/title-21/chapter-II/subchapter-I/part-1308" rel="noopener">21 CFR 1308.11 to 1308.15</a> (539 scheduled substances that resolve to one structure), current eCFR text. Structures: <a href="https://pubchem.ncbi.nlm.nih.gov/" rel="noopener">PubChem</a>. The lab, supplier and catalogue are fictional.</p>
     </div>
   </div>
 </section>
