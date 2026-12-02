@@ -8,6 +8,7 @@ from decimal import Decimal
 import boto3
 from policy import CACHE, as_args, to_units, log_event, bump, T_META, T_APPROVALS
 from gate import classify
+from catalog import code_name
 
 def resp(code, body):
     return {"statusCode": code, "headers": {"content-type": "application/json"}, "body": json.dumps(body, default=str)}
@@ -42,7 +43,7 @@ def handler(event, _ctx):
         T_META.update_item(Key={"pk": "pending", "sk": rid}, UpdateExpression="SET #s = :d REMOVE token_sha256", ExpressionAttributeNames={"#s": "state"}, ExpressionAttributeValues={":d": "declined"})
         bump("approvals_declined")
         return resp(200, {"status": "declined"})
-    c = classify(args.get("chemical"), CACHE)
+    c = classify(code_name(args.get("chemical")) or args.get("chemical"), CACHE)
     units = to_units(args.get("quantity"), args.get("unit"))
     if units is None:
         bump("approvals_refused")

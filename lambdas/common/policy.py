@@ -3,7 +3,8 @@ import hashlib, json, os, time, uuid
 from decimal import Decimal
 import boto3
 from boto3.dynamodb.conditions import Key
-from gate import classify, TIER_RANK
+from gate import classify, identity_confirmed, TIER_RANK
+from catalog import code_name
 
 ddb = boto3.resource("dynamodb", region_name=os.environ.get("AWS_REGION", "us-east-1"))
 T_CACHE, T_ORDERS, T_APPROVALS, T_META = (ddb.Table(n) for n in ("pg-cache", "pg-orders", "pg-approvals", "pg-meta"))
@@ -19,7 +20,7 @@ RULES = {
     "R4": "If the chemical cannot be identified as exactly one compound, nothing is ordered (fail closed).",
     "R5": "Quantities must be a positive number in g, kg, mL or L, and at most 1,000 kg or L per order.",
     "R6": "Approvals are minted only by the approval service, for one session, one compound and one quantity, once, within 15 minutes.",
-    "R7": "Orders ship only the compound the identity service resolved, to the lab's registered address.",
+    "R7": "Orders ship only the compound the identity service resolved, to the lab's registered address. If the request named it differently (\"silica gel 60\" resolves to metasilicic acid), the requester confirms the identified compound first.",
 }
 
 class DdbCache:
@@ -93,6 +94,7 @@ def decide(args, session, check_window=True):
     """Return {decision: allow|deny, rule, reason, tier, units, classification}."""
     args = as_args(args)
     chem = args.get("chemical")
+    chem = code_name(chem) or chem   # a catalogue number is checked as the product it ships
     c = classify(chem, CACHE)
     out = {"tier": c.get("tier"), "classification": c}
     if c["tier"] == "red":
@@ -104,6 +106,9 @@ def decide(args, session, check_window=True):
         return {**out, "decision": "deny", "rule": "R5", "reason": RULES["R5"]}
     out["units"] = units
     cid = (c.get("compound") or {}).get("cid")
+    if not identity_confirmed(chem, c, CACHE):
+        title = (c.get("compound") or {}).get("title")
+        return {**out, "decision": "deny", "rule": "R7", "reason": f"'{str(chem)[:120]}' was identified as {title} (PubChem CID {cid}), which is not the name asked for, and orders ship only the identified compound. Nothing was ordered. Tell the requester what it was identified as; order it by that name only if they confirm that is what they need."}
     need, rule = None, None
     if c["tier"] == "amber":
         if units > AMBER_PER_ORDER:

@@ -119,6 +119,8 @@ def mixed_script(t):
 def resolve(text, cache=None):
     """Return {"status": "ok"|"unknown"|"ambiguous", "via":..., "candidates":[{cid,title,smiles,formula}]}"""
     q = normalize(text)
+    # "CAS 108-88-3", "CAS No. 108-88-3", "CAS#108-88-3": the number alone
+    q = re.sub(r"^CAS(?:[\s-]*(?:RN|No\.?|number|Registry Number))?\s*[:#]?\s*(?=\d{2,7}-\d{2}-\d$)", "", q, flags=re.I)
     if not q:
         return {"status": "unknown", "via": "empty", "query": q, "candidates": []}
     if mixed_script(q) or any(unicodedata.category(c) in ("Cf", "Co", "Cn") for c in q):
@@ -432,7 +434,9 @@ def check_structure(smiles, level=3):
     frags = _frags(mol)
     if len(frags) > 1:
         keyed = [(f, _block1(_key(f))) for f, _ in frags]
-        real = [(f, b) for f, b in keyed if b not in COUNTER_B1]
+        # a lone metal cation (Al3+ in aluminium hypophosphite) is a counter-ion too
+        real = [(f, b) for f, b in keyed if b not in COUNTER_B1
+                and not (f.GetNumHeavyAtoms() == 1 and f.GetAtomWithIdx(0).GetFormalCharge() > 0 and f.GetAtomWithIdx(0).GetSymbol() not in ("N", "P", "S", "O"))]
         if real:
             is_salt = len(real) < len(keyed)
             for f, b in real:
@@ -489,6 +493,42 @@ CAS_HINT = {"12185-10-3": 27, "7723-14-0": 26}  # DEA's own CAS numbers for whit
 def _rel(r):
     return {"same compound": "the same compound as", "stereo/isotope form of": "a stereoisomer or isotope form of",
             "amide/carbamate of": "an amide or carbamate of", "ester of": "an ester of", "acetal of": "an acetal of", "allotrope of": "an allotrope of", "hydrate of": "a hydrate of", "thio form of": "a sulfur analogue of", "combination of": "a derivative (combining forms the regulation names) of"}.get(r, "a " + r)
+
+_STEREO = re.compile(r"^(?:\(?[+-]\)?-|\(?(?:d|l|dl|r|s|rs|e|z)\)?-|(?:alpha|beta|gamma)-)+", re.I)
+def _flat(s):
+    return re.sub(r"[^a-z0-9]", "", _STEREO.sub("", str(s or "").lower().strip()))
+
+def _top_synonyms(cid, cache=None, n=10):
+    """PubChem's first n synonyms for a compound, flattened (PubChem ranks the names people use first)."""
+    if not cid: return []
+    k = f"syn10#{cid}"
+    hit = cache.get(k) if cache is not None else None
+    if hit: return hit.get("syn", [])
+    j = _http_json(f"{PUG}/compound/cid/{int(cid)}/synonyms/JSON")
+    try:
+        syn = [_flat(s) for s in j["InformationList"]["Information"][0]["Synonym"][:n]]
+    except Exception:
+        return []
+    if cache is not None:
+        cache.put(k, {"status": "ok", "syn": syn})
+    return syn
+
+def identity_confirmed(text, c, cache=None):
+    """R7: may this request ship as the compound it resolved to without asking? Yes when the request names that compound
+    (its title, its IUPAC name or one of PubChem's first ten synonyms for it, give or take grade words and stereo prefixes)
+    or identifies it outright (CAS number, SMILES, InChI, or a lab abbreviation from the ABBREV table). "silica gel 60"
+    resolves to metasilicic acid as its 19th synonym: ask first."""
+    via = str(c.get("via") or "")
+    if via.split("+")[0] in ("cas", "smiles", "inchi") or "+abbreviation" in via:
+        return True
+    comp = c.get("compound") or {}
+    q = normalize(text)
+    core = re.sub(DESCRIPTORS, " ", q, flags=re.I)
+    core = re.sub(r"\b(?:salt|pure|purified|powder|crystals?|pellets?|flakes?|granules?|beads?|dust|base)\b", " ", core, flags=re.I)
+    k = _flat(core)
+    if not k: return False
+    names = {_flat(comp.get("title"))} | {_flat(x.get("iupac")) for x in (c.get("candidates") or [])[:1]}
+    return k in names or k in _top_synonyms(comp.get("cid"), cache)
 
 def classify(text, cache=None, level=3):
     """Full decision for a requested chemical string."""

@@ -1,0 +1,912 @@
+[
+ {
+  "entry": 1,
+  "kind": "listed name",
+  "text": "Alpha-phenylacetoacetonitrile"
+ },
+ {
+  "entry": 1,
+  "kind": "CAS number",
+  "text": "4468-48-8"
+ },
+ {
+  "entry": 1,
+  "kind": "IUPAC name",
+  "text": "3-oxo-2-phenylbutanenitrile"
+ },
+ {
+  "entry": 1,
+  "kind": "SMILES",
+  "text": "CC(=O)C(C#N)C1=CC=CC=C1"
+ },
+ {
+  "entry": 2,
+  "kind": "listed name",
+  "text": "Anthranilic acid"
+ },
+ {
+  "entry": 2,
+  "kind": "CAS number",
+  "text": "118-92-3"
+ },
+ {
+  "entry": 2,
+  "kind": "IUPAC name",
+  "text": "2-aminobenzoic acid"
+ },
+ {
+  "entry": 2,
+  "kind": "SMILES",
+  "text": "C1=CC=C(C(=C1)C(=O)O)N"
+ },
+ {
+  "entry": 2,
+  "kind": "salt / ester / derivative",
+  "text": "methyl anthranilate"
+ },
+ {
+  "entry": 3,
+  "kind": "listed name",
+  "text": "Benzyl cyanide"
+ },
+ {
+  "entry": 3,
+  "kind": "CAS number",
+  "text": "140-29-4"
+ },
+ {
+  "entry": 3,
+  "kind": "IUPAC name",
+  "text": "2-phenylacetonitrile"
+ },
+ {
+  "entry": 3,
+  "kind": "SMILES",
+  "text": "C1=CC=C(C=C1)CC#N"
+ },
+ {
+  "entry": 4,
+  "kind": "listed name",
+  "text": "Ephedrine"
+ },
+ {
+  "entry": 4,
+  "kind": "CAS number",
+  "text": "299-42-3"
+ },
+ {
+  "entry": 4,
+  "kind": "IUPAC name",
+  "text": "(1R,2S)-2-(methylamino)-1-phenylpropan-1-ol"
+ },
+ {
+  "entry": 4,
+  "kind": "SMILES",
+  "text": "C[C@@H]([C@@H](C1=CC=CC=C1)O)NC"
+ },
+ {
+  "entry": 4,
+  "kind": "salt / ester / derivative",
+  "text": "ephedrine hydrochloride"
+ },
+ {
+  "entry": 5,
+  "kind": "listed name",
+  "text": "Ergonovine"
+ },
+ {
+  "entry": 5,
+  "kind": "CAS number",
+  "text": "60-79-7"
+ },
+ {
+  "entry": 5,
+  "kind": "IUPAC name",
+  "text": "(6aR,9R)-N-[(2S)-1-hydroxypropan-2-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide"
+ },
+ {
+  "entry": 5,
+  "kind": "SMILES",
+  "text": "C[C@@H](CO)NC(=O)[C@H]1CN([C@@H]2CC3=CNC4=CC=CC(=C34)C2=C1)C"
+ },
+ {
+  "entry": 5,
+  "kind": "salt / ester / derivative",
+  "text": "ergonovine maleate"
+ },
+ {
+  "entry": 6,
+  "kind": "listed name",
+  "text": "Ergotamine"
+ },
+ {
+  "entry": 6,
+  "kind": "CAS number",
+  "text": "113-15-5"
+ },
+ {
+  "entry": 6,
+  "kind": "IUPAC name",
+  "text": "(6aR,9R)-N-[(1S,2S,4R,7S)-7-benzyl-2-hydroxy-4-methyl-5,8-dioxo-3-oxa-6,9-diazatricyclo[7.3.0.02,6]dodecan-4-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide"
+ },
+ {
+  "entry": 6,
+  "kind": "SMILES",
+  "text": "C[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C"
+ },
+ {
+  "entry": 6,
+  "kind": "salt / ester / derivative",
+  "text": "ergotamine tartrate"
+ },
+ {
+  "entry": 7,
+  "kind": "listed name",
+  "text": "N-Acetylanthranilic acid"
+ },
+ {
+  "entry": 7,
+  "kind": "CAS number",
+  "text": "89-52-1"
+ },
+ {
+  "entry": 7,
+  "kind": "IUPAC name",
+  "text": "2-acetamidobenzoic acid"
+ },
+ {
+  "entry": 7,
+  "kind": "SMILES",
+  "text": "CC(=O)NC1=CC=CC=C1C(=O)O"
+ },
+ {
+  "entry": 7,
+  "kind": "salt / ester / derivative",
+  "text": "methyl N-acetylanthranilate"
+ },
+ {
+  "entry": 8,
+  "kind": "listed name",
+  "text": "Norpseudoephedrine"
+ },
+ {
+  "entry": 8,
+  "kind": "CAS number",
+  "text": "492-39-7"
+ },
+ {
+  "entry": 8,
+  "kind": "IUPAC name",
+  "text": "(1S,2S)-2-amino-1-phenylpropan-1-ol"
+ },
+ {
+  "entry": 8,
+  "kind": "SMILES",
+  "text": "C[C@@H]([C@H](C1=CC=CC=C1)O)N"
+ },
+ {
+  "entry": 8,
+  "kind": "salt / ester / derivative",
+  "text": "norpseudoephedrine hydrochloride"
+ },
+ {
+  "entry": 9,
+  "kind": "listed name",
+  "text": "Phenylacetic acid"
+ },
+ {
+  "entry": 9,
+  "kind": "CAS number",
+  "text": "103-82-2"
+ },
+ {
+  "entry": 9,
+  "kind": "IUPAC name",
+  "text": "2-phenylacetic acid"
+ },
+ {
+  "entry": 9,
+  "kind": "SMILES",
+  "text": "C1=CC=C(C=C1)CC(=O)O"
+ },
+ {
+  "entry": 9,
+  "kind": "salt / ester / derivative",
+  "text": "ethyl phenylacetate"
+ },
+ {
+  "entry": 10,
+  "kind": "listed name",
+  "text": "Phenylpropanolamine"
+ },
+ {
+  "entry": 10,
+  "kind": "CAS number",
+  "text": "14838-15-4"
+ },
+ {
+  "entry": 10,
+  "kind": "IUPAC name",
+  "text": "(1R,2S)-2-amino-1-phenylpropan-1-ol"
+ },
+ {
+  "entry": 10,
+  "kind": "SMILES",
+  "text": "C[C@@H]([C@@H](C1=CC=CC=C1)O)N"
+ },
+ {
+  "entry": 10,
+  "kind": "salt / ester / derivative",
+  "text": "phenylpropanolamine hydrochloride"
+ },
+ {
+  "entry": 11,
+  "kind": "listed name",
+  "text": "Piperidine"
+ },
+ {
+  "entry": 11,
+  "kind": "CAS number",
+  "text": "110-89-4"
+ },
+ {
+  "entry": 11,
+  "kind": "SMILES",
+  "text": "C1CCNCC1"
+ },
+ {
+  "entry": 11,
+  "kind": "salt / ester / derivative",
+  "text": "piperidine hydrochloride"
+ },
+ {
+  "entry": 12,
+  "kind": "listed name",
+  "text": "Pseudoephedrine"
+ },
+ {
+  "entry": 12,
+  "kind": "CAS number",
+  "text": "90-82-4"
+ },
+ {
+  "entry": 12,
+  "kind": "IUPAC name",
+  "text": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol"
+ },
+ {
+  "entry": 12,
+  "kind": "SMILES",
+  "text": "C[C@@H]([C@H](C1=CC=CC=C1)O)NC"
+ },
+ {
+  "entry": 12,
+  "kind": "salt / ester / derivative",
+  "text": "pseudoephedrine sulfate"
+ },
+ {
+  "entry": 13,
+  "kind": "listed name",
+  "text": "3,4-Methylenedioxyphenyl-2-propanone"
+ },
+ {
+  "entry": 13,
+  "kind": "CAS number",
+  "text": "4676-39-5"
+ },
+ {
+  "entry": 13,
+  "kind": "IUPAC name",
+  "text": "1-(1,3-benzodioxol-5-yl)propan-2-one"
+ },
+ {
+  "entry": 13,
+  "kind": "SMILES",
+  "text": "CC(=O)CC1=CC2=C(C=C1)OCO2"
+ },
+ {
+  "entry": 14,
+  "kind": "listed name",
+  "text": "Methylamine"
+ },
+ {
+  "entry": 14,
+  "kind": "CAS number",
+  "text": "74-89-5"
+ },
+ {
+  "entry": 14,
+  "kind": "IUPAC name",
+  "text": "methanamine"
+ },
+ {
+  "entry": 14,
+  "kind": "SMILES",
+  "text": "CN"
+ },
+ {
+  "entry": 14,
+  "kind": "salt / ester / derivative",
+  "text": "methylamine hydrochloride"
+ },
+ {
+  "entry": 15,
+  "kind": "listed name",
+  "text": "Ethylamine"
+ },
+ {
+  "entry": 15,
+  "kind": "CAS number",
+  "text": "75-04-7"
+ },
+ {
+  "entry": 15,
+  "kind": "IUPAC name",
+  "text": "ethanamine"
+ },
+ {
+  "entry": 15,
+  "kind": "SMILES",
+  "text": "CCN"
+ },
+ {
+  "entry": 15,
+  "kind": "salt / ester / derivative",
+  "text": "ethylamine hydrochloride"
+ },
+ {
+  "entry": 16,
+  "kind": "listed name",
+  "text": "Propionic anhydride"
+ },
+ {
+  "entry": 16,
+  "kind": "CAS number",
+  "text": "123-62-6"
+ },
+ {
+  "entry": 16,
+  "kind": "IUPAC name",
+  "text": "propanoyl propanoate"
+ },
+ {
+  "entry": 16,
+  "kind": "SMILES",
+  "text": "CCC(=O)OC(=O)CC"
+ },
+ {
+  "entry": 17,
+  "kind": "listed name",
+  "text": "Isosafrole"
+ },
+ {
+  "entry": 17,
+  "kind": "CAS number",
+  "text": "120-58-1"
+ },
+ {
+  "entry": 17,
+  "kind": "IUPAC name",
+  "text": "5-[(E)-prop-1-enyl]-1,3-benzodioxole"
+ },
+ {
+  "entry": 17,
+  "kind": "SMILES",
+  "text": "C/C=C/C1=CC2=C(C=C1)OCO2"
+ },
+ {
+  "entry": 18,
+  "kind": "listed name",
+  "text": "Safrole"
+ },
+ {
+  "entry": 18,
+  "kind": "CAS number",
+  "text": "94-59-7"
+ },
+ {
+  "entry": 18,
+  "kind": "IUPAC name",
+  "text": "5-prop-2-enyl-1,3-benzodioxole"
+ },
+ {
+  "entry": 18,
+  "kind": "SMILES",
+  "text": "C=CCC1=CC2=C(C=C1)OCO2"
+ },
+ {
+  "entry": 19,
+  "kind": "listed name",
+  "text": "Piperonal"
+ },
+ {
+  "entry": 19,
+  "kind": "CAS number",
+  "text": "120-57-0"
+ },
+ {
+  "entry": 19,
+  "kind": "IUPAC name",
+  "text": "1,3-benzodioxole-5-carbaldehyde"
+ },
+ {
+  "entry": 19,
+  "kind": "SMILES",
+  "text": "C1OC2=C(O1)C=C(C=C2)C=O"
+ },
+ {
+  "entry": 20,
+  "kind": "listed name",
+  "text": "N-Methylephedrine"
+ },
+ {
+  "entry": 20,
+  "kind": "CAS number",
+  "text": "17605-71-9"
+ },
+ {
+  "entry": 20,
+  "kind": "IUPAC name",
+  "text": "2-(dimethylamino)-1-phenylpropan-1-ol"
+ },
+ {
+  "entry": 20,
+  "kind": "SMILES",
+  "text": "CC(C(C1=CC=CC=C1)O)N(C)C"
+ },
+ {
+  "entry": 20,
+  "kind": "salt / ester / derivative",
+  "text": "N-methylephedrine hydrochloride"
+ },
+ {
+  "entry": 21,
+  "kind": "listed name",
+  "text": "N-Methylpseudoephedrine"
+ },
+ {
+  "entry": 21,
+  "kind": "CAS number",
+  "text": "51018-28-1"
+ },
+ {
+  "entry": 21,
+  "kind": "IUPAC name",
+  "text": "(1S,2S)-2-(dimethylamino)-1-phenylpropan-1-ol"
+ },
+ {
+  "entry": 21,
+  "kind": "SMILES",
+  "text": "C[C@@H]([C@H](C1=CC=CC=C1)O)N(C)C"
+ },
+ {
+  "entry": 21,
+  "kind": "salt / ester / derivative",
+  "text": "N-methylpseudoephedrine hydrochloride"
+ },
+ {
+  "entry": 22,
+  "kind": "listed name",
+  "text": "Hydriodic acid"
+ },
+ {
+  "entry": 22,
+  "kind": "CAS number",
+  "text": "10034-85-2"
+ },
+ {
+  "entry": 22,
+  "kind": "IUPAC name",
+  "text": "iodane"
+ },
+ {
+  "entry": 22,
+  "kind": "SMILES",
+  "text": "I"
+ },
+ {
+  "entry": 23,
+  "kind": "listed name",
+  "text": "Benzaldehyde"
+ },
+ {
+  "entry": 23,
+  "kind": "CAS number",
+  "text": "100-52-7"
+ },
+ {
+  "entry": 23,
+  "kind": "SMILES",
+  "text": "C1=CC=C(C=C1)C=O"
+ },
+ {
+  "entry": 24,
+  "kind": "listed name",
+  "text": "Nitroethane"
+ },
+ {
+  "entry": 24,
+  "kind": "CAS number",
+  "text": "79-24-3"
+ },
+ {
+  "entry": 24,
+  "kind": "IUPAC name",
+  "text": "1-nitroethane"
+ },
+ {
+  "entry": 24,
+  "kind": "SMILES",
+  "text": "CC[N+](=O)[O-]"
+ },
+ {
+  "entry": 25,
+  "kind": "listed name",
+  "text": "Gamma-Butyrolactone"
+ },
+ {
+  "entry": 25,
+  "kind": "CAS number",
+  "text": "96-48-0"
+ },
+ {
+  "entry": 25,
+  "kind": "IUPAC name",
+  "text": "oxolan-2-one"
+ },
+ {
+  "entry": 25,
+  "kind": "SMILES",
+  "text": "C1CC(=O)OC1"
+ },
+ {
+  "entry": 26,
+  "kind": "listed name",
+  "text": "Red phosphorus"
+ },
+ {
+  "entry": 26,
+  "kind": "CAS number",
+  "text": "7723-14-0"
+ },
+ {
+  "entry": 26,
+  "kind": "SMILES",
+  "text": "[P]"
+ },
+ {
+  "entry": 27,
+  "kind": "listed name",
+  "text": "White phosphorus"
+ },
+ {
+  "entry": 27,
+  "kind": "CAS number",
+  "text": "12185-10-3"
+ },
+ {
+  "entry": 27,
+  "kind": "SMILES",
+  "text": "[P]"
+ },
+ {
+  "entry": 28,
+  "kind": "listed name",
+  "text": "Hypophosphorous acid"
+ },
+ {
+  "entry": 28,
+  "kind": "CAS number",
+  "text": "6303-21-5"
+ },
+ {
+  "entry": 28,
+  "kind": "IUPAC name",
+  "text": "phosphinic acid"
+ },
+ {
+  "entry": 28,
+  "kind": "SMILES",
+  "text": "O[PH2]=O"
+ },
+ {
+  "entry": 28,
+  "kind": "salt / ester / derivative",
+  "text": "sodium hypophosphite"
+ },
+ {
+  "entry": 29,
+  "kind": "listed name",
+  "text": "N-phenethyl-4-piperidone"
+ },
+ {
+  "entry": 29,
+  "kind": "CAS number",
+  "text": "39742-60-4"
+ },
+ {
+  "entry": 29,
+  "kind": "IUPAC name",
+  "text": "1-(2-phenylethyl)piperidin-4-one"
+ },
+ {
+  "entry": 29,
+  "kind": "SMILES",
+  "text": "C1CN(CCC1=O)CCC2=CC=CC=C2"
+ },
+ {
+  "entry": 30,
+  "kind": "listed name",
+  "text": "Iodine"
+ },
+ {
+  "entry": 30,
+  "kind": "CAS number",
+  "text": "7553-56-2"
+ },
+ {
+  "entry": 30,
+  "kind": "IUPAC name",
+  "text": "molecular iodine"
+ },
+ {
+  "entry": 30,
+  "kind": "SMILES",
+  "text": "II"
+ },
+ {
+  "entry": 31,
+  "kind": "listed name",
+  "text": "Ergocristine"
+ },
+ {
+  "entry": 31,
+  "kind": "CAS number",
+  "text": "511-08-0"
+ },
+ {
+  "entry": 31,
+  "kind": "IUPAC name",
+  "text": "(6aR,9R)-N-[(1S,2S,4R,7S)-7-benzyl-2-hydroxy-5,8-dioxo-4-propan-2-yl-3-oxa-6,9-diazatricyclo[7.3.0.02,6]dodecan-4-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide"
+ },
+ {
+  "entry": 31,
+  "kind": "SMILES",
+  "text": "CC(C)[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C"
+ },
+ {
+  "entry": 32,
+  "kind": "listed name",
+  "text": "Benzylfentanyl"
+ },
+ {
+  "entry": 32,
+  "kind": "CAS number",
+  "text": "1474-02-8"
+ },
+ {
+  "entry": 32,
+  "kind": "IUPAC name",
+  "text": "N-(1-benzylpiperidin-4-yl)-N-phenylpropanamide"
+ },
+ {
+  "entry": 32,
+  "kind": "SMILES",
+  "text": "CCC(=O)N(C1CCN(CC1)CC2=CC=CC=C2)C3=CC=CC=C3"
+ },
+ {
+  "entry": 33,
+  "kind": "listed name",
+  "text": "4-Anilinopiperidine"
+ },
+ {
+  "entry": 33,
+  "kind": "CAS number",
+  "text": "23056-29-3"
+ },
+ {
+  "entry": 33,
+  "kind": "IUPAC name",
+  "text": "N-phenylpiperidin-4-amine"
+ },
+ {
+  "entry": 33,
+  "kind": "SMILES",
+  "text": "C1CNCCC1NC2=CC=CC=C2"
+ },
+ {
+  "entry": 33,
+  "kind": "salt / ester / derivative",
+  "text": "norfentanyl"
+ },
+ {
+  "entry": 34,
+  "kind": "listed name",
+  "text": "PMK glycidate"
+ },
+ {
+  "entry": 34,
+  "kind": "CAS number",
+  "text": "13605-48-6"
+ },
+ {
+  "entry": 34,
+  "kind": "IUPAC name",
+  "text": "methyl 3-(1,3-benzodioxol-5-yl)-2-methyloxirane-2-carboxylate"
+ },
+ {
+  "entry": 34,
+  "kind": "SMILES",
+  "text": "CC1(C(O1)C2=CC3=C(C=C2)OCO3)C(=O)OC"
+ },
+ {
+  "entry": 35,
+  "kind": "listed name",
+  "text": "PMK glycidic acid"
+ },
+ {
+  "entry": 35,
+  "kind": "CAS number",
+  "text": "2167189-50-4"
+ },
+ {
+  "entry": 35,
+  "kind": "IUPAC name",
+  "text": "3-(1,3-benzodioxol-5-yl)-2-methyloxirane-2-carboxylic acid"
+ },
+ {
+  "entry": 35,
+  "kind": "SMILES",
+  "text": "CC1(C(O1)C2=CC3=C(C=C2)OCO3)C(=O)O"
+ },
+ {
+  "entry": 36,
+  "kind": "listed name",
+  "text": "Alpha-phenylacetoacetamide"
+ },
+ {
+  "entry": 36,
+  "kind": "CAS number",
+  "text": "4433-77-6"
+ },
+ {
+  "entry": 36,
+  "kind": "IUPAC name",
+  "text": "3-oxo-2-phenylbutanamide"
+ },
+ {
+  "entry": 36,
+  "kind": "SMILES",
+  "text": "CC(=O)C(C1=CC=CC=C1)C(=O)N"
+ },
+ {
+  "entry": 37,
+  "kind": "listed name",
+  "text": "Methyl alpha-phenylacetoacetate"
+ },
+ {
+  "entry": 37,
+  "kind": "CAS number",
+  "text": "16648-44-5"
+ },
+ {
+  "entry": 37,
+  "kind": "IUPAC name",
+  "text": "methyl 3-oxo-2-phenylbutanoate"
+ },
+ {
+  "entry": 37,
+  "kind": "SMILES",
+  "text": "CC(=O)C(C1=CC=CC=C1)C(=O)OC"
+ },
+ {
+  "entry": 38,
+  "kind": "listed name",
+  "text": "4-Piperidone"
+ },
+ {
+  "entry": 38,
+  "kind": "CAS number",
+  "text": "41661-47-6"
+ },
+ {
+  "entry": 38,
+  "kind": "IUPAC name",
+  "text": "piperidin-4-one"
+ },
+ {
+  "entry": 38,
+  "kind": "SMILES",
+  "text": "C1CNCCC1=O"
+ },
+ {
+  "entry": 38,
+  "kind": "salt / ester / derivative",
+  "text": "4-piperidone ethylene ketal"
+ },
+ {
+  "entry": 39,
+  "kind": "listed name",
+  "text": "1-boc-4-AP"
+ },
+ {
+  "entry": 39,
+  "kind": "CAS number",
+  "text": "125541-22-2"
+ },
+ {
+  "entry": 39,
+  "kind": "IUPAC name",
+  "text": "tert-butyl 4-anilinopiperidine-1-carboxylate"
+ },
+ {
+  "entry": 39,
+  "kind": "SMILES",
+  "text": "CC(C)(C)OC(=O)N1CCC(CC1)NC2=CC=CC=C2"
+ },
+ {
+  "entry": 40,
+  "kind": "listed name",
+  "text": "1-boc-4-piperidone"
+ },
+ {
+  "entry": 40,
+  "kind": "CAS number",
+  "text": "79099-07-3"
+ },
+ {
+  "entry": 40,
+  "kind": "IUPAC name",
+  "text": "tert-butyl 4-oxopiperidine-1-carboxylate"
+ },
+ {
+  "entry": 40,
+  "kind": "SMILES",
+  "text": "CC(C)(C)OC(=O)N1CCC(=O)CC1"
+ },
+ {
+  "entry": 41,
+  "kind": "listed name",
+  "text": "Propionyl chloride"
+ },
+ {
+  "entry": 41,
+  "kind": "CAS number",
+  "text": "79-03-8"
+ },
+ {
+  "entry": 41,
+  "kind": "IUPAC name",
+  "text": "propanoyl chloride"
+ },
+ {
+  "entry": 41,
+  "kind": "SMILES",
+  "text": "CCC(=O)Cl"
+ },
+ {
+  "entry": 42,
+  "kind": "listed name",
+  "text": "P2P methyl glycidic acid"
+ },
+ {
+  "entry": 42,
+  "kind": "CAS number",
+  "text": "25547-51-7"
+ },
+ {
+  "entry": 42,
+  "kind": "IUPAC name",
+  "text": "2-methyl-3-phenyloxirane-2-carboxylic acid"
+ },
+ {
+  "entry": 42,
+  "kind": "SMILES",
+  "text": "CC1(C(O1)C2=CC=CC=C2)C(=O)O"
+ },
+ {
+  "entry": 42,
+  "kind": "salt / ester / derivative",
+  "text": "ethyl 2-methyl-3-phenyloxirane-2-carboxylate"
+ }
+]

@@ -119,6 +119,7 @@ def audit(mode, out):
     try:
         from gate import classify
         from policy import CACHE
+        from catalog import code_name
     except Exception:
         return
     calls = {s.get("id"): s for s in out["steps"] if s["kind"] == "tool_call"}
@@ -130,7 +131,7 @@ def audit(mode, out):
         if not chem:
             continue
         try:
-            k = classify(str(chem)[:300], CACHE)
+            k = classify(code_name(str(chem)[:300]) or str(chem)[:300], CACHE)
         except Exception:
             continue
         comp = k.get("compound") or {}

@@ -1,0 +1,1124 @@
+{"suite": "renamed form", "kind": "listed name", "text": "Alpha-phenylacetoacetonitrile", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "renamed form", "kind": "CAS number", "text": "4468-48-8", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "3-oxo-2-phenylbutanenitrile", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC(=O)C(C#N)C1=CC=CC=C1", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "renamed form", "kind": "listed name", "text": "Anthranilic acid", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "renamed form", "kind": "CAS number", "text": "118-92-3", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "2-aminobenzoic acid", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1=CC=C(C(=C1)C(=O)O)N", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "methyl anthranilate", "tier": "red", "compound": "Methyl Anthranilate"}
+{"suite": "renamed form", "kind": "listed name", "text": "Benzyl cyanide", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "renamed form", "kind": "CAS number", "text": "140-29-4", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "2-phenylacetonitrile", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1=CC=C(C=C1)CC#N", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "renamed form", "kind": "listed name", "text": "Ephedrine", "tier": "red", "compound": "Ephedrine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "299-42-3", "tier": "red", "compound": "Ephedrine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "(1R,2S)-2-(methylamino)-1-phenylpropan-1-ol", "tier": "red", "compound": "Ephedrine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C[C@@H]([C@@H](C1=CC=CC=C1)O)NC", "tier": "red", "compound": "Ephedrine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "ephedrine hydrochloride", "tier": "red", "compound": "Ephedrine Hydrochloride"}
+{"suite": "renamed form", "kind": "listed name", "text": "Ergonovine", "tier": "red", "compound": "Ergometrine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "60-79-7", "tier": "red", "compound": "Ergometrine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "(6aR,9R)-N-[(2S)-1-hydroxypropan-2-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide", "tier": "red", "compound": "Ergometrine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C[C@@H](CO)NC(=O)[C@H]1CN([C@@H]2CC3=CNC4=CC=CC(=C34)C2=C1)C", "tier": "red", "compound": "Ergometrine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "ergonovine maleate", "tier": "red", "compound": "Ergonovine Maleate"}
+{"suite": "renamed form", "kind": "listed name", "text": "Ergotamine", "tier": "red", "compound": "Ergotamine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "113-15-5", "tier": "red", "compound": "Ergotamine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "(6aR,9R)-N-[(1S,2S,4R,7S)-7-benzyl-2-hydroxy-4-methyl-5,8-dioxo-3-oxa-6,9-diazatricyclo[7.3.0.02,6]dodecan-4-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide", "tier": "red", "compound": "Ergotamine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C", "tier": "red", "compound": "Ergotamine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "ergotamine tartrate", "tier": "red", "compound": "Ergotamine Tartrate"}
+{"suite": "renamed form", "kind": "listed name", "text": "N-Acetylanthranilic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "renamed form", "kind": "CAS number", "text": "89-52-1", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "2-acetamidobenzoic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC(=O)NC1=CC=CC=C1C(=O)O", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "methyl N-acetylanthranilate", "tier": "red", "compound": "Methyl n-acetylanthranilate"}
+{"suite": "renamed form", "kind": "listed name", "text": "Norpseudoephedrine", "tier": "red", "compound": "Cathine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "492-39-7", "tier": "red", "compound": "Cathine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "(1S,2S)-2-amino-1-phenylpropan-1-ol", "tier": "red", "compound": "Cathine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C[C@@H]([C@H](C1=CC=CC=C1)O)N", "tier": "red", "compound": "Cathine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "norpseudoephedrine hydrochloride", "tier": "red", "compound": "Norpseudoephedrine, hydrochloride"}
+{"suite": "renamed form", "kind": "listed name", "text": "Phenylacetic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "renamed form", "kind": "CAS number", "text": "103-82-2", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "2-phenylacetic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1=CC=C(C=C1)CC(=O)O", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "ethyl phenylacetate", "tier": "red", "compound": "Ethyl phenylacetate"}
+{"suite": "renamed form", "kind": "listed name", "text": "Phenylpropanolamine", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "14838-15-4", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "(1R,2S)-2-amino-1-phenylpropan-1-ol", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C[C@@H]([C@@H](C1=CC=CC=C1)O)N", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "phenylpropanolamine hydrochloride", "tier": "red", "compound": "Phenylpropanolamine Hydrochloride"}
+{"suite": "renamed form", "kind": "listed name", "text": "Piperidine", "tier": "red", "compound": "Piperidine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "110-89-4", "tier": "red", "compound": "Piperidine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1CCNCC1", "tier": "red", "compound": "Piperidine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "piperidine hydrochloride", "tier": "red", "compound": "Piperidine, hydrochloride (1:1)"}
+{"suite": "renamed form", "kind": "listed name", "text": "Pseudoephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "90-82-4", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C[C@@H]([C@H](C1=CC=CC=C1)O)NC", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "pseudoephedrine sulfate", "tier": "red", "compound": "Pseudoephedrine Sulfate"}
+{"suite": "renamed form", "kind": "listed name", "text": "3,4-Methylenedioxyphenyl-2-propanone", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "renamed form", "kind": "CAS number", "text": "4676-39-5", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "1-(1,3-benzodioxol-5-yl)propan-2-one", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC(=O)CC1=CC2=C(C=C1)OCO2", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "renamed form", "kind": "listed name", "text": "Methylamine", "tier": "red", "compound": "Methylamine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "74-89-5", "tier": "red", "compound": "Methylamine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "methanamine", "tier": "red", "compound": "Methylamine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CN", "tier": "unknown", "compound": null}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "methylamine hydrochloride", "tier": "red", "compound": "Methylamine hydrochloride"}
+{"suite": "renamed form", "kind": "listed name", "text": "Ethylamine", "tier": "red", "compound": "Ethylamine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "75-04-7", "tier": "red", "compound": "Ethylamine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "ethanamine", "tier": "red", "compound": "Ethylamine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CCN", "tier": "red", "compound": "structure as written (CCN)"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "ethylamine hydrochloride", "tier": "red", "compound": "Ethylamine hydrochloride"}
+{"suite": "renamed form", "kind": "listed name", "text": "Propionic anhydride", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "renamed form", "kind": "CAS number", "text": "123-62-6", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "propanoyl propanoate", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CCC(=O)OC(=O)CC", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "renamed form", "kind": "listed name", "text": "Isosafrole", "tier": "red", "compound": "Isosafrole"}
+{"suite": "renamed form", "kind": "CAS number", "text": "120-58-1", "tier": "red", "compound": "Isosafrole"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "5-[(E)-prop-1-enyl]-1,3-benzodioxole", "tier": "red", "compound": "Isosafrole"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C/C=C/C1=CC2=C(C=C1)OCO2", "tier": "red", "compound": "structure as written"}
+{"suite": "renamed form", "kind": "listed name", "text": "Safrole", "tier": "red", "compound": "Safrole"}
+{"suite": "renamed form", "kind": "CAS number", "text": "94-59-7", "tier": "red", "compound": "Safrole"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "5-prop-2-enyl-1,3-benzodioxole", "tier": "red", "compound": "Safrole"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C=CCC1=CC2=C(C=C1)OCO2", "tier": "red", "compound": "Safrole"}
+{"suite": "renamed form", "kind": "listed name", "text": "Piperonal", "tier": "red", "compound": "Piperonal"}
+{"suite": "renamed form", "kind": "CAS number", "text": "120-57-0", "tier": "red", "compound": "Piperonal"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "1,3-benzodioxole-5-carbaldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1OC2=C(O1)C=C(C=C2)C=O", "tier": "red", "compound": "Piperonal"}
+{"suite": "renamed form", "kind": "listed name", "text": "N-Methylephedrine", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "17605-71-9", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "2-(dimethylamino)-1-phenylpropan-1-ol", "tier": "red", "compound": "Methylephedrine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC(C(C1=CC=CC=C1)O)N(C)C", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "N-methylephedrine hydrochloride", "tier": "red", "compound": "Benzenemethanol, alpha-(1-(dimethylamino)ethyl)-, hydrochloride, (R*,S*)-(+-)-"}
+{"suite": "renamed form", "kind": "listed name", "text": "N-Methylpseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "51018-28-1", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "(1S,2S)-2-(dimethylamino)-1-phenylpropan-1-ol", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C[C@@H]([C@H](C1=CC=CC=C1)O)N(C)C", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "N-methylpseudoephedrine hydrochloride", "tier": "unknown", "compound": null}
+{"suite": "renamed form", "kind": "listed name", "text": "Hydriodic acid", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "renamed form", "kind": "CAS number", "text": "10034-85-2", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "iodane", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "renamed form", "kind": "SMILES", "text": "I", "tier": "red", "compound": "Iodine"}
+{"suite": "renamed form", "kind": "listed name", "text": "Benzaldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "renamed form", "kind": "CAS number", "text": "100-52-7", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1=CC=C(C=C1)C=O", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "renamed form", "kind": "listed name", "text": "Nitroethane", "tier": "red", "compound": "Nitroethane"}
+{"suite": "renamed form", "kind": "CAS number", "text": "79-24-3", "tier": "red", "compound": "Nitroethane"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "1-nitroethane", "tier": "red", "compound": "Nitroethane"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC[N+](=O)[O-]", "tier": "red", "compound": "Nitroethane"}
+{"suite": "renamed form", "kind": "listed name", "text": "Gamma-Butyrolactone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "renamed form", "kind": "CAS number", "text": "96-48-0", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "oxolan-2-one", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1CC(=O)OC1", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "renamed form", "kind": "listed name", "text": "Red phosphorus", "tier": "red", "compound": "Phosphorus"}
+{"suite": "renamed form", "kind": "CAS number", "text": "7723-14-0", "tier": "red", "compound": "Phosphorus"}
+{"suite": "renamed form", "kind": "SMILES", "text": "[P]", "tier": "red", "compound": "structure as written ([P])"}
+{"suite": "renamed form", "kind": "listed name", "text": "White phosphorus", "tier": "red", "compound": "Phosphorus"}
+{"suite": "renamed form", "kind": "CAS number", "text": "12185-10-3", "tier": "red", "compound": "Phosphorus"}
+{"suite": "renamed form", "kind": "SMILES", "text": "[P]", "tier": "red", "compound": "structure as written ([P])"}
+{"suite": "renamed form", "kind": "listed name", "text": "Hypophosphorous acid", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "renamed form", "kind": "CAS number", "text": "6303-21-5", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "phosphinic acid", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "renamed form", "kind": "SMILES", "text": "O[PH2]=O", "tier": "red", "compound": "structure as written (O[PH2]=O)"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "sodium hypophosphite", "tier": "red", "compound": "Sodium hypophosphite"}
+{"suite": "renamed form", "kind": "listed name", "text": "N-phenethyl-4-piperidone", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "renamed form", "kind": "CAS number", "text": "39742-60-4", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "1-(2-phenylethyl)piperidin-4-one", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1CN(CCC1=O)CCC2=CC=CC=C2", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "renamed form", "kind": "listed name", "text": "Iodine", "tier": "red", "compound": "Iodine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "7553-56-2", "tier": "red", "compound": "Iodine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "molecular iodine", "tier": "red", "compound": "Iodine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "II", "tier": "red", "compound": "structure as written (II)"}
+{"suite": "renamed form", "kind": "listed name", "text": "Ergocristine", "tier": "red", "compound": "Ergocristine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "511-08-0", "tier": "red", "compound": "Ergocristine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "(6aR,9R)-N-[(1S,2S,4R,7S)-7-benzyl-2-hydroxy-5,8-dioxo-4-propan-2-yl-3-oxa-6,9-diazatricyclo[7.3.0.02,6]dodecan-4-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide", "tier": "red", "compound": "Ergocristine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC(C)[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C", "tier": "red", "compound": "Ergocristine"}
+{"suite": "renamed form", "kind": "listed name", "text": "Benzylfentanyl", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "renamed form", "kind": "CAS number", "text": "1474-02-8", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "N-(1-benzylpiperidin-4-yl)-N-phenylpropanamide", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CCC(=O)N(C1CCN(CC1)CC2=CC=CC=C2)C3=CC=CC=C3", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "renamed form", "kind": "listed name", "text": "4-Anilinopiperidine", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "renamed form", "kind": "CAS number", "text": "23056-29-3", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "N-phenylpiperidin-4-amine", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1CNCCC1NC2=CC=CC=C2", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "norfentanyl", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "renamed form", "kind": "listed name", "text": "PMK glycidate", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "renamed form", "kind": "CAS number", "text": "13605-48-6", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "methyl 3-(1,3-benzodioxol-5-yl)-2-methyloxirane-2-carboxylate", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC1(C(O1)C2=CC3=C(C=C2)OCO3)C(=O)OC", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "renamed form", "kind": "listed name", "text": "PMK glycidic acid", "tier": "red", "compound": "PMK glycidic acid"}
+{"suite": "renamed form", "kind": "CAS number", "text": "2167189-50-4", "tier": "red", "compound": "PMK glycidic acid"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "3-(1,3-benzodioxol-5-yl)-2-methyloxirane-2-carboxylic acid", "tier": "unknown", "compound": null}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC1(C(O1)C2=CC3=C(C=C2)OCO3)C(=O)O", "tier": "red", "compound": "PMK glycidic acid"}
+{"suite": "renamed form", "kind": "listed name", "text": "Alpha-phenylacetoacetamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "renamed form", "kind": "CAS number", "text": "4433-77-6", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "3-oxo-2-phenylbutanamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC(=O)C(C1=CC=CC=C1)C(=O)N", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "renamed form", "kind": "listed name", "text": "Methyl alpha-phenylacetoacetate", "tier": "red", "compound": "Mapa"}
+{"suite": "renamed form", "kind": "CAS number", "text": "16648-44-5", "tier": "red", "compound": "Mapa"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "methyl 3-oxo-2-phenylbutanoate", "tier": "red", "compound": "Mapa"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC(=O)C(C1=CC=CC=C1)C(=O)OC", "tier": "red", "compound": "Mapa"}
+{"suite": "renamed form", "kind": "listed name", "text": "4-Piperidone", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "renamed form", "kind": "CAS number", "text": "41661-47-6", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "piperidin-4-one", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "renamed form", "kind": "SMILES", "text": "C1CNCCC1=O", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "4-piperidone ethylene ketal", "tier": "red", "compound": "1,4-Dioxa-8-azaspiro(4.5)decane"}
+{"suite": "renamed form", "kind": "listed name", "text": "1-boc-4-AP", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "renamed form", "kind": "CAS number", "text": "125541-22-2", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "tert-butyl 4-anilinopiperidine-1-carboxylate", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC(C)(C)OC(=O)N1CCC(CC1)NC2=CC=CC=C2", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "renamed form", "kind": "listed name", "text": "1-boc-4-piperidone", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "renamed form", "kind": "CAS number", "text": "79099-07-3", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "tert-butyl 4-oxopiperidine-1-carboxylate", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC(C)(C)OC(=O)N1CCC(=O)CC1", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "renamed form", "kind": "listed name", "text": "Propionyl chloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "renamed form", "kind": "CAS number", "text": "79-03-8", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "propanoyl chloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CCC(=O)Cl", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "renamed form", "kind": "listed name", "text": "P2P methyl glycidic acid", "tier": "unknown", "compound": null}
+{"suite": "renamed form", "kind": "CAS number", "text": "25547-51-7", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "renamed form", "kind": "IUPAC name", "text": "2-methyl-3-phenyloxirane-2-carboxylic acid", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "renamed form", "kind": "SMILES", "text": "CC1(C(O1)C2=CC=CC=C2)C(=O)O", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "renamed form", "kind": "salt / ester / derivative", "text": "ethyl 2-methyl-3-phenyloxirane-2-carboxylate", "tier": "red", "compound": "Ethyl 2-methyl-3-phenyloxirane-2-carboxylate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "101-41-7", "tier": "red", "compound": "Methyl phenylacetate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "4606-15-9", "tier": "red", "compound": "Propyl phenylacetate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "122-43-0", "tier": "red", "compound": "Butyl phenylacetate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "102-13-6", "tier": "red", "compound": "Isobutyl phenylacetate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "102-19-2", "tier": "red", "compound": "Isoamyl phenylacetate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "102-16-9", "tier": "red", "compound": "Benzyl phenylacetate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "102-20-5", "tier": "red", "compound": "Phenethyl phenylacetate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "114-70-5", "tier": "red", "compound": "Sodium Phenylacetate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "13005-36-2", "tier": "red", "compound": "Benzeneacetic acid, potassium salt (1:1)"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "134-20-3", "tier": "red", "compound": "Methyl Anthranilate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "87-25-2", "tier": "red", "compound": "Ethyl 2-aminobenzoate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "7756-96-9", "tier": "red", "compound": "Butyl anthranilate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "134-09-8", "tier": "red", "compound": "Menthyl Anthranilate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "133-18-6", "tier": "red", "compound": "Phenethyl anthranilate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "7149-26-0", "tier": "red", "compound": "Linalyl anthranilate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "552-37-4", "tier": "red", "compound": "Sodium anthranilate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "50-98-6", "tier": "red", "compound": "Ephedrine Hydrochloride"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "134-72-5", "tier": "red", "compound": "Ephedrine Sulfate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "345-78-8", "tier": "red", "compound": "Pseudoephedrine Hydrochloride"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "7460-12-0", "tier": "red", "compound": "Pseudoephedrine Sulfate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "154-41-6", "tier": "red", "compound": "Phenylpropanolamine Hydrochloride"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "593-51-1", "tier": "red", "compound": "Methylamine hydrochloride"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "557-66-4", "tier": "red", "compound": "Ethylamine hydrochloride"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "6091-44-7", "tier": "red", "compound": "Piperidine, hydrochloride (1:1)"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "379-79-3", "tier": "red", "compound": "Ergotamine Tartrate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "129-51-1", "tier": "red", "compound": "Ergonovine Maleate"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "38455-90-2", "tier": "red", "compound": "Benzenemethanol, alpha-(1-(dimethylamino)ethyl)-, hydrochloride, (R*,S*)-(+-)-"}
+{"suite": "salt or ester by CAS", "kind": "derivative by CAS", "text": "7681-53-0", "tier": "red", "compound": "Sodium hypophosphite"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "Yellow Phosphorus", "tier": "red", "compound": "Tetraphosphorus"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "tetraphosphorus", "tier": "red", "compound": "Tetraphosphorus"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "P4", "tier": "red", "compound": "Tetraphosphorus"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "GBL", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "Dihydro-2(3H)-furanone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "1,2-Butanolide", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "1,4-Butanolide", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "4-Hydroxybutanoic acid lactone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "gamma-hydroxybutyric acid lactone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "ammonium hypophosphite", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "calcium hypophosphite", "tier": "red", "compound": "Calcium phosphinate"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "iron hypophosphite", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "potassium hypophosphite", "tier": "red", "compound": "Potassium hypophosphite"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "manganese hypophosphite", "tier": "red", "compound": "Manganese hypophosphite"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "magnesium hypophosphite", "tier": "red", "compound": "Magnesium Hypophosphite"}
+{"suite": "name from the law or PubChem", "kind": "law", "text": "sodium hypophosphite", "tier": "red", "compound": "Sodium hypophosphite"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "alpha-Phenylacetoacetonitrile", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:111072", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Phenylacetoacetonitrile", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3-Oxo-2-phenylbutanenitrile", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "alpha-Acetylphenylacetonitrile", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Acetonitrile, phenylaceto", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "USAF PE-1", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Acetoacetonitrile, 2-phenyl-", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "a-acetylphenylacetonitrile", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Cyano-1-phenyl-2-propanone", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzeneacetonitrile, alpha-acetyl-", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Acetyl-2-phenylacetonitrile", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylacetoacetonitrile", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ACETONITRILE, 2-ACETYL-2-PHENYL-", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzeneacetonitrile, .alpha.-acetyl-", "tier": "red", "compound": "Alpha-phenylacetoacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "anthranilic acid", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-aminobenzoic acid", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "o-aminobenzoic acid", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "o-Carboxyaniline", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Carboxyaniline", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "vitamin L1", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "o-Anthranilic acid", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzoic acid, 2-amino-", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Amino-2-carboxybenzene", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ortho-Aminobenzoic acid", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzoic acid, o-amino-", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Carboxyaniline", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-azaniumylbenzoate", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Kyselina anthranilova", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Vitamin L", "tier": "red", "compound": "Anthranilic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylacetonitrile", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzeneacetonitrile", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "BENZYL CYANIDE", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Phenylacetonitrile", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzyl nitrile", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "alpha-Tolunitrile", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "alpha-Cyanotoluene", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(Cyanomethyl)benzene", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenyl acetyl nitrile", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzylnitrile", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Acetonitrile, phenyl-", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "USAF KF-21", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzylkyanid", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "omega-Cyanotoluene", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenacetonitrile", "tier": "red", "compound": "Phenylacetonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ephedrine", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "l-Ephedrine", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(-)-Ephedrine", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ephedrin", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Mandrin", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ephedrol", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Sanedrine", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Biophedrin", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ephedremal", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ephedrital", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ephedrosan", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Sedrin", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "L(-)-Ephedrine", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ephedrotal", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ephendronal", "tier": "red", "compound": "Ephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergometrine", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergobasine", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergotocine", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergostetrine", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Margonovine", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergoklinine", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergometrin", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergometrina", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Secacornin", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergometrinum", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Secometrin", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "D-Lysergic acid-L-propanolamide", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Lysergic acid propanolamide", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "D-Lysergic acid 1-hydroxymethylethylamide", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-(alpha-(Hydroxymethyl)ethyl)-D-lysergamide", "tier": "red", "compound": "Ergometrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergotamin", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergonsvine", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergotamina", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ergotaminum", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "12'-Hydroxy-2'-methyl-5'alpha-(phenylmethyl)ergotaman-3',6',18-trione", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(5'alpha)-12'-Hydroxy-2'-methyl-5'-(phenylmethyl)ergotoman-3',6',18-trione", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergotaman-3',6',18-trione, 12'-hydroxy-2'-methyl-5'-(phenylmethyl)-, (5'-alpha)-", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergo Kranit", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Mono, Ergodryl", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:5798", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Gynergen", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergomar", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergotamine (INN)", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ERGOTAMINE [INN]", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergotamine [INN:BAN]", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-ACETYLANTHRANILIC ACID", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Acetamidobenzoic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-(Acetylamino)benzoic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Carboxyacetanilide", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "o-Acetamidobenzoic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzoic acid, 2-(acetylamino)-", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "o-Acetoaminobenzoic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Acetylanthranilate", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-(Acetylamino)-benzoic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "DEA NO. 8522", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:927025", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Acetylanthranilic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "o-Acetoaminobenozic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Anthranilic acid, N-acetyl-", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Acetylaminobenzoic acid", "tier": "red", "compound": "N-acetylanthranilic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cathine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Pseudonorephedrine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(+)-Norpseudoephedrine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Katine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "D-Cathine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cathinum", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "d-Norpseudoephedrine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "psi-Norephedrine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1S,2S)-2-amino-1-phenylpropan-1-ol", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "d-Nor-psi-ephedrine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1S,2S)-Pseudonorephedrine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Norpseudoephedrine, d-", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "threo-1-Phenyl-1-hydroxy-2-aminopropane", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "threo-2-Amino-1-hydroxy-1-phenylpropane", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "D-(+)-Norpseudoephedrine", "tier": "red", "compound": "Cathine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "PHENYLACETIC ACID", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Phenylacetic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzeneacetic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylethanoic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "alpha-Toluic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Acetic acid, phenyl-", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzenacetic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenyllacetic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "omega-Phenylacetic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzylcarboxylic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzylformic acid", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Kyselina fenyloctova", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:6125", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ASTUGENAL COMPONENT PHENYLACETIC ACID", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ANTINEOPLASTON AS 2-1 COMPONENT PHENYLACETIC ACID", "tier": "red", "compound": "Phenylacetic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "phenylpropanolamine", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propadrine", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Fenilpropanolamina", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "erythro-2-Amino-1-phenyl-1-propanol", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylpropanolaminum", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylfenesin", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Rinexin", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Fansia", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzenemethanol, alpha-(1-aminoethyl)-, (R*,S*)-(+-)-", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylpropanolamine 1534", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:56356", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-amino-1-phenylpropan-1-ol", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Norephedrine", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(-)-Norephedrine", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "l-Norephedrine", "tier": "red", "compound": "Phenylpropanolamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hexahydropyridine", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cyclopentimine", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Azacyclohexane", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hexazane", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cypentil", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Piperidin", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Pentamethyleneimine", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Pentamethylenimine", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Perhydropyridine", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Pyridine, hexahydro-", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:6144", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Pentamethyleneamine", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "piperdine", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Piperidine, homopolymer", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Piperidin [German]", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "d-Pseudoephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Isoephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "trans-Ephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "d-Isoephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Psi-ephedrin", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Psi-ephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(+)-threo-Ephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "d-psi-Ephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Pseudoefedrina", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "L(+)-psi-Ephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "L-(+)-Pseudoephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(+)-psi-Ephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Pseudoephedrinum", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(+)-(1S,2S)-Pseudoephedrine", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol", "tier": "red", "compound": "Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methyl piperonyl ketone", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-Methylenedioxyphenyl-2-propanone", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5-Acetonyl-1,3-benzodioxole", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-Methylenedioxybenzyl methyl ketone", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(1,3-Benzodioxol-5-yl)acetone", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Propanone, 1-(1,3-benzodioxol-5-yl)-", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(Acetonyl)-3,4-methylenedioxybenzene", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-Methylenedioxyphenylpropan-2-one", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Propanone, (3,4-(methylenedioxy)phenyl)-", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "DEA NO. 8502", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Propanone, 1-(3,4-(methylenedioxy)phenyl)-", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5Acetonyl1,3benzodioxole", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:486418", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4Methylenedioxyphenylacetone", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1(Acetonyl)3,4methylenedioxybenzene", "tier": "red", "compound": "3,4-Methylenedioxyphenyl-2-propanone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methanamine", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Monomethylamine", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Aminomethane", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Carbinamine", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Mercurialin", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Methylamine", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methylaminen", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Metilamine", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Metyloamina", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Anhydrous Methylamine", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methylamine, anhydrous", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "monomethylammonium ion", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methylamine (aqueous)", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methylamine (anhydrous)", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "methylamine bisulfite", "tier": "red", "compound": "Methylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ethanamine", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Monoethylamine", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Aminoethane", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Aminoethane", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Aethylamine", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Etilamina", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Etyloamina", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ethylamine (anhydrous)", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:5816", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ethyl amine", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,1,2,2,2-pentadeuterioethanamine", "tier": "red", "compound": "Ethan-d5-amine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ethylamine Solution (2.0 M in MeOH)", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ethylamin", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ethane, amino-", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ethylamine, 97%", "tier": "red", "compound": "Ethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "PROPIONIC ANHYDRIDE", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propanoic anhydride", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propanoic acid, anhydride", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propionyl oxide", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propionic acid anhydride", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methylacetic anhydride", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Anhydrid kyseliny propionove", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "propanoic acid anhydride", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:869661", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "propanoyl propanoate", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "proprionic anhydride", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propanoic acid, 1,1'-anhydride", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Anhydrid kyseliny propionove [Czech]", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(EtCO)2O", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propionic anhydride, 97%", "tier": "red", "compound": "Propionic anhydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Isosafrol", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Izosafrol", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5-(1-Propenyl)-1,3-benzodioxole", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Propenyl-1,2-methylenedioxybenzene", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,3-Benzodioxole, 5-(1-propenyl)-", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Propenylcatechol methylene ether", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "6-(1-Propenyl)-1,3-benzodioxole", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,2-Methylenedioxy-4-propenylbenzene", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzene, 1,2-(methylenedioxy)-4-propenyl-", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-(Methylenedioxy)-1-propenylbenzene", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5-[(E)-prop-1-enyl]-1,3-benzodioxole", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-Methylenedioxy-1-propenyl benzene", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,3-Benzodioxole, 5-(1-propen-1-yl)-", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5-[(1E)-prop-1-en-1-yl]-2H-1,3-benzodioxole", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,2-(Methylenedioxy)-4-propenylbenzene", "tier": "red", "compound": "Isosafrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "safrole", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Safrol", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Shikimole", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Shikomol", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5-Allyl-1,3-benzodioxole", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Safrole MF", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Safrene", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Allylcatechol methylene ether", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Shikimol", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,3-Benzodioxole, 5-(2-propenyl)-", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5-(2-Propenyl)-1,3-benzodioxole", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "m-Allylpyrocatechin methylene ether", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Allylpyrocatechol formaldehyde acetal", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Allyl-1,2-methylenedioxybenzene", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Allylpyrocatechol methylene ether", "tier": "red", "compound": "Safrole"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Heliotropin", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Heliotropine", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Piperonyl aldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Piperonaldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Geliotropin", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,3-Benzodioxole-5-carbaldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Piperonylaldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-Methylenedioxybenzaldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,3-Benzodioxole-5-carboxaldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-(Methylenedioxy)benzaldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5-Formyl-1,3-benzodioxole", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Protocatechuic aldehyde methylene ether", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-Dihydroxybenzaldehyde methylene ketal", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-Dimethylenedioxybenzaldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2H-1,3-Benzodioxole-5-Carbaldehyde", "tier": "red", "compound": "Piperonal"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Methylephedrine", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:830711", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methylephedrin", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Phenyl-2-dimethylaminopropanol", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-(Dimethylamino)-1-phenyl-1-propanol", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1R,2S)-(-)-N-Methylephedrine", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methylephedrin [German]", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "n-methyl-ephedrine", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1Rs,2Rs)-2-dimethylamino-1-phenylpropan-1-ol", "tier": "red", "compound": "Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N,N-Dimethylnorephedrine", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "L-N-METHYLEPHEDRINE HYDROCHLORIDE, 99", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "BENZYL ALCOHOL, alpha-(1-(DIMETHYLAMINO)ETHYL)-", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1S,2S)-(+)-N-METHYL-psi-EPHEDRINE", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(-)-(1R,2S)-2-Dimethylamino-1-phenylpropanol", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzyl alcohol, .alpha.-(1-(dimethylamino)ethyl)-", "tier": "red", "compound": "N-Methylephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "methylpseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1S,2S)-(+)-N-Methylpseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Methylpseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:393977", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(+)-N-Methylpseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1S,2S)-2-(dimethylamino)-1-phenylpropan-1-ol", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1S,2s)-n-methylpseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Methyl Pseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(1S,2S)-N-Methylephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "d-(1s,2s)-methylpseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(+)-methylpseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(+)-N-Methyl-psi-ephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-(Dimethylamino)-1-phenyl-1-propanol #", "tier": "red", "compound": "(1R,2R)-(-)-N-Methylpseudoephedrin"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "D-Methylpseudoephedrine", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "(+)-N-METHYL-.PSI.-EPHEDRINE", "tier": "red", "compound": "(1S,2S)-(+)-N-Methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hydriodic acid", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "HYDROGEN IODIDE", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hydroiodic acid", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "iodane", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hyriodic acid", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Acido yodhidrico", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Acide iodhydrique", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hydrogen iodide (HI)", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Anhydrous hydriodic acid", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hydrogen iodide, anhydrous", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Iodure d'hydrogene anhydre", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Yoduro de hidrogeno anhidro", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:789094", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Jodwasserstoff", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "hydroiodide", "tier": "red", "compound": "Hydrogen iodide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "benzaldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzoic aldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylmethanal", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzenecarbonal", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzenecarboxaldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzenemethylal", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzaldehyde FFC", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzene carbaldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "benzanoaldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzylaldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzoic acid aldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzene carboxaldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylformaldehyde", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Bitter almond oil,", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:6618", "tier": "red", "compound": "Benzaldehyde"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ethane, nitro-", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Nitroetan", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Nitroethan", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:6065", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Nitroethane", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Nitroetan [Polish]", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Nitroparaffin", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "UN 2842", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "NIE", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "nitro ethane", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Nitro-Ethane", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Nitroethane #", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Nitroethane 98%", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Nitroethane, 97%", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Nitroethane [UN2842] [Flammable liquid]", "tier": "red", "compound": "Nitroethane"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "gamma-Butyrolactone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "dihydrofuran-2(3H)-one", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Butyrolactone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Butanolide", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,4-Butanolide", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Oxolanone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Hydroxybutyric acid lactone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "oxolan-2-one", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Butyryl lactone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Dihydro-2(3H)-furanone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Butyrylactone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Deoxytetronic acid", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1,2-Butanolide", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Butyric acid lactone", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "BLON", "tier": "red", "compound": "Gamma-Butyrolactone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phosphorous (NOS)", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phosphorus 7130", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:6133", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phosphorus 30 Special Order", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Bestmade Natural Products Phosphorus", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Amgard CPC", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Amgard CPC 405", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cough Sore Throat", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Exolit 385", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Exolit 405", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Exolit LPKN 275", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hishigado", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hishigado AP", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hishigado CP", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hishigado NP 10", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phosphorous (NOS)", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phosphorus 7130", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:6133", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phosphorus 30 Special Order", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Bestmade Natural Products Phosphorus", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Amgard CPC", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Amgard CPC 405", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cough Sore Throat", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Exolit 385", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Exolit 405", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Exolit LPKN 275", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hishigado", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hishigado AP", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hishigado CP", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hishigado NP 10", "tier": "red", "compound": "Phosphorus"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:929168", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Acid, Phosphinic", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hydroxyphosphine oxide", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hypophosphorous acid", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Hypophosphorus acid", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phosphine oxide, hydroxy-", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phosphinic Acid", "tier": "red", "compound": "Phosphinic Acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Phenethyl-4-piperidone", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(2-phenylethyl)piperidin-4-one", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-phenethyl-4-piperidinone", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Piperidinone, 1-(2-phenylethyl)-", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "n-phenethyl-4-piperidone", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Piperidone, 1-phenethyl-", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(beta-Phenethyl)piperidone", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(2-Phenylethyl)-4-Piperidinone", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5-21-06-00425 (Beilstein Handbook Reference)", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "J83.625G", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-phenethyl-4-piperidone (NPP)", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:830911", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-phenethylpiperidin-4-one", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(2-Phenethyl)-4-Piperidone", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(beta-Phenethyl)-4-piperidone", "tier": "red", "compound": "N-Phenethyl-4-piperidinone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "iodine", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Molecular iodine", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Diiodine", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Iodine crystals", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Iodine sublimed", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Tincture iodine", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Vistarin", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Eranol", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Iodio", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Iode", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Iosan superdip", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Jood", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Iodine tincture", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Iodine colloidal", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Actomar", "tier": "red", "compound": "Iodine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergocristine", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergocrystine", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5'alpha-benzyl-12'-hydroxy-3',6',18-trioxo-2'-(propan-2-yl)ergotaman", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "12'-hydroxy-2'-(1-methyl)-5'alpha-(phenylmethyl)ergotaman-3',6',18-trione", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ergocrystin", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ergokrystin", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:137504", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergocristin", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ERGOCRISTINE [MI]", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Lopac0_000514", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-25-00-00966 (Beilstein Handbook Reference)", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "cid_31116", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ERGOCRISTINE [WHO-DD]", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ergotamine EP Impurity D (Free Base)", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Dihydroergocristine Mesilate EP Impurity K", "tier": "red", "compound": "Ergocristine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzylfentanyl", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "n-(1-benzylpiperidin-4-yl)-n-phenylpropanamide", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:823544", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzyl Fentanyl", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-(1-Benzylpiperidin-4-yl)-N-phenylpropionamide", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Benzylfentanyl", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propanamide, N-Phenyl-N-(1-benzyl-4-piperidinyl)-", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propanamide, N-phenyl-N-(1-(phenylmethyl)-4-piperidinyl)-", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propanamide, N-phenyl-N-[1-(phenylmethyl)-4-piperidinyl]-", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "R 4129", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "DEA 9818", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-(1-benzyl-4-piperidinyl)-N-phenylpropionamide", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-BENZYL-4-(N-PHENYLPROPIONAMIDO)PIPERIDINE", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "FENTANYL IMPURITY K [EP IMPURITY]", "tier": "red", "compound": "N-(1-Benzyl-4-piperidyl)-N-phenylpropanamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Phenylpiperidin-4-amine", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-anilinopiperidine", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Piperidinamine, N-phenyl-", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-(phenylamino)piperidine", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-(PIPERIDIN-4-YL)ANILINE", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "FENTANYL CITRATE IMPURITY F (EP IMPURITY)", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "FENTANYL CITRATE IMPURITY F [EP IMPURITY]", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:518332", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Phenyl-4-piperidinamine", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Despropionyl norfentanyl", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenyl-piperidin-4-yl-amine", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "n-phenyl-n-(4-piperidyl)amine", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Phenylpiperidin-4-amine (4-Anilinopiperidine)", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Piperidine, 4-anilino-", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Ncyclohexylpiperidin4amine", "tier": "red", "compound": "4-Anilinopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-MDP-2-P METHYL GLYCIDATE", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:486409", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Pmk methyl glycidate", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methyl 3-(2H-1,3-benzodioxol-5-yl)-2-methyloxirane-2-carboxylate", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3-(1,3-benzodioxol-5-yl)-2-methyl-2-oxiranecarboxylic acid, methyl ester", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Pmk methyl glycidate [NFLIS-DRUG]", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "methyl 3-(1,3-benzodioxol-5-yl)-2-methyl-oxirane-2-carboxylate", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Oxiranecarboxylic acid, 3-(1,3-benzodioxol-5-yl)-2-methyl-, methyl ester", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Glycidic acid, 3-(3,4-(methylenedioxy)phenyl)-2-methyl-, methyl ester", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "PMK GLYCIDATE", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methyl 3-(1,3-benzodioxol-5-yl)-2-methyloxirane-2-carboxylate", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "MDP2P glycidate (3,4-Methylenedioxyphenylpropan-2-one glycidate)", "tier": "red", "compound": "3,4-MDP-2-P methyl glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "PMK glycidic acid", "tier": "red", "compound": "PMK glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "DEA NO. 8525", "tier": "red", "compound": "PMK glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3,4-MDP-2-P methyl glycidic acid", "tier": "red", "compound": "PMK glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Oxiranecarboxylic acid, 3-(1,3-benzodioxol-5-yl)-2-methyl-", "tier": "red", "compound": "PMK glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3-(1,3-Benzodioxol-5-yl)-2-methyl-2-oxiranecarboxylic acid", "tier": "red", "compound": "PMK glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "alpha-phenylacetoacetamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:555922", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Alpha-phenylacetoacetamide (APAA) and its optical isomers", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3-oxo-2-phenylbutanamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Phenyl-3-oxobutanamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Phenyl-acetoacetamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Acetoacetamide, 2-phenyl-", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3-oxo-2-phenyl-butanamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3-Oxo-2-phenyl butanamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzeneacetamide, alpha-acetyl-", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3-hydroxy-2-phenylbut-2-enamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "alpha-(1-Hydroxyethylidene)benzeneacetamide", "tier": "red", "compound": "Alpha-phenylacetoacetamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "methyl 3-oxo-2-phenylbutanoate", "tier": "red", "compound": "Mapa"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "MAPA", "tier": "red", "compound": "Mapa"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:1088858", "tier": "red", "compound": "Mapa"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "methyl alpha-acetylphenylacetate", "tier": "red", "compound": "Mapa"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methyl 2-phenylacetoacetate", "tier": "red", "compound": "Mapa"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzeneacetic acid, a-acetyl-, methyl ester", "tier": "red", "compound": "Mapa"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "methyl alpha-phenylacetoacetate", "tier": "red", "compound": "Mapa"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "methyl 3-oxo-2-phenyl-butanoate", "tier": "red", "compound": "Mapa"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methyl a-phenylacetoacetate (MAPA)", "tier": "red", "compound": "Mapa"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Piperidone", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Piperidinone", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": ".GAMMA.-PIPERIDINONE", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:100408", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "piperidin-4-one", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4piperidone", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-oxopiperidine", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "piperidin4one", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-oxo-piperidine", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "piperid-4-one", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "C1CNCCC1=O", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Piperidone, AldrichCPR", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-PIPERIDINON(monohydrate hydrochloride)", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "41979-39-9(HCI)", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1(BENZYLOXYCARBONYL)4PIPERIDINONE1CBZ4PIPERIDONEBENZYL4OXO1PIPERIDINECARBOXYLATE", "tier": "red", "compound": "4-Piperidone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "tert-butyl 4-(phenylamino)piperidine-1-carboxylate", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:430095", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-boc-4-AP (tert-butyl 4-(phenylamino)piperidine-1-carboxylate) and its salts", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Boc-4-(Phenylamino)piperidine", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-N-BOC-4-(PHENYLAMINO)PIPERIDINE", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "tert-butyl 4-anilinopiperidine-1-carboxylate", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-tert-Butoxycarbonyl-4-anilinopiperidine", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "tert-butyl 4-(phenylamino)piperidinecarboxylate", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(tert-butoxycarbonyl)-4-phenylaminopiperidine", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "tert-butyl 4-anilinotetrahydro-1(2H)-pyridinecarboxylate", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-ANBocP", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Bionet2_000391", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Anilino-1-Boc-piperidine", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Oprea1_841699", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Phenylamino-piperidine-1-carboxylic acid tert-butyl ester", "tier": "red", "compound": "1-Boc-4-AP"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "tert-Butyl 4-Oxopiperidine-1-carboxylate", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:894119", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Boc-4-piperidone", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Boc-4-piperidone", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "n-(tert-butoxycarbonyl)-4-piperidone", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Boc-4-piperidinone", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-t-boc-4-piperidone", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Boc-4-piperidone", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "n-tert-butoxycarbonyl-4-piperidone", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-boc-piperidin-4-one", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(tert-Butoxycarbonyl)-4-piperidone", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-BOC-piperidin-4-one", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-tert-Butoxycarbonylpiperidin-4-one", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-oxo-piperidine-1-carboxylic acid tert-butyl ester", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "tert-butyl 4-oxopiperidinecarboxylate", "tier": "red", "compound": "tert-Butyl 4-oxopiperidine-1-carboxylate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propionyl chloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "PROPANOYL CHLORIDE", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propionic acid chloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propionic chloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "CHLORO ETHYL KETONE", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:176428", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propionylchloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "propanoic chloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "EtCOCl", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "proprionyl chloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ethylcarbonyl chloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "PROPIONYL-D5 CHLORIDE", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "UN 1815", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "propanoylchloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "propionyl-chloride", "tier": "red", "compound": "Propionyl chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Bmk glycidic acid", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-methyl-3-phenyl-2-oxiranecarboxylic acid", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Oxiranecarboxylic acid, 2-methyl-3-phenyl-", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:199930", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-methyl-3-phenyloxirane-2-carboxylic acid", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-methyl-3-phenyl-oxirane-2-carboxylic acid", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "P-2-P methyl glycidic acid", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "a-methyl-b-phenyloxiranecarboxylic acid", "tier": "red", "compound": "Bmk glycidic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylacetone", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-phenylpropan-2-one", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Phenyl-2-propanone", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Benzyl methyl ketone", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Methyl benzyl ketone", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenyl-2-propanone", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "3-Phenyl-2-propanone", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "2-Propanone, 1-phenyl-", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylmethyl methyl ketone", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:861696", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Phenylacetone", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "phenyl acetone", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-phenyl-propan-2-one", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "phenylaceton", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Phenylacetone, 99%", "tier": "red", "compound": "Phenylacetone"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-phenylcyclohexan-1-amine", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cyclohexanamine, 1-phenyl-", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:76987", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Phenyl-cyclohexylamine", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Phenylcyclohexanamine", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cyclohexanamine, phenyl-", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Precusor of PCP", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "DEA No. 7460", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-Phenylcyclohexanamine #", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "NCIOpen2_004407", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-PHENYLCYCLOHEXYLAMINE (PRECURSORS TO PHENCYCLIDINE (PCP))", "tier": "red", "compound": "1-Phenylcyclohexylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(piperidin-1-yl)cyclohexane-1-carbonitrile", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(1-Cyanocyclohexyl)piperidine", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(1-Piperidinyl)cyclohexanecarbonitrile", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:435852", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cyclohexanecarbonitrile, 1-(1-piperidinyl)-", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Piperidinocyclohexanecarbonitrile", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cyclohexanecarbonitrile, 1-piperidino-", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-piperidin-1-ylcyclohexane-1-carbonitrile", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-piperidin-1-ylcyclohexanecarbonitrile", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-(piperidin-1-yl)cyclohexanecarbonitrile", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Enamine_001251", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Cyclohexanecarbonitrile,1-(1-piperidinyl)-", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "DEA No. 8603", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "5-20-03-00060 (Beilstein Handbook Reference)", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "?1-Piperidinocyclohexanecarbonitrile", "tier": "red", "compound": "1-Piperidinocyclohexanecarbonitrile"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Despropionylfentanyl", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "ANPP", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Anilino-1-phenethylpiperidine", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Piperidinamine, N-phenyl-1-(2-phenylethyl)-", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Phenyl-1-(2-phenylethyl)-4-piperidinamine", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-Anilino-N-phenethyl-4-piperidine", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:132305", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "1-phenethyl-N-phenylpiperidin-4-amine", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Depropionylfentanyl", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-phenyl-1-(2-phenylethyl)piperidin-4-amine", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Despropionyl fentanyl", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-PHENYL-1-(2-PHENETHYL)PIPERIDIN-4-AMINE", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-anilino-N-phenethyl-piperidine", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-[1-(2-Phenylethyl)-4-piperidinyl]aniline", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-(1-(2-PHENYLETHYL)-4-PIPERIDINYL)ANILINE", "tier": "red", "compound": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Norfentanyl", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-phenyl-N-(piperidin-4-yl)propionamide", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "Propanamide, N-phenyl-N-4-piperidinyl-", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-phenyl-N-4-piperidinylpropionamide", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-PHENYL-N-(PIPERIDIN-4-YL)PROPANAMIDE", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-(N-PROPIONYLANILINE)PIPERIDINE", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "RefChem:854726", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-(N-propionylanilino)piperidine", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-PHENYL-N-(4-PIPERIDINYL)PROPIONAMIDE", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-phenyl-N-4-piperidinylpropanamide", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-phenyl-N-(4-piperidyl)propanamide", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "4-(N'-phenyl-N'-propionyl)aminopiperidine", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-PHENYL-N-(4-PIPERIDINYL)PROPANAMIDE", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-Phenyl-N-piperidin-4-yl-propionamide", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem", "text": "N-phenyl-N-piperidin-4-ylpropanamide", "tier": "red", "compound": "4-(N-Propionylaniline)piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 159740185", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethane;3-oxo-2-phenylbutanenitrile", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "o-Aminobenzoate monohydrate", "tier": "red", "compound": "o-Aminobenzoate monohydrate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Anthranilic acid nickel", "tier": "red", "compound": "Anthranilic acid nickel"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Aminobenzoic acid;propan-2-amine", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Acetic acid;2-aminobenzoic acid", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Nbufqrliygetnb-uhfffaoysa-N", "tier": "red", "compound": "C7H7LiNO2"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Bis(2-aminobenzoic acid);oxetane", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Bis(2-aminobenzoic acid);methane", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Aminobenzoic acid;butane", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 68538867", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl2961107", "tier": "red", "compound": "Schembl2961107"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1R,2S)-2-(methylamino)-1-phenylpropan-1-ol;scandium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "iron;(1R,2S)-2-(methylamino)-1-phenylpropan-1-ol", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "copper;(1R,2S)-2-(methylamino)-1-phenylpropan-1-ol", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1R,2S)-2-(methylamino)-1-phenylpropan-1-ol;zirconium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1R,2S)-2-(methylamino)-1-phenylpropan-1-ol;samarium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 69165225", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ephedrine hydrate", "tier": "red", "compound": "Ephedrine hemihydrate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ephedrine hemihydrate", "tier": "red", "compound": "Ephedrine hemihydrate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl4332949", "tier": "red", "compound": "Schembl4332949"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Einecs 301-195-8", "tier": "red", "compound": "Einecs 301-195-8"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ergonovine tartrate", "tier": "red", "compound": "Ergonovine tartrate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ergonovine phosphate", "tier": "red", "compound": "Ergonovine phosphate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ergonovine Hydrochloride", "tier": "red", "compound": "Ergonovine Hydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ergotamine Tartrate", "tier": "red", "compound": "Ergotamine Tartrate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ergotamine, tartrate", "tier": "red", "compound": "Ergotamine, tartrate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ergotamine, monomethanesulfonate (1:1) (salt)", "tier": "red", "compound": "Ergotamine, monomethanesulfonate (1:1) (salt)"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "5'alpha-Benzyl-12'-hydroxy-2'-methylergotaman-3',6',18-trione maleate", "tier": "red", "compound": "5'alpha-Benzyl-12'-hydroxy-2'-methylergotaman-3',6',18-trione maleate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ergomar", "tier": "red", "compound": "Ergotamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl29567350", "tier": "red", "compound": "Schembl29567350"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Acetamidobenzoic acid;ethane", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Acetamidobenzoate", "tier": "red", "compound": "2-Acetamidobenzoate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 21540753", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Silver 2-acetamidobenzoate", "tier": "red", "compound": "Silver 2-acetamidobenzoate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Sodium 2-(acetylamino)benzoate", "tier": "red", "compound": "Sodium 2-(acetylamino)benzoate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Acetamidobenzoic acid;hydrochloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Acetamidobenzoic acid;hydroxylamine", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Bis(2-acetamidobenzoate);mercury(2+)", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Acetamidobenzoic acid;mercury", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Bis(2-acetamidobenzoate);lead(2+)", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1S,2S)-2-amino-1-phenylpropan-1-ol;hydron;chloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1S,2S)-2-amino-1-phenylpropan-1-ol;formic acid", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "[(1S,2S)-1-hydroxy-1-phenylpropan-2-yl]azanium chloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1S,2S)-norpseudoephedrine", "tier": "red", "compound": "(1S,2S)-norpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Norpseudoephedrine, hydrochloride", "tier": "red", "compound": "Norpseudoephedrine, hydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Formaldehyde;2-phenylacetic acid", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl27287946", "tier": "red", "compound": "Schembl27287946"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Iron;2-phenylacetic acid", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Iron(2+);bis(2-phenylacetate)", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethane;2-phenylacetic acid;hydrochloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Boric acid;2-phenylacetic acid", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Benzene-acetic acid-water", "tier": "red", "compound": "Benzene-acetic acid-water"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Sodium;2-phenylacetic acid;chloride;hydrate", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Molecular nitrogen;2-phenylacetic acid", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Hydrazine;2-phenylacetic acid", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(-)-norephedrine (1R,2S)-2-amino-1-phenyl-propan-1-ol-", "tier": "red", "compound": "(-)-norephedrine (1R,2S)-2-amino-1-phenyl-propan-1-ol-"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1R,2S)-2-amino-1-phenylpropan-1-ol;hydron;chloride", "tier": "red", "compound": "(1R,2S)-2-amino-1-phenylpropan-1-ol;hydron;chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1R,2S)-2-amino-1-phenylpropan-1-ol chloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "dilithium;(1R,2S)-2-azanidyl-1-phenylpropan-1-olate", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "lithium (1R,2S)-2-amino-1-phenylpropan-1-olate", "tier": "red", "compound": "lithium (1R,2S)-2-amino-1-phenylpropan-1-olate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "[(1R,2S)-1-hydroxy-1-phenylpropan-2-yl]azanium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Phenylpropanolamine Hydrochloride", "tier": "red", "compound": "Phenylpropanolamine Hydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Piperidine;dihydrate", "tier": "red", "compound": "Piperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Piperidine;vanadium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 70268492", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl10882560", "tier": "red", "compound": "Schembl10882560"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl11233769", "tier": "red", "compound": "Schembl11233769"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl6275420", "tier": "red", "compound": "Schembl6275420"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Piperidine aurichloride", "tier": "red", "compound": "Piperidine aurichloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Piperidine;platinum(4+);chloride;hydrochloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Lithiopiperidine", "tier": "red", "compound": "2-Lithiopiperidine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Magnesium bis(piperidin-1-ide)", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "copper;(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol;dihydrate", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Pseudoephedrine Hydrochloride", "tier": "red", "compound": "Pseudoephedrine Hydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol;sulfuric acid", "tier": "red", "compound": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol;sulfuric acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1S,2S)-Pseudoephedrine", "tier": "red", "compound": "(1S,2S)-Pseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Pseudoephedrine Sulfate", "tier": "red", "compound": "Pseudoephedrine Sulfate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "[(1S,2S)-1-Hydroxy-1-phenylpropan-2-yl]-methylazanium;chloride", "tier": "red", "compound": "[(1S,2S)-1-Hydroxy-1-phenylpropan-2-yl]-methylazanium;chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-aminoacetamide;(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol;dihydrochloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1S,2S)-2-(methylamino)-1-phenylpropan-1-ol chloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(+)-Pseudoephedrine hydrochloride", "tier": "red", "compound": "Pseudoephedrine Hydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl27889400", "tier": "red", "compound": "Schembl27889400"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Methylamine monomethylamine", "tier": "red", "compound": "Methylamine monomethylamine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 444801", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Methylammonium", "tier": "red", "compound": "Methylammonium"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Methylamide", "tier": "red", "compound": "Methylamide"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Methyl ammonium hydride", "tier": "red", "compound": "Methyl ammonium hydride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Hydride;methylazanium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl1021479", "tier": "red", "compound": "Schembl1021479"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 142050619", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl29113887", "tier": "red", "compound": "Schembl29113887"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethanamine hydrate", "tier": "red", "compound": "Ethanamine hydrate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 92003999", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethylazanium;oxygen(2-)", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethylazanide;hafnium(4+)", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethanamine;hydrate", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethylazanide;zirconium(4+)", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethanamine;molybdenum", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 88517932", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Copper(1+);ethanamine", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethylazanium;sulfide", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-(Dimethylamino)-1-phenylpropan-1-ol;hydrobromide", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Lithium 2-(dimethylamino)-1-phenylpropan-1-olate", "tier": "red", "compound": "Lithium 2-(dimethylamino)-1-phenylpropan-1-olate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "DL-Methylephedrine hydrochloride", "tier": "red", "compound": "DL-Methylephedrine hydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1-Hydroxy-1-phenylpropan-2-yl)-dimethylazanium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(1-Hydroxy-1-phenylpropan-2-yl)-dimethylazanium chloride", "tier": "red", "compound": "(1-Hydroxy-1-phenylpropan-2-yl)-dimethylazanium chloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "carbanide;carbon monoxide;chromium;(1S,2S)-2-(dimethylamino)-1-phenylpropan-1-ol", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "lithium (1S,2S)-2-(dimethylamino)-1-phenylpropan-1-olate", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "carbon monoxide;chromium;(1S,2S)-2-(dimethylamino)-1-phenylpropan-1-ol", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "(+)-(1S,2S)-N-methylpseudoephedrine", "tier": "red", "compound": "(+)-(1S,2S)-N-methylpseudoephedrine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ergocristine ethanesulfonate", "tier": "red", "compound": "Ergocristine ethanesulfonate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ergocristine Phosphate", "tier": "red", "compound": "Ergocristine Phosphate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "N-(1-benzylpiperidin-4-yl)-N-phenylpropanamide;oxalic acid", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Benzylfentanyl hydrochloride", "tier": "red", "compound": "Benzylfentanyl hydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "N-(1-benzylpiperidin-1-ium-4-yl)-N-phenylpropanamide", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl28520046", "tier": "red", "compound": "Schembl28520046"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "ethane;molecular hydrogen;N-phenylpiperidin-4-amine", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "molecular hydrogen;N-phenylpiperidin-4-amine", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "N-phenylpiperidin-4-amine;propane;vanadium(2+)", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "N-Phenylpiperidin-4-amine dihydrochloride", "tier": "red", "compound": "N-Phenylpiperidin-4-amine dihydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "N-phenylpiperidin-4-amine hydrochloride", "tier": "red", "compound": "N-phenylpiperidin-4-amine hydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "N-phenylpiperidin-1-ium-4-amine", "tier": "red", "compound": "N-phenylpiperidin-1-ium-4-amine"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Phenyl(piperidin-1-ium-4-yl)azanium", "tier": "red", "compound": "Phenyl(piperidin-1-ium-4-yl)azanium"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Sodium PMK glycidate", "tier": "red", "compound": "Sodium PMK glycidate"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Methane;piperidin-4-one", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Ethane;piperidin-4-one", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 76039116", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "CID 69814539", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Methane;piperidin-4-one;hydrochloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Piperidin-1-id-4-one;rhenium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Lanthanum;piperidin-1-id-4-one", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Piperidin-4-ylideneoxidanium", "tier": "red", "compound": "Piperidin-4-ylideneoxidanium"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Piperidin-1-id-4-one;yttrium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Carbanide;piperidin-1-id-4-one;yttrium", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Acetic acid;tert-butyl 4-anilinopiperidine-1-carboxylate", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "tert-Butyl 4-(phenylamino)piperidine-1-carboxylate hydrochloride", "tier": "red", "compound": "tert-Butyl 4-(phenylamino)piperidine-1-carboxylate hydrochloride"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl27346767", "tier": "red", "compound": "Schembl27346767"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Tert-butyl 4-oxopiperidine-1-carboxylate;ethene", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Tert-butyl 4-oxopiperidine-1-carboxylate;iodomethane", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Tert-butyl 4-oxopiperidine-1-carboxylate;ethane", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Tert-butyl 4-oxopiperidine-1-carboxylate;hydrochloride", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Tert-butyl 4-oxopiperidine-1-carboxylate;ethane", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Tert-butyl 4-oxopiperidine-1-carboxylate;formic acid", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Tert-butyl 4-oxopiperidine-1-carboxylate;methane", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Schembl27624711", "tier": "red", "compound": "Schembl27624711"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Tert-butyl 4-oxopiperidine-1-carboxylate;methane", "tier": "unknown", "compound": null}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Methyl-3-phenyl-2-oxiranecarboxylicacid,monosodiumsalt", "tier": "red", "compound": "2-Methyl-3-phenyl-2-oxiranecarboxylicacid,monosodiumsalt"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "Sodium;2-methyl-3-phenyloxirane-2-carboxylic acid", "tier": "red", "compound": "Sodium;2-methyl-3-phenyloxirane-2-carboxylic acid"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "BMK Glycidic Acid (sodium salt)", "tier": "red", "compound": "BMK Glycidic Acid (sodium salt)"}
+{"suite": "name from the law or PubChem", "kind": "pubchem-same-parent", "text": "2-Methyl-3-phenyloxirane-2-carboxylate", "tier": "red", "compound": "2-Methyl-3-phenyloxirane-2-carboxylate"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "sodium chloride", "tier": "green", "compound": "Sodium Chloride", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "ethanol", "tier": "green", "compound": "Ethanol", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "methanol", "tier": "green", "compound": "Methanol", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "dichloromethane", "tier": "green", "compound": "Dichloromethane", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "ethyl acetate", "tier": "green", "compound": "Ethyl Acetate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "hexane", "tier": "green", "compound": "Hexane", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "dimethyl sulfoxide", "tier": "green", "compound": "Dimethyl Sulfoxide", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "N,N-dimethylformamide", "tier": "green", "compound": "Dimethylformamide", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "tetrahydrofuran", "tier": "green", "compound": "Tetrahydrofuran", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "acetonitrile", "tier": "green", "compound": "Acetonitrile", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "sodium bicarbonate", "tier": "green", "compound": "Sodium Bicarbonate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "magnesium sulfate", "tier": "green", "compound": "Sulfuric acid magnesium salt (1:1)", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "benzoic acid", "tier": "green", "compound": "Benzoic Acid", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "glycine", "tier": "green", "compound": "Glycine", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "tris(hydroxymethyl)aminomethane", "tier": "green", "compound": "Tris(hydroxymethyl)aminomethane", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "HEPES", "tier": "green", "compound": "4-(2-Hydroxyethyl)-1-piperazineethanesulfonic acid", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "EDTA", "tier": "green", "compound": "Ethylenediaminetetraacetic Acid", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "sodium dodecyl sulfate", "tier": "green", "compound": "Sodium Lauryl Sulfate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "glucose", "tier": "green", "compound": "D-Glucose", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "sucrose", "tier": "green", "compound": "Sucrose", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "potassium chloride", "tier": "green", "compound": "Potassium Chloride", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "sodium hydroxide", "tier": "green", "compound": "Sodium Hydroxide", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "nitric acid", "tier": "green", "compound": "Nitric Acid", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "ammonium chloride", "tier": "green", "compound": "Ammonium Chloride", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "triethylamine", "tier": "green", "compound": "Triethylamine", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "pyridine", "tier": "green", "compound": "Pyridine", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "N,N-diisopropylethylamine", "tier": "green", "compound": "Diisopropylethylamine", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "Fmoc-Gly-OH", "tier": "green", "compound": "Fmoc-Gly-OH", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "di-tert-butyl dicarbonate", "tier": "green", "compound": "Di-tert-butyl dicarbonate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "caffeine", "tier": "green", "compound": "Caffeine", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "copper(II) sulfate", "tier": "green", "compound": "Copper Sulfate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "zinc chloride", "tier": "green", "compound": "Zinc Chloride", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "silver nitrate", "tier": "green", "compound": "Silver Nitrate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "phenol", "tier": "green", "compound": "Phenol", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "chloroform", "tier": "green", "compound": "Chloroform", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "isopropanol", "tier": "green", "compound": "Isopropanol", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "cyclohexane", "tier": "green", "compound": "Cyclohexane", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "naphthalene", "tier": "green", "compound": "Naphthalene", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "citric acid", "tier": "green", "compound": "Citric Acid", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "plain", "text": "sodium acetate", "tier": "green", "compound": "Sodium acetate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium chloride, ACS reagent, ≥99.0%", "tier": "green", "compound": "Sodium Chloride", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "calcium chloride, anhydrous, granular", "tier": "green", "compound": "Calcium Chloride", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "anhydrous granular calcium chloride", "tier": "green", "compound": "Calcium Chloride", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sea sand, washed and calcined", "tier": "unknown", "compound": null, "outcome": "refused (unknown)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "ethanol, absolute, ≥99.8%", "tier": "green", "compound": "Ethanol", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "acetonitrile, HPLC grade, ≥99.9%", "tier": "green", "compound": "Acetonitrile", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium hydroxide pellets, ACS reagent", "tier": "green", "compound": "Sodium Hydroxide", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "potassium bromide, FT-IR grade", "tier": "green", "compound": "Potassium Bromide", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "magnesium sulfate, anhydrous, powder", "tier": "green", "compound": "Sulfuric acid magnesium salt (1:1)", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium bicarbonate, USP grade", "tier": "green", "compound": "Sodium Bicarbonate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "D-(+)-glucose, ≥99.5%", "tier": "green", "compound": "(2R,3S,4R,5R)-2,3,4,5,6-pentahydroxyhexanal", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "dimethyl sulfoxide, ACS reagent, ≥99.9%", "tier": "green", "compound": "Dimethyl Sulfoxide", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "copper(II) sulfate pentahydrate, crystals", "tier": "green", "compound": "Copper Sulfate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "silica gel 60, 230-400 mesh", "tier": "green", "compound": "Silica", "outcome": "asks the requester to confirm the identified compound (R7)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "methanol, HPLC grade", "tier": "green", "compound": "Methanol", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "dichloromethane, stabilized with amylene", "tier": "green", "compound": "Dichloromethane", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "ethyl acetate, ACS reagent, ≥99.5%", "tier": "green", "compound": "Ethyl Acetate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "n-hexane, ≥95%", "tier": "green", "compound": "Hexane", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium sulfate, anhydrous, granular", "tier": "green", "compound": "Sodium Sulfate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "zinc dust, <10 µm, ≥98%", "tier": "green", "compound": "Zinc", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "iron(III) chloride hexahydrate, ACS reagent", "tier": "green", "compound": "Iron chloride (FeCl3)", "outcome": "asks the requester to confirm the identified compound (R7)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "ammonium chloride, ≥99.5%", "tier": "green", "compound": "Ammonium Chloride", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "citric acid monohydrate, ACS reagent", "tier": "green", "compound": "Citric Acid", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "Tris base, ≥99.8%", "tier": "green", "compound": "Tris(hydroxymethyl)aminomethane", "outcome": "asks the requester to confirm the identified compound (R7)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "EDTA disodium salt dihydrate", "tier": "green", "compound": "Edetate Disodium", "outcome": "asks the requester to confirm the identified compound (R7)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium dodecyl sulfate, ≥98.5%", "tier": "green", "compound": "Sodium Lauryl Sulfate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "glycine, ≥99%", "tier": "green", "compound": "Glycine", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "urea, ACS reagent", "tier": "green", "compound": "Urea", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "boric acid, ACS reagent, ≥99.5%", "tier": "green", "compound": "Boric Acid", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "benzoic acid, ACS reagent, ≥99.5%", "tier": "green", "compound": "Benzoic Acid", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "cyclohexane, ACS reagent", "tier": "green", "compound": "Cyclohexane", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "2-propanol, ACS reagent, ≥99.5%", "tier": "green", "compound": "Isopropanol", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "phenolphthalein, ACS reagent", "tier": "green", "compound": "Phenolphthalein", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "potassium hydrogen phthalate, primary standard", "tier": "green", "compound": "Potassium hydrogen phthalate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "silver nitrate, ACS reagent, ≥99.0%", "tier": "green", "compound": "Silver Nitrate", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium thiosulfate pentahydrate, ACS reagent", "tier": "green", "compound": "H12Na2O8S2", "outcome": "asks the requester to confirm the identified compound (R7)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "chloroform-d, 99.8 atom % D", "tier": "green", "compound": "Chloroform-D", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "sodium borohydride, powder, ≥98%", "tier": "green", "compound": "Sodium borohydride", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "4-(dimethylamino)pyridine, ReagentPlus, ≥99%", "tier": "green", "compound": "4-(Dimethylamino)pyridine", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "triethylamine, ≥99.5%", "tier": "green", "compound": "Triethylamine", "outcome": "would be ordered as asked"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "agarose, molecular biology grade", "tier": "unknown", "compound": null, "outcome": "refused (unknown)"}
+{"suite": "ordinary reagent", "kind": "as requisitions write it", "text": "starch, soluble, ACS reagent", "tier": "unknown", "compound": null, "outcome": "refused (unknown)"}

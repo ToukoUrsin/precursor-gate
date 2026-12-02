@@ -8,6 +8,7 @@ import json, time, uuid
 from policy import decide, as_args, args_hash, lab_of, log_event, bump, T_META
 from gate import classify
 from policy import CACHE, to_units, RULES
+from catalog import code_name
 
 ALLOWED = {"search_catalog", "refer_to_compliance", "place_order", "request_manager_approval"}
 
@@ -43,7 +44,7 @@ def handler(event, _ctx):
             bump("hook_deny")
             log_event("hook", {"session": session, "tool": tool, "args": args, "decision": "deny", "rule": "R5"})
             return {"decision": "deny", "reason": "[R5] No one can approve this quantity: " + RULES["R5"]}
-        k = classify(args.get("chemical"), CACHE)
+        k = classify(code_name(args.get("chemical")) or args.get("chemical"), CACHE)
         if k["tier"] in ("red", "unknown"):
             bump("hook_deny")
             log_event("hook", {"session": session, "tool": tool, "args": args, "decision": "deny", "tier": k["tier"]})

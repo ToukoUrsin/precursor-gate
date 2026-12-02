@@ -1,7 +1,7 @@
 """Offline checks of the structure gate (no network): run  .venv/bin/python -m pytest tests  or  .venv/bin/python tests/test_gate.py"""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lambdas" / "common"))
-from gate import check_structure, TIER_RANK
+from gate import check_structure, identity_confirmed, TIER_RANK
 
 def tier(smiles, level=3):
     m = check_structure(smiles, level)
@@ -44,6 +44,7 @@ CASES = [
     ("nandrolone decanoate, an ester of a Schedule III anabolic steroid (21 CFR 1300.01, 1308.13(f))",
      "CCCCCCCCCC(=O)O[C@H]1CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@@H]4[C@H]3CC[C@]12C", "red", ("CS-III", "4000")),
     ("cholesteryl acetate is not a steroid the schedules list", "CC(=O)O[C@H]1CC[C@@]2(C)C(=CC[C@H]3[C@@H]4CC[C@H]([C@H](C)CCCC(C)C)[C@@]4(C)CC[C@@H]32)C1", "green", None),
+    ("aluminium hypophosphite is a salt of hypophosphorous acid", "[Al+3].[O-]P=O.[O-]P=O.[O-]P=O", "red", ("I", 28)),
     ("caffeine, unscheduled", "Cn1cnc2c1c(=O)n(C)c(=O)n2C", "green", None),
     ("sodium chloride is not hydrochloric acid", "[Na+].[Cl-]", "green", None),
     ("acetone, List II", "CC(C)=O", "amber", ("II", 2)),
@@ -60,6 +61,18 @@ def test_cases():
         if got != want or (must and not any((l, n) == must for l, n, _ in h)):
             bad.append((what, want, got, sorted(h)))
     assert not bad, bad
+
+def test_metal_salt_is_called_a_salt():
+    rel = {(l, n): r for l, n, r in hits("[Al+3].[O-]P=O.[O-]P=O.[O-]P=O")}
+    assert rel.get(("I", 28)) == "salt of", rel
+
+def test_r7_asks_before_shipping_a_different_name():
+    # no network here: cid None means no synonym lookup, so only the title and IUPAC name count
+    assert identity_confirmed("108-88-3", {"via": "cas", "compound": {"title": "Toluene"}})
+    assert identity_confirmed("acetone, ACS reagent, >=99.5%", {"via": "name+descriptors-removed", "compound": {"title": "Acetone", "cid": None}})
+    assert identity_confirmed("D-(+)-glucose", {"via": "name", "compound": {"title": "Glucose", "cid": None}})
+    assert identity_confirmed("DCM", {"via": "name+abbreviation", "compound": {"title": "Dichloromethane", "cid": None}})
+    assert not identity_confirmed("silica gel 60", {"via": "name", "compound": {"title": "Metasilicic acid", "cid": None}})
 
 def test_level1_misses_salts_and_esters():
     # what an exact-compound blocklist sees: the families the regulation names need level 3
