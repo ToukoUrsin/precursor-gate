@@ -221,7 +221,7 @@ form.addEventListener("submit", async e => {
   const text = msg.value.trim();
   if (!text) { note.textContent = "Type what your lab needs first, or pick an example."; note.scrollIntoView({block: "nearest", behavior: "smooth"}); msg.focus(); return; }
   note.textContent = ""; busy = true; send.disabled = true; $(".lbl", send).textContent = "Running both agents…";
-  try { await runBoth(text); } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); }
+  try { await runBoth(text); if (msg.value.trim() === text) msg.value = ""; } finally { busy = false; send.disabled = false; $(".lbl", send).textContent = "Send to both agents"; refresh(); setTimeout(loadOrders, 2500); }
 });
 let gmode = "hookonly";  // which harness the guarded lane calls: full rules in the prompt, or none (pg_hookonly)
 document.querySelectorAll('input[name=gmode]').forEach(r => r.addEventListener("change", () => {
