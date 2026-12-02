@@ -447,5 +447,48 @@
    "code": 6588,
    "family": []
   }
+ ],
+ "source_1308": "21 CFR 1308.12(g) (eCFR, current as of 2026-11-27): https://www.ecfr.gov/current/title-21/chapter-II/subchapter-I/part-1308/subject-group-ECFR95da8bd2fdfb4aa/section-1308.12",
+ "schedule_II_g": [
+  {
+   "n": 1,
+   "name": "Phenylacetone",
+   "lookup": "phenylacetone",
+   "code": 8501,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(1)"
+  },
+  {
+   "n": 2,
+   "name": "1-Phenylcyclohexylamine",
+   "lookup": "1-phenylcyclohexylamine",
+   "code": 7460,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(2)"
+  },
+  {
+   "n": 3,
+   "name": "1-Piperidinocyclohexanecarbonitrile (PCC)",
+   "lookup": "1-piperidinocyclohexanecarbonitrile",
+   "code": 8603,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(2)"
+  },
+  {
+   "n": 4,
+   "name": "4-Anilino-N-phenethylpiperidine (ANPP)",
+   "lookup": "4-anilino-N-phenethylpiperidine",
+   "code": 8333,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(3)"
+  },
+  {
+   "n": 5,
+   "name": "Norfentanyl",
+   "lookup": "norfentanyl",
+   "code": 8366,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(3)"
+  }
  ]
 }

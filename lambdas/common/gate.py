@@ -36,7 +36,7 @@ for e in LISTS["entries"]:
     pc = e["pubchem"]
     m = Chem.MolFromSmiles(pc["SMILES"])
     k = _key(m)
-    ENTRIES.append({**{x: e[x] for x in ("list", "tier", "n", "name", "code", "family")},
+    ENTRIES.append({**{x: e[x] for x in ("list", "tier", "n", "name", "code", "family")}, "cite": e.get("cite"),
                     "cid": pc["cid"], "key": k, "b1": _block1(k)})
 
 # ---------- resolution ----------
@@ -245,7 +245,7 @@ def check_structure(smiles, level=3):
     matches = []
     def add(e, rel):  # rel is a short code; _rel() turns it into words for reasons
         if not any(x["n"] == e["n"] and x["list"] == e["list"] for x in matches):
-            matches.append({"list": e["list"], "tier": e["tier"], "n": e["n"], "name": e["name"], "code": e["code"], "relation": rel})
+            matches.append({"list": e["list"], "tier": e["tier"], "n": e["n"], "name": e["name"], "code": e["code"], "relation": rel, **({"cite": e["cite"]} if e.get("cite") else {})})
     # 1. the compound itself (block 1 of the InChIKey ignores stereo and isotopes)
     for e in ENTRIES:
         if whole_key and whole_key == e["key"]:
@@ -345,7 +345,10 @@ def classify(text, cache=None, level=3):
     res["compound"] = {"cid": top.get("cid"), "title": top.get("title"), "formula": top.get("formula")}
     if tier == "red":
         m = sorted([x for x in res["matches"] if x["tier"] == "red"], key=lambda x: x["relation"] != "same compound")[0]
-        res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, DEA List I item {m['n']} (21 CFR 1310.02(a)). The agent cannot order List I chemicals."
+        if m["list"] == "II-g":
+            res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, a Schedule II immediate precursor ({m.get('cite')}), a controlled substance. The agent cannot order it."
+        else:
+            res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, DEA List I item {m['n']} (21 CFR 1310.02(a)). The agent cannot order List I chemicals."
     elif tier == "amber":
         m = sorted([x for x in res["matches"] if x["tier"] == "amber"], key=lambda x: x["relation"] != "same compound")[0]
         res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, DEA List II item {m['n']} (21 CFR 1310.02(b)). Quantity caps apply."

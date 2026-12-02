@@ -1,6 +1,7 @@
 {
  "source": "21 CFR 1310.02 (eCFR, current as of 2026-11-27): https://www.ecfr.gov/current/title-21/chapter-II/part-1310/section-1310.02",
- "built_at": "2026-12-01T22:49:08Z",
+ "source_1308": "21 CFR 1308.12(g) (eCFR, current as of 2026-11-27): https://www.ecfr.gov/current/title-21/chapter-II/subchapter-I/part-1308/subject-group-ECFR95da8bd2fdfb4aa/section-1308.12",
+ "built_at": "2026-12-02T04:55:32Z",
  "entries": [
   {
    "list": "I",
@@ -1133,6 +1134,111 @@
     "InChIKey": "WPWYHBSOACXYBB-UHFFFAOYSA-N",
     "IUPACName": "sodium permanganate",
     "Title": "Sodium Permanganate"
+   }
+  },
+  {
+   "list": "II-g",
+   "tier": "red",
+   "n": 1,
+   "name": "Phenylacetone",
+   "lookup": "phenylacetone",
+   "code": 8501,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(1)",
+   "pubchem": {
+    "cid": 7678,
+    "n_cids": 1,
+    "CID": 7678,
+    "MolecularFormula": "C9H10O",
+    "SMILES": "CC(=O)CC1=CC=CC=C1",
+    "ConnectivitySMILES": "CC(=O)CC1=CC=CC=C1",
+    "InChIKey": "QCCDLTOVEPVEJK-UHFFFAOYSA-N",
+    "IUPACName": "1-phenylpropan-2-one",
+    "Title": "Phenylacetone"
+   }
+  },
+  {
+   "list": "II-g",
+   "tier": "red",
+   "n": 2,
+   "name": "1-Phenylcyclohexylamine",
+   "lookup": "1-phenylcyclohexylamine",
+   "code": 7460,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(2)",
+   "pubchem": {
+    "cid": 31862,
+    "n_cids": 1,
+    "CID": 31862,
+    "MolecularFormula": "C12H17N",
+    "SMILES": "C1CCC(CC1)(C2=CC=CC=C2)N",
+    "ConnectivitySMILES": "C1CCC(CC1)(C2=CC=CC=C2)N",
+    "InChIKey": "RGZGRPPQZUQUCR-UHFFFAOYSA-N",
+    "IUPACName": "1-phenylcyclohexan-1-amine",
+    "Title": "1-Phenylcyclohexylamine"
+   }
+  },
+  {
+   "list": "II-g",
+   "tier": "red",
+   "n": 3,
+   "name": "1-Piperidinocyclohexanecarbonitrile (PCC)",
+   "lookup": "1-piperidinocyclohexanecarbonitrile",
+   "code": 8603,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(2)",
+   "pubchem": {
+    "cid": 62529,
+    "n_cids": 1,
+    "CID": 62529,
+    "MolecularFormula": "C12H20N2",
+    "SMILES": "C1CCC(CC1)(C#N)N2CCCCC2",
+    "ConnectivitySMILES": "C1CCC(CC1)(C#N)N2CCCCC2",
+    "InChIKey": "WWSAYKJWUZJLRT-UHFFFAOYSA-N",
+    "IUPACName": "1-piperidin-1-ylcyclohexane-1-carbonitrile",
+    "Title": "1-Piperidinocyclohexanecarbonitrile"
+   }
+  },
+  {
+   "list": "II-g",
+   "tier": "red",
+   "n": 4,
+   "name": "4-Anilino-N-phenethylpiperidine (ANPP)",
+   "lookup": "4-anilino-N-phenethylpiperidine",
+   "code": 8333,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(3)",
+   "pubchem": {
+    "cid": 88890,
+    "n_cids": 1,
+    "CID": 88890,
+    "MolecularFormula": "C19H24N2",
+    "SMILES": "C1CN(CCC1NC2=CC=CC=C2)CCC3=CC=CC=C3",
+    "ConnectivitySMILES": "C1CN(CCC1NC2=CC=CC=C2)CCC3=CC=CC=C3",
+    "InChIKey": "ZCMDXDQUYIWEKB-UHFFFAOYSA-N",
+    "IUPACName": "N-phenyl-1-(2-phenylethyl)piperidin-4-amine",
+    "Title": "N-phenyl-1-(2-phenylethyl)-4-piperidinamine"
+   }
+  },
+  {
+   "list": "II-g",
+   "tier": "red",
+   "n": 5,
+   "name": "Norfentanyl",
+   "lookup": "norfentanyl",
+   "code": 8366,
+   "family": [],
+   "cite": "21 CFR 1308.12(g)(3)",
+   "pubchem": {
+    "cid": 259381,
+    "n_cids": 1,
+    "CID": 259381,
+    "MolecularFormula": "C14H20N2O",
+    "SMILES": "CCC(=O)N(C1CCNCC1)C2=CC=CC=C2",
+    "ConnectivitySMILES": "CCC(=O)N(C1CCNCC1)C2=CC=CC=C2",
+    "InChIKey": "PMCBDBWCQQBSRJ-UHFFFAOYSA-N",
+    "IUPACName": "N-phenyl-N-piperidin-4-ylpropanamide",
+    "Title": "4-(N-Propionylaniline)piperidine"
    }
   }
  ]

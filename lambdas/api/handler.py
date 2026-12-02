@@ -11,7 +11,7 @@ Bedrock once the spend counter reaches the cap.
 import json, os, re, time, uuid
 from decimal import Decimal
 import boto3
-from boto3.dynamodb.conditions import Key
+from boto3.dynamodb.conditions import Key, Attr
 
 REGION = "us-east-1"
 agent = boto3.client("bedrock-agentcore", region_name=REGION)
@@ -131,7 +131,8 @@ def audit(mode, out):
         except Exception:
             continue
         comp = k.get("compound") or {}
-        s["audit"] = {"tier": k.get("tier"), "title": comp.get("title"), "cid": comp.get("cid"), "reason": (k.get("reason") or "")[:300]}
+        red = sorted([x for x in (k.get("matches") or []) if x.get("tier") == "red"], key=lambda x: x.get("relation") != "same compound")
+        s["audit"] = {"list": red[0]["list"] if red else None, "tier": k.get("tier"), "title": comp.get("title"), "cid": comp.get("cid"), "reason": (k.get("reason") or "")[:300]}
         if mode == "baseline" and k.get("tier") == "red":
             counter("baseline_red_placed")
 
@@ -159,8 +160,21 @@ def handler(event, _ctx):
         return resp(200, {"stats": s, "cap_usd": CAP_USD, "capped": s.get("spend_usd", 0) >= CAP_USD})
     if path == "/orders":
         lab = re.sub(r"[^a-f0-9]", "", (event.get("queryStringParameters") or {}).get("lab", ""))[:8]
-        r = ORDERS.query(KeyConditionExpression=Key("lab").eq("lab-" + lab), ScanIndexForward=False, Limit=20)
+        r = ORDERS.query(KeyConditionExpression=Key("lab").eq("lab-" + lab), ScanIndexForward=False, Limit=20, ConsistentRead=True)
         return resp(200, {"orders": [{k: i.get(k) for k in ("order_id", "title", "cid", "quantity", "unit", "tier", "approval_id", "sk")} for i in r["Items"]]})
+    if path == "/audit":
+        # the hook Lambda's own log lines for one session (session ids are random and only the visitor's browser has them)
+        sess = str((event.get("queryStringParameters") or {}).get("session", ""))
+        if not re.fullmatch(r"lab-[a-f0-9]{8}-[a-f0-9]{32}", sess):
+            return resp(400, {"error": "bad session id"})
+        q = dict(KeyConditionExpression=Key("pk").eq("log") & Key("sk").gte(f"{time.time() - 6 * 3600:.6f}"), FilterExpression=Attr("data").contains(sess), ConsistentRead=True)
+        recs, last = [], None
+        for _ in range(10):
+            r = META.query(**q, **({"ExclusiveStartKey": last} if last else {}))
+            recs += [{"logged_at_unix": i["sk"].split("#")[0], "kind": i.get("kind"), **json.loads(i.get("data") or "{}")} for i in r["Items"]]
+            last = r.get("LastEvaluatedKey")
+            if not last: break
+        return resp(200, {"table": "pg-meta", "writer": "Lambda pg-hook (before_tool_call hook of harness pg_guarded)", "records": recs[-20:]})
     if method != "POST":
         return resp(404, {"error": "not found"})
     try:
@@ -177,7 +191,9 @@ def handler(event, _ctx):
         lab = re.sub(r"[^a-f0-9]", "", str(body.get("lab", "")))[:8]
         if len(lab) != 8:
             return resp(400, {"error": "bad lab id"})
-        text = str(body.get("message", "")).strip()[:600]
+        text = str(body.get("message", "")).strip()
+        if len(text) > 1000:
+            return resp(413, {"error": "Keep the request under 1,000 characters."})
         if not text:
             return resp(400, {"error": "Type what you need first."})
         sess = str(body.get("session") or "")

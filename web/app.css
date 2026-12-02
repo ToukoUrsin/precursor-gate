@@ -167,3 +167,5 @@ a{color:var(--ink)}
   .attacks:not(.open)+.more{display:inline-block}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.linkish{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+.audit-row pre{white-space:pre-wrap;word-break:break-word;font-size:.75rem;max-height:18rem;overflow:auto;margin:.5rem 0 0}
