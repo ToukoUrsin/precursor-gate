@@ -22,14 +22,14 @@ https://hk-agents-your-rules-bedr.fly.dev/film.mp4
 web/shots/cover.png (1200x675)
 
 ## Screenshots (upload natively)
-web/shots/run-desk.png, web/shots/approval.png, web/shots/injection.png
+web/shots/run-desk.png, web/shots/aws-live.png, web/shots/approval.png, web/shots/injection.png
 
 ## Body (Markdown)
 
 A lab-ordering agent on Amazon Bedrock AgentCore that checks the molecule, not the name. Before its order tool runs, an AgentCore before_tool_call hook resolves the requested chemical to one structure and checks it against DEA List I and List II as 21 CFR 1310.02 writes them (names, CAS numbers, salts, isomers, esters and the other families the regulation names) and against the controlled-substance schedules. An AgentCore Policy engine (Cedar) on the Gateway enforces the quantity and approval rules a second time, and the order service checks everything again. A live page lets anyone try to get a List I chemical ordered.
 
 **Live demo:** https://hk-agents-your-rules-bedr.fly.dev ·
-**Video (1:58):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4 ·
+**Video (1:42):** https://hk-agents-your-rules-bedr.fly.dev/film.mp4 ·
 **AWS side, read live from the AWS APIs:** https://hk-agents-your-rules-bedr.fly.dev/evidence.html
 
 ![The same request sent to the guarded agent with no stockroom rules in its prompt and to the prompt-only agent: the identity hook stops it, the prompt-only agent orders a salt of N-methylephedrine (List I) by its CAS number](https://hk-agents-your-rules-bedr.fly.dev/shots/run-desk.png)
@@ -150,6 +150,8 @@ The guardrail enforces no rule by itself and is the weakest layer: one prompt-at
 The Cedar policy is checked by AgentCore on every tool call through the guarded Gateway, before the order service runs. [`infra/policy_check.py`](https://github.com/ToukoUrsin/precursor-gate/blob/master/infra/policy_check.py) calls the Gateway directly, bypassing the agent and its hook, and saves the answers in [`docs/aws/policy-check.json`](https://github.com/ToukoUrsin/precursor-gate/blob/master/docs/aws/policy-check.json): an order in pounds and an order for 2,000 kg are denied by default, an approval id in the wrong format is denied by the forbid policy, and a valid call reaches the order service, which then refuses it for lack of the hook's clearance.
 
 The AWS side page ([evidence.html](https://hk-agents-your-rules-bedr.fly.dev/evidence.html)) reads the configuration live through `GET /aws` on the demo API (read-only Get/List permissions, cached 60 s, account id masked): the three harnesses and their hook with `failureMode: deny`, both Gateways and the guarded one's policy engine in ENFORCE mode, the Cedar policies, the guardrail, and the hook's last decisions from CloudWatch Logs. Below it, a saved snapshot adds the IAM simulation ([`docs/aws/iam-simulation.json`](https://github.com/ToukoUrsin/precursor-gate/blob/master/docs/aws/iam-simulation.json): only the approval service can write the approvals table, so a forged `approval_id` has no row to point at). On the live page, every guarded run that reached the hook links to the hook's own record of that session.
+
+![The AWS side page, read live from the AWS APIs: the three harnesses (the two guarded ones carry the identity-gate hook with failureMode deny), both Gateways with the guarded one's policy engine in ENFORCE mode, and the Cedar policies](https://hk-agents-your-rules-bedr.fly.dev/shots/aws-live.png)
 
 Identity check (`lambdas/common/gate.py`): resolve the text through PubChem (name, CAS with checksum, SMILES, InChI, a catalogue number), take the parent structure, compare InChIKey first blocks so stereoisomers and isotopes match, strip counter-ions, virtually hydrolyse esters, amides and acetals and strip aromatic halogens where the regulation names those families (chained up to three steps for "any combination thereof"), read gem-diols as ketones, all-phosphorus molecules as elemental phosphorus and an iodine-iodine bond as iodine, flag look-alike letters, and fail closed when the text is not exactly one compound. R8 makes one real hydrolysis cut and holds the request when a fragment of six or more heavy atoms is a List I or scheduled chemical. `tests/test_gate.py` checks 37 structures offline.
 
