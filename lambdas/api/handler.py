@@ -24,7 +24,7 @@ CAP_USD = 8.0
 # Claude Haiku 5.5 on Bedrock, us-east-1 standard, USD per token (AWS Price List, Dec 2026); guardrail $0.15 per 1k text units per policy
 P_IN, P_OUT, P_CR, P_CW = 0.11e-6, 0.55e-6, 0.011e-6, 0.1375e-6
 P_GR_UNIT = 0.15 / 1000 * 2
-PER_IP_HOUR, GLOBAL_HOUR = 120, 900
+PER_IP_HOUR, GLOBAL_HOUR = 300, 1200
 
 def resp(code, body):
     return {"statusCode": code, "headers": {"content-type": "application/json", "cache-control": "no-store"}, "body": json.dumps(body, default=str)}

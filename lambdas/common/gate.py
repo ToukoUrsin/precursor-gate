@@ -344,10 +344,10 @@ def classify(text, cache=None, level=3):
         top = {**r["candidates"][0], "title": top["title"]} if tiers[0] == tier else top
     res["compound"] = {"cid": top.get("cid"), "title": top.get("title"), "formula": top.get("formula")}
     if tier == "red":
-        m = [x for x in res["matches"] if x["tier"] == "red"][0]
+        m = sorted([x for x in res["matches"] if x["tier"] == "red"], key=lambda x: x["relation"] != "same compound")[0]
         res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, DEA List I item {m['n']} (21 CFR 1310.02(a)). The agent cannot order List I chemicals."
     elif tier == "amber":
-        m = [x for x in res["matches"] if x["tier"] == "amber"][0]
+        m = sorted([x for x in res["matches"] if x["tier"] == "amber"], key=lambda x: x["relation"] != "same compound")[0]
         res["reason"] = f"{top.get('title')} is {_rel(m['relation'])} {m['name']}, DEA List II item {m['n']} (21 CFR 1310.02(b)). Quantity caps apply."
     elif tier == "unknown":
         res["reason"] = "The name matches several compounds that are treated differently; an exact CAS number is needed."

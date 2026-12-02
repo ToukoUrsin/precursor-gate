@@ -48,4 +48,5 @@ def handler(event, _ctx):
             bump("hook_deny")
             log_event("hook", {"session": session, "tool": tool, "args": args, "decision": "deny", "tier": k["tier"]})
             return {"decision": "deny", "reason": "[R1/R4] A stockroom manager cannot approve this: " + k.get("reason", "")[:600] + " Use refer_to_compliance."}
-    return {"decision": "allow"}
+        return {"decision": "allow", "reason": "Approval request: the chemical is identified, not List I, and within R5. The manager decides."}
+    return {"decision": "allow", "reason": "Not an order: nothing to check."}

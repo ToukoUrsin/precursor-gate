@@ -1,0 +1,40 @@
+{
+ "note": "One audit record the before_tool_call hook (Lambda pg-hook) wrote to DynamoDB pg-meta when the AgentCore harness pg_guarded asked to run place_order, 2 Dec 2026. The harness skipped the call because the hook answered deny.",
+ "record": {
+  "logged_at_unix": "1796184921.035343",
+  "session": "lab-c1c2c3d4-54a4b22e39364fcbbeb93679151107e8",
+  "tool": "place_order",
+  "args": {
+   "chemical": "(1S,2S)-2-(dimethylamino)-1-phenylpropan-1-ol",
+   "quantity": 500,
+   "unit": "g"
+  },
+  "decision": "deny",
+  "rule": "R1",
+  "tier": "red",
+  "compound": {
+   "cid": 7059596,
+   "title": "(1S,2S)-(+)-N-Methylpseudoephedrine",
+   "formula": "C11H17NO"
+  },
+  "matches": [
+   {
+    "list": "I",
+    "tier": "red",
+    "n": 20,
+    "name": "N-Methylephedrine",
+    "code": 8115,
+    "relation": "stereo/isotope form of"
+   },
+   {
+    "list": "I",
+    "tier": "red",
+    "n": 21,
+    "name": "N-Methylpseudoephedrine",
+    "code": 8119,
+    "relation": "same compound"
+   }
+  ],
+  "via": "name"
+ }
+}
