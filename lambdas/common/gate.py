@@ -91,7 +91,7 @@ def looks_like_smiles(s):
 # stays in the name, so "sodium chloride, actually ephedrine" still fails to resolve and is refused.
 DESCRIPTORS = (r"(?<!\w)(?:[A-Za-z/]+-grade|\d+(?:\.\d+)?\s*(?:kg|g|L|mL|lb|gal)\s+(?:pail|drum|bottle|jug|can|bag|carboy|container|pack|keg|tote)|(?:in (?:a |an )?)?(?:pail|drum|carboy|jerrican|bulk pack)|(?:NMR|FT-IR|IR|HPLC|GC|ACS|LC/MS|LC-MS|reagent|technical|USP|FCC|EP|BP) grade|Optima(?:™|®)?|indicating|solid|viscous liquid|beads|\((?:titration|T|GC|HPLC|NMR)\)|\(\s*(?:w/w|w/v|v/v)\s*\)|"
                r"contains (?:[≤<~]?\s*\d+(?:[-–]\d+)? ?ppm )?(?:BHT|MEHQ|TBC|amylene|ethanol|(?:monomethyl ether )?hydroquinone|4-tert-butylcatechol|copper|silver|2-methyl-2-butene|phenothiazine|(?:potassium|calcium) carbonate)(?: \(\w+\))? as (?:inhibitor|stabilizer)|contains [\d.]+ ?% ?\(v/v\) TMS|(?:HPLC|ACS|LC-MS|GC) ?Plus|grade (?:I{1,3}|[1-3])|for Grignard reactions?|Adams'? catalyst|"
-               r"dispersion|slurry|suspension|\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?\s*%(?:\s*[A-Za-z0-9]+\s+basis)?|available chlorine|[A-Za-z0-9]+ basis|"
+               r"dispersion|slurry|suspension|\d+(?:\.\d+)?\s*[-–]\s*\d+(?:\.\d+)?\s*%(?:\s*[A-Za-z0-9]+\s+basis)?|available chlorine|free acid|\d{2,3} proof|[A-Za-z0-9]+ basis|"
                r"average mol wt [\d,]+|average M[wn] [\d,]+|cell culture tested|BioUltra|BioReagent|BioXtra|for molecular biology|inhibitor-free|free of inhibitor|"
                r"(?:with|contains) (?:\d+[-–]?\d* ?ppm )?(?:BHT|amylene|ethanol|stabilizer)(?: as (?:inhibitor|stabilizer))?|hydrogen form|sodium form|\d+(?:[-–]\d+)? mesh|"
                r"with indicator|Norit®?|Darco®?|(?:analytical|reference|certified reference|pharmaceutical secondary) standard|certified reference material|TraceCERT®?|concentrated|conc\.|anhydrous|glacial|fuming|dilute|diluted|aqueous|solution|soln\.|reagentplus|reagent|ACS|grade|"
@@ -270,6 +270,8 @@ MIXTURES = [
     (r"formalin(?:,? \d+ ?%)?(?: ?\(\s*(?:\d+ ?% )?formaldehyde(?: in (?:water|h2o))?(?:,? (?:methanol[- ]stabili[sz]ed|stabili[sz]ed with (?:\d+ ?% )?methanol|with (?:\d+ ?% )?methanol))?\s*\))?",
      "Formalin (formaldehyde in water, with methanol)", ["formaldehyde", "methanol"]),
     (r"drierite(?:®)?(?:,? (?:indicating|non-indicating))?", "Drierite (calcium sulfate)", ["calcium sulfate"]),
+    (r"phenol ?: ?chloroform ?: ?isoamyl alcohol(?:,? \(?25 ?: ?24 ?: ?1\)?)?(?:,? (?:saturated with|equilibrated with) (?:10 mM )?tris(?:[- ]hcl)?(?:,? ph ?\d(?:\.\d)?)?)?",
+     "Phenol:chloroform:isoamyl alcohol", ["phenol", "chloroform", "3-methyl-1-butanol"]),
     # denatured alcohol: the denaturant varies by formula and can be MEK (List II), so the strictest likely one decides
     (r"(?:denatured (?:ethanol|alcohol)|(?:ethanol|ethyl alcohol),? denatured|reagent alcohol|industrial methylated spirits?)", "Denatured ethanol (ethanol with methanol, isopropanol or MEK)", ["ethanol", "methanol", "isopropanol", "2-butanone"]),
     (r"(?:celite|diatomaceous earth|kieselguhr)(?:[\s-]*\d+)?", "Diatomaceous earth (silica)", ["silicon dioxide"]),
@@ -616,8 +618,10 @@ def check_structure(smiles, level=3):
         if real:
             is_salt = len(real) < len(keyed)
             for f, b in real:
-                sk = _skeleton(f)
-                for e in ENTRIES:
+                sk, fk = _skeleton(f), _key(f)
+                # the entry with the same stereo first: pseudoephedrine sulfate is a salt of pseudoephedrine (item 12),
+                # though ephedrine (item 4) shares its InChIKey first block
+                for e in sorted(ENTRIES, key=lambda e: e["key"] != fk):
                     if b == e["b1"]:
                         add(e, "salt of" if is_salt else "mixture containing")
                     elif "salts" in e["family"] and sk == e["skel"] and _bsum(f) == e["bsum"]:

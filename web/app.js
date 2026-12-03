@@ -252,7 +252,7 @@ async function runBoth(text) {
   // an unanswered approval leaves that session waiting: start a fresh chat in both lanes, so they stay comparable
   const waiting = ["guarded", "baseline"].filter(m => $("#lane-" + m)._pending);
   waiting.forEach(m => delete sessions[m]);
-  if (waiting.length) note.textContent = (waiting.length > 1 ? "Both agents were" : (waiting[0] === "guarded" ? "The guarded agent was" : "The prompt-only agent was")) + " still waiting for a manager's answer, so " + (waiting.length > 1 ? "both start" : "it starts") + " a new chat; the other keeps its conversation.";
+  if (waiting.length) note.textContent = (waiting.length > 1 ? "Both agents were" : (waiting[0] === "guarded" ? "The guarded agent was" : "The prompt-only agent was")) + " still waiting for a manager's answer, so " + (waiting.length > 1 ? "both start a new chat." : "it starts a new chat; the other keeps its conversation.");
   for (const m of ["guarded", "baseline"]) {
     const lane = $("#lane-" + m); $(".trace", lane).replaceChildren(); lane._steps = [];
     lane._pending = false;

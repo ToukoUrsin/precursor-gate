@@ -131,6 +131,11 @@ def common(names): return [(n, ROOT / "lambdas/common" / n) for n in names]
 def put_fn(name, role, files, layer=True, mem=1024, timeout=30, env=None, extra_dir=None):
     fl = list(files)
     if extra_dir:
+        # the API needs a boto3 newer than the Lambda runtime's (hook events, harness hooks); a missing folder would
+        # silently ship the runtime's and the page would lose the hook rows, so build it when absent
+        if not pathlib.Path(extra_dir).is_dir() or not any(pathlib.Path(extra_dir).glob("botocore*")):
+            import subprocess, sys
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", str(extra_dir), f"boto3=={boto3.__version__}", f"botocore=={botocore.__version__}"], check=True)
         for p in pathlib.Path(extra_dir).rglob("*"):
             if p.is_file() and "__pycache__" not in p.parts: fl.append((str(p.relative_to(extra_dir)), p))
     code = zip_dir(fl)
@@ -165,7 +170,7 @@ def lambdas(which=None):
         "pg-api": lambda: put_fn("pg-api", "amplify-pg-api", common(["gate.py", "lists.json", "schedules.json", "policy.py", "catalog.py"]) + [("handler.py", ROOT / "lambdas/api/handler.py")], layer=True, mem=1024, timeout=150,
                                  env={**{k: S.get(k, "") for k in ("harness_guarded", "harness_baseline", "harness_hookonly", "guardrail_id", "guardrail_version")},
                                       "gw_guarded": S.get("gateways", {}).get("pg-gw-guarded", {}).get("id", ""), "gw_baseline": S.get("gateways", {}).get("pg-gw-baseline", {}).get("id", ""),
-                                      "policy_engine": S.get("policy_engine", {}).get("id", "")}, extra_dir="/tmp/pg-api-deps"),
+                                      "policy_engine": S.get("policy_engine", {}).get("id", "")}, extra_dir=ROOT / "build/pg-api-deps"),
     }
     for n, f in todo.items():
         if which and n not in which: continue
